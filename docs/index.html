@@ -1,0 +1,2725 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Kuis NotebookLM</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="claude:search" content="Landing page berbahasa Indonesia untuk skill pembuat kuis pilihan ganda bergaya NotebookLM dari materi teks. Pengunjung membaca fitur dan cara kerja, lalu mencoba demo kuis interaktif dengan skor dan pembahasan. Tampilan bersih dan modern. Disebut juga generator kuis, latihan soal otomatis, Gemini quiz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <style>
+/* Reset & dasar */
+:root{
+  color-scheme:light;
+  interpolate-size:allow-keywords;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f9fafc; --surface:#ffffff; --ink:#12141c; --muted:#555b6c; --faint:#8a90a0;
+  --line:#e2e5ee; --soft:#eff1f6; --accent:#2446c8; --accent-ink:#ffffff; --accent-soft:#e6ebfb;
+  --px:64px; --mark:#fff1b8;
+  --ok-bg:#e8f4e0; --ok-line:#3b6d11; --ok-ink:#2f5a0d; --no-bg:#fcebeb; --no-line:#a32d2d; --no-ink:#a32d2d;
+  --track:rgba(36,70,200,.18);
+  --display:'Plus Jakarta Sans',system-ui,sans-serif; --text:'Inter',system-ui,sans-serif;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif; --ease:cubic-bezier(.22,1,.36,1);
+  --c-bg:#ffffff; --c-ink:#141413; --c-muted:#73726c; --c-faint:#9c9b95;
+  --c-bubble:#f4f3ee; --c-card:#ffffff; --c-border:#e5e4df; --c-blue:#2a66c9;
+  --c-amber-bg:#fbf5e6; --c-amber-ink:#9e6b24; --c-amber-dot:#d99a4e; --c-terra:#d97757;
+  --c-btn-bg:#141413; --c-btn-ink:#ffffff;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:auto;background:var(--bg)}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* Layout: kolom tunggal selebar 1080px; hero dua kolom (teks | contoh materi -> soal), demo dua kolom (materi | kuis), semuanya menumpuk di layar sempit. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1117; --surface:#171a23; --ink:#f1f2f7; --muted:#a8aec0; --faint:#7b8196;
+  --line:#2a2e3b; --soft:#1f2330; --accent:#8fa8ff; --accent-ink:#0f1117; --accent-soft:#1e2540; --mark:#4a4116;
+  --ok-bg:#1f3016; --ok-line:#97c459; --ok-ink:#97c459; --no-bg:#3a2020; --no-line:#f09595; --no-ink:#f09595;
+  --track:rgba(143,168,255,.22);
+  --c-bg:#262624; --c-ink:#ecebe6; --c-muted:#a3a29c; --c-faint:#7c7b75;
+  --c-bubble:#30302e; --c-card:#1f1f1d; --c-border:#3f3f3c; --c-blue:#6b9eff;
+  --c-amber-bg:#382e1e; --c-amber-ink:#e6b468; --c-amber-dot:#d99a4e; --c-terra:#e08667;
+  --c-btn-bg:#ecebe6; --c-btn-ink:#141413; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1117; --surface:#171a23; --ink:#f1f2f7; --muted:#a8aec0; --faint:#7b8196;
+  --line:#2a2e3b; --soft:#1f2330; --accent:#8fa8ff; --accent-ink:#0f1117; --accent-soft:#1e2540; --mark:#4a4116;
+  --ok-bg:#1f3016; --ok-line:#97c459; --ok-ink:#97c459; --no-bg:#3a2020; --no-line:#f09595; --no-ink:#f09595;
+  --track:rgba(143,168,255,.22);
+  --c-bg:#262624; --c-ink:#ecebe6; --c-muted:#a3a29c; --c-faint:#7c7b75;
+  --c-bubble:#30302e; --c-card:#1f1f1d; --c-border:#3f3f3c; --c-blue:#6b9eff;
+  --c-amber-bg:#382e1e; --c-amber-ink:#e6b468; --c-amber-dot:#d99a4e; --c-terra:#e08667;
+  --c-btn-bg:#ecebe6; --c-btn-ink:#141413; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1rem;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1112px;margin:0 auto;padding:0}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .9375rem var(--text);padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.eyebrow{font:600 .75rem var(--text);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+
+/* SVG paths */
+.ic-check path{d:path("M5 12l5 5L20 7")}
+.ic-gh-fill path{d:path("M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.53.1.72-.23.72-.51v-1.78c-2.92.63-3.54-1.41-3.54-1.41-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.41-2.33-.27-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10.05 10.05 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.51.1 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.97.71 1.95v2.89c0 .28.19.61.73.51C19.49 20.58 22.5 16.64 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z")}
+.ic-sun path{d:path("M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8ZM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41")}
+.ic-moon path{d:path("M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z")}
+.ic-ar-r path{d:path("M5 12h14M13 6l6 6-6 6")}
+.ic-ar-l path{d:path("M19 12H5M11 18l-6-6 6-6")}
+.ic-ar-d path{d:path("M12 5v14M6 13l6 6 6-6")}
+.ic-x path{d:path("M18 6L6 18M6 6l12 12")}
+.ic-menu path{d:path("M4 7h16M4 12h16M4 17h16")}
+.ic-expand path{d:path("M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7")}
+.ic-collapse path{d:path("M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7")}
+.ic-claude path{d:path("m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z")}
+.ic-skill path{d:path("M12 21H6A2 2 0 0 1 4 19V5A2 2 0 0 1 6 3H16A2 2 0 0 1 18 5V15M12 15H19A2 2 0 0 1 21 17V19A2 2 0 0 1 19 21H12A2 2 0 0 1 10 19V17A2 2 0 0 1 12 15ZM8 8.5H13.5M8 12.5H11")}
+.ic-vis path{d:path("M9 3H23A6 6 0 0 1 29 9V23A6 6 0 0 1 23 29H9A6 6 0 0 1 3 23V9A6 6 0 0 1 9 3ZM10.5 10.5L16 22L21.5 10.5");stroke-width:2.2}
+.ic-nlm .nlm-a1{d:path("M10 84V60A40 40 0 0 1 90 60V84");stroke:url(#nlm-g1)}
+.ic-nlm .nlm-a2{d:path("M10 84V60A30 30 0 0 1 70 60V84");stroke:url(#nlm-g2)}
+.ic-nlm .nlm-a3{d:path("M10 84V60A20 20 0 0 1 50 60V84");stroke:url(#nlm-g3)}
+#gemini-spark-clip path{d:path("M 47.24 1.83 A 3 3 0 0 1 52.76 1.83 C 64.5 29.4 70.6 35.5 98.17 47.24 A 3 3 0 0 1 98.17 52.76 C 70.6 64.5 64.5 70.6 52.76 98.17 A 3 3 0 0 1 47.24 98.17 C 35.5 70.6 29.4 64.5 1.83 52.76 A 3 3 0 0 1 1.83 47.24 C 29.4 35.5 35.5 29.4 47.24 1.83 Z")}
+.ic-chev path{d:path("M6 9l6 6 6-6")}
+.ic-chev-r path{d:path("M9 6l6 6-6 6")}
+.ic-dl path{d:path("M12 3v12M7 10l5 5 5-5M5 20h14")}
+.ic-ul path{d:path("M12 15V3M7 8l5-5 5 5M5 20h14")}
+.ic-set path{d:path("M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z")}
+.ic-cap path{d:path("M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2z M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2")}
+.ic-plug path{d:path("M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z M4 20l3.5 -3.5 M15 4l-3.5 3.5 M20 9l-3.5 3.5")}
+.ic-chat path{d:path("M12 4.5c5 0 9 3.350 9 7.500s-4 7.500-9 7.500H3.500l2.100-3.200C4 14.950 3 13.550 3 12c0-4.150 4-7.500 9-7.500z")}
+.ic-plus path{d:path("M12 5v14M5 12h14")}
+.ic-chev-l path{d:path("M15 18l-6-6 6-6")}
+.ic-cl-chk path{d:path("M5 13l4.2 4.2L19 6.5")}
+.ic-mic path{d:path("M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM6 10.5a6 6 0 0 0 12 0M12 16.5v3")}
+.ic-copy path{d:path("M5 4h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM16 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2")}
+.ic-refresh path{d:path("M4.8 10.5A7.5 7.5 0 0 1 18.2 7.4L19.5 9.2M19.5 5v4.2h-4.2M19.2 13.5A7.5 7.5 0 0 1 5.8 16.6L4.5 14.8M4.5 19v-4.2h4.2")}
+.ic-vol path{d:path("M4.5 9.5H8l4.5-4v13L8 14.5H4.5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1ZM15.5 9.2a3.8 3.8 0 0 1 0 5.6M18 7a7 7 0 0 1 0 10")}
+.ic-up path{d:path("M6 10.5h2.4a1 1 0 0 0 .9-.6l2.3-5.2a1.8 1.8 0 0 1 3.3 1.1L14.2 9.5h4.2a2 2 0 0 1 1.95 2.45l-1.4 6.2a2 2 0 0 1-1.95 1.55H6a2 2 0 0 1-2-2v-5.2a2 2 0 0 1 2-2Z")}
+.ic-down path{d:path("M18 13.5h-2.4a1 1 0 0 0-.9.6l-2.3 5.2a1.8 1.8 0 0 1-3.3-1.1l.7-3.7H5.6a2 2 0 0 1-1.95-2.45l1.4-6.2A2 2 0 0 1 7 4.3h11a2 2 0 0 1 2 2v5.2a2 2 0 0 1-2 2Z")}
+.ic-sidebar path{d:path("M5 5h14a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 19 19H5a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 5 5ZM7.5 9.5v5")}
+.ic-dots path{d:path("M6 12h.01M12 12h.01M18 12h.01");stroke-width:2.6}
+.ic-list path{d:path("M5 7h.01M9 7h10M5 12h.01M9 12h10M5 17h.01M9 17h10")}
+.ic-share path{d:path("M12 4v11M8 8l4-4 4 4M4.5 15.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.5")}
+.ic-wave path{d:path("M4 11.5v1M8 8.5v7M12 5v14M16 8.5v7M20 11.5v1")}
+.ic-prof path{d:path("M7.9 6.4H16.1V14.6H7.9ZM6.7 15.5H17.3L22.7 24H1.2Z")}
+
+header.navbar{position:fixed;top:0;left:0;right:0;z-index:50;width:100%;padding-left:max(var(--px),env(safe-area-inset-left,0px));padding-right:max(var(--px),env(safe-area-inset-right,0px));background:transparent;border-bottom:1px solid transparent;transition:transform .32s cubic-bezier(.22,1,.36,1),border-color .25s ease}
+header.navbar::before{content:"";position:absolute;inset:0;z-index:0;background:transparent;pointer-events:none;transition:background .25s ease}
+header.navbar.scrolled{border-bottom-color:var(--line)}
+header.navbar.scrolled::before{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.navbar.menu-open{border-bottom-color:transparent}
+header.navbar .navbar-inner{position:relative;z-index:2}
+body.menu-locked{overflow:hidden}
+header.navbar.nav-hidden{transform:translateY(-100%)}
+header.navbar:not(.scrolled) nav{color:var(--muted)}
+header.navbar:not(.scrolled) nav li a:hover,header.navbar:not(.scrolled) nav li a:focus-visible{color:var(--ink)}
+header.navbar:not(.scrolled) .nav-control{background:rgba(255,255,255,.58);border-color:rgba(18,20,28,.14);color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header.navbar:not(.scrolled) .lang-toggle span{color:var(--muted)}
+:root[data-theme="dark"] header.navbar:not(.scrolled) nav{color:rgba(241,243,249,.84)}
+:root[data-theme="dark"] header.navbar:not(.scrolled) nav li a:hover,:root[data-theme="dark"] header.navbar:not(.scrolled) nav li a:focus-visible{color:#ffffff}
+:root[data-theme="dark"] header.navbar:not(.scrolled) .nav-control{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#ffffff}
+:root[data-theme="dark"] header.navbar:not(.scrolled) .lang-toggle span{color:rgba(241,243,249,.78)}
+header.navbar:not(.scrolled) .lang-toggle .l-id,
+header.navbar:not(.scrolled) .lang-toggle .l-en{transition:background .15s,color .15s}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.0625rem var(--display);text-decoration:none}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.brand svg{width:16px;height:16px;stroke:var(--accent-ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+header nav{display:flex;align-items:center;gap:22px;font-size:.875rem;font-weight:500;color:var(--muted);flex-wrap:wrap}
+header nav ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+header nav li{display:flex;align-items:center}
+header nav li a{text-decoration:none;color:inherit;transition:color .18s ease}
+header nav li a:hover,header nav li a:focus-visible{color:var(--ink)}
+.navbar-controls{display:inline-flex;align-items:center;gap:8px}
+.nav-control{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .75rem var(--text);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+.nav-control:hover{border-color:var(--accent);background:var(--soft)}
+.nav-control.icon-btn{padding:0;width:34px}
+.nav-control.menu-btn{display:none;position:relative}
+.menu-bars{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.5px;width:16px;height:16px}
+.menu-bars i{display:block;width:16px;height:1.8px;border-radius:99px;background:currentColor;transform-origin:center;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+header.navbar.menu-open .menu-bars i:first-child{transform:translateY(5.3px) rotate(45deg)}
+header.navbar.menu-open .menu-bars i:nth-child(2){opacity:0;transform:scaleX(0)}
+header.navbar.menu-open .menu-bars i:last-child{transform:translateY(-5.3px) rotate(-45deg)}
+.nav-control.btn-github{padding:0 13px;font-size:.7812rem;letter-spacing:0}
+.nav-control svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+.nav-control svg.ic-gh-fill{fill:currentColor;stroke:none;width:17px;height:17px;flex:0 0 17px}
+.lang-toggle{padding:3px;gap:2px}
+.lang-toggle span{padding:5px 8px;border-radius:999px;line-height:1;color:var(--muted);transition:background .15s,color .15s}
+:root:not([data-lang="en"]) .lang-toggle .l-id,
+:root[data-lang="en"] .lang-toggle .l-en{background:var(--accent);color:var(--accent-ink)}
+#theme-btn .ic-sun{display:none}
+#theme-btn .ic-moon{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #theme-btn .ic-sun{display:block}
+  :root:not([data-theme="light"]) #theme-btn .ic-moon{display:none}
+}
+:root[data-theme="dark"] #theme-btn .ic-sun{display:block}
+:root[data-theme="dark"] #theme-btn .ic-moon{display:none}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+footer .footer-github{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+footer .footer-github svg{width:16px;height:16px;fill:currentColor;stroke:none;flex:0 0 16px}
+
+.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.section-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.bg-dark{display:none}
+:root[data-theme="dark"] .bg-light{display:none}
+:root[data-theme="dark"] .bg-dark{display:block}
+.hero-section{position:relative;width:100%;padding-left:max(var(--px),env(safe-area-inset-left,0px));padding-right:max(var(--px),env(safe-area-inset-right,0px));clip-path:inset(0)}
+.hero-content{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-block:96px 40px;text-align:left;color:var(--ink)}
+.hero-main{align-self:flex-start;text-align:left;margin-block:0;max-width:580px}
+.hero-content h1{font-size:clamp(2.125rem,5.2vw,3.5rem);font-weight:800;letter-spacing:-.025em;margin:0;color:#12141c}
+.hero-content p.lead{font-size:1.0312rem;color:#2e3340;max-width:44ch;margin:0}
+:root[data-theme="dark"] .hero-content h1{color:#ffffff}
+:root[data-theme="dark"] .hero-content p.lead{color:rgba(241,243,249,.84)}
+.hero-footer{display:flex;align-items:flex-end;justify-content:flex-start;gap:24px;flex-wrap:wrap;padding-top:32px}
+.hero-scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;padding:8px;color:rgba(18,20,28,.65);text-decoration:none;transition:color .2s ease}
+.hero-scroll:hover{color:#12141c}
+:root[data-theme="dark"] .hero-scroll{color:rgba(255,255,255,.72)}
+:root[data-theme="dark"] .hero-scroll:hover{color:#ffffff}
+.hero-scroll svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;animation:scroll-bob 1.8s ease-in-out infinite}
+@keyframes scroll-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+section{padding:64px max(var(--px),env(safe-area-inset-right,0px)) 64px max(var(--px),env(safe-area-inset-left,0px))}
+section h2{font-size:clamp(1.625rem,3.6vw,2.25rem);font-weight:700;letter-spacing:-.015em;margin:10px 0 12px}
+section h2.reveal-heading{min-height:100vh;align-content:center;text-align:center;text-wrap:normal;font-size:clamp(.7812rem,3.85vw,2.875rem);line-height:1.28}
+.reveal-heading .wd{display:inline-block;white-space:nowrap}
+.reveal-heading .w{opacity:var(--o,1)}
+.reveal-heading .reveal-icon{display:inline-flex;align-items:center;vertical-align:-.14em}
+.reveal-heading .reveal-icon svg{width:.92em;height:.92em;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reveal-heading .reveal-icon svg.ic-claude{fill:hsl(14.8,63.1%,59.6%);stroke:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal-heading .w{opacity:1}
+  details summary svg,details::details-content{transition:none}
+  .sample-card .sample-content{animation:none}
+  .switch-footer-text{opacity:1;transform:none}
+  .switch-viewport{clip-path:none}
+  .hero-scroll svg{animation:none}
+}
+section .sub{color:var(--muted);max-width:60ch}
+
+.switch-section{--shape-size:clamp(68px,13vw,116px);--shape-radius:clamp(16px,2.4vw,24px);--shape-gap:14px;position:relative;width:100%;height:310vh;padding:0;background:var(--bg);z-index:2}
+.switch-sticky{position:sticky;top:0;width:100%;height:100vh;overflow:hidden}
+.switch-header{position:absolute;top:26vh;left:0;right:0;z-index:5;padding-left:max(var(--px),env(safe-area-inset-left,0px));padding-right:max(var(--px),env(safe-area-inset-right,0px));text-align:center;pointer-events:none}
+.switch-heading{max-width:22ch;margin:0 auto;color:var(--ink);opacity:var(--to,1);transform:translateY(calc(var(--toy,0) * 1px));transition:color .28s ease,text-shadow .28s ease;will-change:transform,opacity}
+.switch-section.over-text .switch-heading{color:#12141c;text-shadow:0 2px 18px rgba(255,255,255,.28)}
+:root[data-theme="dark"] .switch-section.over-text .switch-heading{color:#ffffff;text-shadow:0 2px 22px rgba(12,14,22,.18)}
+.switch-viewport{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;clip-path:inset(calc(var(--et,0) * 1px) calc(var(--ex,0) * 1px) calc(var(--eb,0) * 1px) calc(var(--ex,0) * 1px) round calc(var(--er,0) * 1px));will-change:clip-path}
+.switch-section.expanded .switch-viewport{clip-path:none;will-change:auto}
+.switch-sky{position:absolute;inset:0;overflow:hidden}
+.switch-sky-img{object-position:center calc(var(--sp,0) * 100%)}
+.switch-deck{position:absolute;top:0;left:0;right:0;z-index:3;transform:translateY(calc(var(--gy,1200) * 1px));will-change:transform}
+.switch-row{position:relative;margin:0 auto;width:max-content;display:flex;align-items:center;gap:var(--shape-gap);z-index:2}
+.switch-tile,.switch-slot{width:var(--shape-size);height:var(--shape-size);border-radius:var(--shape-radius);flex-shrink:0}
+.switch-tile{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;box-shadow:0 12px 38px rgba(10,14,26,.1)}
+.switch-tile svg{width:54%;height:54%;display:block;filter:grayscale(var(--sg,0))}
+.switch-tile .ic-nlm{fill:none;stroke-width:12.5;stroke-linecap:butt;stroke-linejoin:round}
+.switch-slot{background:transparent}
+.switch-claude-tile{position:absolute;top:0;left:50%;z-index:4;width:var(--shape-size);height:var(--shape-size);border-radius:var(--shape-radius);background:hsl(14.8,63.1%,59.6%);display:grid;place-items:center;box-shadow:0 18px 44px rgba(10,14,26,.16);opacity:var(--so,0);transform:translateX(-50%) translateY(calc(var(--sy,-200) * 1px)) rotate(calc(var(--sr,0) * 1deg));will-change:transform}
+.switch-claude-tile svg{width:56%;height:56%;fill:#ffffff;stroke:none;display:block}
+.switch-ground{position:relative;z-index:1;width:100%;min-height:56vh;padding:52px max(var(--px),env(safe-area-inset-right,0px)) 120px max(var(--px),env(safe-area-inset-left,0px));overflow:hidden;box-shadow:0 -18px 52px rgba(18,20,28,.06);text-align:center}
+:root[data-theme="dark"] .switch-ground{box-shadow:0 -20px 56px rgba(0,0,0,.2)}
+.switch-ground .wrap{position:relative;z-index:1}
+.switch-footer-text{margin:0 auto;font-size:clamp(1.375rem,3vw,2rem);font-weight:700;font-family:var(--display);letter-spacing:-.015em;color:#12141c;opacity:calc(.2 + .8 * var(--sl,0));transform:translateY(calc((1 - var(--sl,0)) * 12px));transition:opacity .2s ease,transform .2s ease}
+:root[data-theme="dark"] .switch-footer-text{color:#ffffff;text-shadow:0 2px 22px rgba(12,14,22,.18)}
+
+#pasang{position:relative;width:100%;padding:0;clip-path:inset(0)}
+#pasang h2{text-align:center;padding-inline:var(--px);margin:0 0 40px}
+.install-track{position:relative;z-index:1;height:320vh;--p2:0;--s1:0;--s2:0;--s3:0}
+.install-sticky{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:72px 48px}
+.install-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center;padding-left:max(var(--px),env(safe-area-inset-left,0px),calc((100% - 1112px) / 2));padding-right:0}
+.install-steps{display:flex;flex-direction:column;gap:28px;margin:0;list-style:none;padding:0;counter-reset:s;--rail-idle:rgba(18,20,28,.16);--step-bg:rgba(255,255,255,.55);--step-bd:rgba(18,20,28,.16);--step-fg:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install-steps{--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(241,242,247,.55)}}
+:root[data-theme="dark"] .install-steps{--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(241,242,247,.55)}
+.install-steps li{position:relative;counter-increment:s;padding:0 0 0 48px;cursor:pointer}
+.install-steps li::before{content:counter(s);box-sizing:border-box;position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--step-bg);border:1.5px solid var(--step-bd);color:var(--step-fg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:700 .875rem var(--display);display:grid;place-items:center;z-index:1;transition:background .24s ease,border-color .24s ease,color .24s ease,box-shadow .24s ease}
+.install-steps li.is-done::before{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent);color:var(--accent)}
+.install-steps li.is-active::before{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent),0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+.install-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:30px;bottom:-30px;width:2px;z-index:0;background:var(--rail-idle)}
+.install-steps li:nth-child(1)::after{background:linear-gradient(to bottom,var(--accent) calc(var(--s1,0) * 100%),var(--rail-idle) calc(var(--s1,0) * 100%))}
+.install-steps li:nth-child(2)::after{background:linear-gradient(to bottom,var(--accent) calc(var(--s2,0) * 100%),var(--rail-idle) calc(var(--s2,0) * 100%))}
+.install-steps li:nth-child(3)::after{background:linear-gradient(to bottom,var(--accent) calc(var(--s3,0) * 100%),var(--rail-idle) calc(var(--s3,0) * 100%))}
+.install-step-copy{display:flex;flex-direction:column;opacity:.40;transition:opacity .28s ease}
+.install-steps li.is-done .install-step-copy{opacity:.68}
+.install-steps li.is-active .install-step-copy{opacity:1}
+.install-steps h3{font-size:1.0625rem;margin:4px 0 6px}
+.install-steps p{font-size:.875rem;color:var(--muted);line-height:1.6;max-width:48ch}
+.install-mobile-desc{display:none}
+
+/* Cara pakai: Full-bleed Limewash Background + Sticky 2-Column Stepper + Live Claude.ai Browser Window */
+#cara-kerja{position:relative;width:100%;padding-block:0;clip-path:inset(0)}
+#cara-kerja .wrap{position:relative;z-index:1;padding-top:64px}
+.how-track{position:relative;height:340vh;padding-bottom:72px}
+.how-stepper{position:sticky;top:max(64px,calc(50vh - 306px));display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:44px;align-items:start}
+.how-steps-col{display:flex;flex-direction:column;gap:18px;height:min(500px,calc(100vh - 136px));min-height:360px}
+.how-steps-col h2{font-size:clamp(1.625rem,3.2vw,2.125rem);font-weight:700;letter-spacing:-.015em;margin:0}
+.how-step-list{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.how-step-list li{flex:1;display:flex}
+.how-step-btn{flex:1;width:100%;text-align:left;background:transparent;border:0;padding:0 16px 0 0;cursor:pointer;display:flex;gap:16px;align-items:center;opacity:.56;transition:opacity .3s ease}
+.how-step-btn:hover{opacity:.8}
+.how-step-btn.active{opacity:1}
+.how-step-num{width:38px;height:38px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 24%,transparent);display:grid;place-items:center;font:700 1.0625rem/1 var(--display);color:var(--ink);flex-shrink:0;font-variant-numeric:tabular-nums;transition:background .28s ease,border-color .28s ease,color .28s ease}
+.how-step-btn.active .how-step-num{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.how-step-title{font:700 1rem/1.25 var(--display);color:var(--ink)}
+.how-mobile-caption{display:none}
+
+.claude-window{position:relative;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-border);border-radius:16px;box-shadow:0 14px 40px rgba(18,20,28,.07);overflow:hidden;display:flex;flex-direction:column;height:612px}
+:root[data-theme="dark"] .claude-window{box-shadow:0 18px 46px rgba(0,0,0,.35)}
+.claude-window svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex-shrink:0}
+.claude-window [hidden]{display:none}
+.claude-window .browser-bar{flex-shrink:0}
+.cl-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid color-mix(in srgb,var(--c-border) 65%,transparent);font-size:.875rem;font-weight:500;color:var(--c-ink);flex-shrink:0;background:var(--c-bg);position:relative;z-index:3}
+.cl-topbar-l{display:flex;align-items:center;gap:12px;min-width:0}
+.cl-topbar-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-topbar-r{display:flex;align-items:center;gap:16px;font-size:.8438rem;flex-shrink:0}
+.cl-share-btn{display:inline-flex;align-items:center;gap:5px}
+.cl-topbar svg{width:17px;height:17px;color:var(--c-ink)}
+.cl-feed{flex:1;overflow:hidden;position:relative;padding:18px 20px 24px}
+.cl-stream{display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;flex-direction:column;gap:11px;opacity:1;transform:translateY(0);transition:opacity .42s ease,transform .48s var(--ease)}
+.msg.pending{display:none}
+.msg.entering{animation:msg-in .48s var(--ease) both}
+@keyframes msg-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.cl-user-stack{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.cl-file{display:inline-flex;align-items:center;gap:11px;background:var(--c-bubble);border-radius:14px;padding:8px 14px 8px 10px;max-width:100%}
+.cl-file-ico{width:32px;height:40px;border-radius:6px;background:var(--c-card);border:1px solid var(--c-border);display:flex;flex-direction:column;justify-content:center;padding:6px 5px;flex-shrink:0}
+.cl-file-lines{display:flex;flex-direction:column;gap:4px}
+.cl-file-lines i{display:block;height:2px;border-radius:1px;background:var(--c-border)}
+.cl-file-lines i:last-child{width:65%}
+.cl-file-name{font-size:.8438rem;color:var(--c-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-cmd{background:var(--c-bubble);border-radius:14px;padding:9px 14px;font-size:.8438rem;color:var(--c-blue);font-weight:450;max-width:100%}
+.cl-meta-row{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:.7188rem;color:var(--c-muted);margin-top:-4px}
+.cl-meta-row svg{width:13.5px;height:13.5px;color:var(--c-muted)}
+.cl-loaded{font-size:.8125rem;color:var(--c-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cl-serif{font-family:var(--serif);font-size:.9688rem;line-height:1.48;color:var(--c-ink)}
+.cl-ask-status{display:inline-flex;align-items:center;gap:8px}
+.cl-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--c-amber-dot);display:grid;place-items:center;flex-shrink:0}
+.cl-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c-amber-dot)}
+.cl-ask-pill{background:var(--c-amber-bg);color:var(--c-amber-ink);font-size:.7812rem;font-weight:500;padding:3.5px 10px;border-radius:999px;line-height:1.2}
+.cl-ask-status svg{width:13px;height:13px;color:var(--c-muted)}
+.cl-ask-bar{border:1px solid var(--c-border);border-radius:14px;padding:10px 14px;font-size:.8438rem;display:flex;gap:8px;white-space:nowrap;overflow:hidden;background:var(--c-card)}
+.cl-ask-bar span:first-child{color:var(--c-muted);flex-shrink:0}
+.cl-ask-bar span:last-child{color:var(--c-ink);overflow:hidden;text-overflow:ellipsis}
+.cl-sum-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.cl-sum-q{font-size:.7812rem;color:var(--c-muted);line-height:1.35}
+.cl-sum-a{font-size:.8438rem;color:var(--c-ink);font-weight:500;margin-top:2px}
+.cl-tpl-row{display:inline-flex;align-items:center;gap:5px;font-size:.8125rem;color:var(--c-muted)}
+.cl-tpl-row svg{width:14px;height:14px}
+.cl-think{display:inline-flex;align-items:center;gap:8px;font-size:.8438rem;color:var(--c-muted)}
+.cl-think svg.ic-claude{width:15px;height:15px;fill:var(--c-terra);stroke:none;animation:cl-spin 4.5s linear infinite}
+.cl-shimmer{font-weight:500;background:linear-gradient(90deg,var(--c-muted) 0%,var(--c-muted) 35%,var(--c-ink) 50%,var(--c-muted) 65%,var(--c-muted) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cl-shimmer 2.1s linear infinite}
+@keyframes cl-spin{to{transform:rotate(360deg)}}
+@keyframes cl-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.cl-quiz-box{display:flex;flex-direction:column;gap:5px;padding:2px 0}
+.cl-quiz-h{font-size:1.3125rem;font-weight:600;line-height:1.2;color:var(--c-ink)}
+.cl-quiz-lbl{font-size:.7812rem;color:var(--c-muted);margin-top:2px}
+.cl-quiz-num{font-size:1.1875rem;font-weight:600;line-height:1.1;color:var(--c-ink);margin-top:-2px}
+.cl-quiz-btn{margin-top:4px;width:100%;padding:9px 14px;border-radius:10px;border:1px solid var(--c-border);background:var(--c-card);color:var(--c-ink);font:500 .8438rem var(--text);text-align:center}
+.cl-foot-acts{display:flex;align-items:center;gap:14px;color:var(--c-muted);font-size:.7188rem;margin-top:2px}
+.cl-foot-acts svg{width:14.5px;height:14.5px;color:var(--c-muted)}
+.cl-sheet-dock{position:absolute;left:20px;right:20px;bottom:72px;z-index:5;transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .46s var(--ease),opacity .3s ease}
+.cl-sheet-dock.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.cl-sheet{background:var(--c-card);border:1px solid var(--c-border);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.1);overflow:hidden}
+:root[data-theme="dark"] .cl-sheet{box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.cl-q-track{display:block}
+.cl-q-slide{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .32s var(--ease),opacity .2s ease}
+.cl-q-slide.active{grid-template-rows:1fr;opacity:1;pointer-events:auto}
+.cl-q-in{overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:0 18px;transition:padding .32s var(--ease)}
+.cl-q-slide.active .cl-q-in{padding:15px 18px 13px}
+.cl-q-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cl-q-title{font-size:.9062rem;font-weight:450;line-height:1.4;color:var(--c-ink)}
+.cl-q-close{color:var(--c-muted);width:16px;height:16px;margin-top:2px}
+.cl-q-opts{display:flex;flex-direction:column;gap:5.5px}
+.cl-opt{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;padding:4.5px 4px;border-radius:10px;font:inherit;font-size:.875rem;color:var(--c-ink);text-align:left;cursor:pointer}
+.cl-opt:hover{background:color-mix(in srgb,var(--c-bubble) 70%,transparent)}
+.cl-opt-k{width:25px;height:25px;border-radius:7px;background:var(--c-bubble);color:var(--c-muted);font-size:.75rem;font-weight:500;display:grid;place-items:center;flex-shrink:0}
+.cl-opt-l{flex:1;min-width:0}
+.cl-opt.is-other{cursor:default}
+.cl-opt.is-other:hover{background:transparent}
+.cl-opt.is-other .cl-opt-l{color:var(--c-muted)}
+.cl-opt-chk{width:16px;height:16px;color:var(--c-blue);opacity:0;transition:opacity .15s ease,transform .2s var(--ease);transform:scale(.8)}
+.cl-opt.selected .cl-opt-chk{opacity:1;transform:scale(1)}
+.cl-opt-mic{width:15.5px;height:15.5px;color:var(--c-ink)}
+.cl-q-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;font-size:.8125rem}
+.cl-pager{display:inline-flex;align-items:center;gap:10px;color:var(--c-muted)}
+.cl-pg-btn{border:0;background:transparent;color:var(--c-muted);padding:4px;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.cl-pg-btn:hover{background:var(--c-bubble);color:var(--c-ink)}
+.cl-pg-btn svg{width:15px;height:15px}
+.cl-skip{border:0;background:transparent;color:var(--c-ink);font:500 .8438rem var(--text);padding:5px 10px;border-radius:9px;cursor:pointer}
+.cl-skip:hover{background:var(--c-bubble)}
+.cl-send{border:0;background:var(--c-btn-bg);color:var(--c-btn-ink);font:500 .8125rem var(--text);padding:7px 15px;border-radius:10px;cursor:pointer}
+.cl-foot-area{padding:8px 20px 12px;flex-shrink:0;background:var(--c-bg);position:relative;z-index:4}
+.cl-disclaimer{font-size:.7188rem;color:var(--c-muted);padding:6px 2px 0;text-align:center}
+.cl-composer-box{display:flex;flex-direction:column;gap:5px;animation:msg-in .35s var(--ease) both}
+.cl-composer{border:1px solid var(--c-border);border-radius:18px;padding:10px 14px 9px;display:flex;flex-direction:column;gap:10px;background:var(--c-card)}
+.cl-composer-ph{font-size:.875rem;color:var(--c-muted)}
+.cl-composer-bar{display:flex;align-items:center;justify-content:space-between}
+.cl-composer-r{display:flex;align-items:center;gap:12px}
+.cl-composer svg{width:16px;height:16px;color:var(--c-ink)}
+.cl-stop{width:12px;height:12px;border-radius:3px;background:var(--c-ink)}
+.install-stage{position:relative;width:100%;height:400px;border-radius:14px 0 0 14px;border:1px solid var(--line);border-right:0;background:var(--surface);overflow:hidden}
+.install-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.install-layer-download{z-index:1;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden;transform:scale(calc(1 - var(--p2,0) * .04));opacity:calc(1 - var(--p2,0) * .25);transform-origin:center center;will-change:transform,opacity}
+.install-layer-download::before{content:"";position:absolute;width:260px;height:140px;border-radius:999px;background:var(--accent);filter:blur(72px);opacity:.32;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+.install-layer-download:has(.install-download-btn:hover)::before{transform:scale(1.18);opacity:.44}
+.install-layer-claude{z-index:2;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);display:flex;flex-direction:column;transform:translate3d(0,calc((1 - var(--p2,0)) * 100%),0);will-change:transform;box-shadow:0 -16px 40px rgba(18,20,28,calc(var(--p2,0) * .12));border-top:1px solid color-mix(in srgb,var(--line) calc(var(--p2,0) * 100%),transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install-layer-claude{background:rgba(23,26,35,.72);box-shadow:0 -16px 44px rgba(0,0,0,calc(var(--p2,0) * .42))}}
+:root[data-theme="dark"] .install-layer-claude{background:rgba(23,26,35,.72);box-shadow:0 -16px 44px rgba(0,0,0,calc(var(--p2,0) * .42))}
+.install-stage[data-ui="1"] .install-layer-download,
+.install-stage[data-ui="2"] .install-layer-claude{pointer-events:auto}
+.install-download-btn{position:relative;z-index:1;width:auto;justify-content:center;padding:12px 24px;font-size:.9375rem;border-radius:10px;transition:transform .22s var(--ease),border-color .2s ease,background .2s ease,box-shadow .22s ease}
+.install-download-btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 20px rgba(18,20,28,.07)}
+:root[data-theme="dark"] .install-download-btn:hover{box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.install-download-btn.pri:hover{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 32%,transparent)}
+.install-download-btn svg{transition:transform .32s var(--ease),color .2s ease}
+.install-download-btn:hover svg.ic-dl{animation:dl-bob .55s var(--ease)}
+@keyframes dl-bob{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}}
+.install-download-btn:hover svg.ic-chat{transform:scale(1.12) translateY(-1px)}
+.install-download-btn:hover svg.ic-plus{transform:rotate(90deg)}
+.install-download-btn svg.ic-claude{fill:hsl(14.8,63.1%,59.6%);stroke:none}
+.install-tree{display:flex;width:100%;height:100%;flex-direction:column;align-items:stretch;background:transparent;overflow-y:auto}
+.tree-url{display:flex;align-items:center;gap:6px;padding:6px 12px;background:color-mix(in srgb,var(--soft) 72%,transparent);border-bottom:1px solid var(--line);font:500 .75rem var(--text);color:var(--muted);text-decoration:none;transition:color .16s ease}
+.tree-url:hover{color:var(--ink)}
+.tree-url i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;flex:0 0 7px}
+.tree-url-pill{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.7188rem;color:var(--muted)}
+.tree-url-pill svg.ic-claude{width:11px;height:11px;fill:hsl(14.8,63.1%,59.6%);stroke:none}
+.tree-body{display:flex;flex-direction:column;align-items:flex-start;padding:6px 14px 16px}
+.tree-node{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:2px 7px;border-radius:7px;font:600 .7812rem/1.3 var(--text);color:var(--ink);text-decoration:none;cursor:pointer;transition:background .16s ease,color .16s ease}
+.tree-node:hover{background:var(--soft);color:var(--accent)}
+.tree-node svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 14px;transition:transform .28s var(--ease)}
+.tree-node svg.ic-claude{fill:hsl(14.8,63.1%,59.6%);stroke:none}
+svg.ic-prof{background:var(--accent);border-radius:50%;fill:var(--accent-ink);stroke:none}
+.tree-node svg.ic-prof{width:16px;height:16px;flex:0 0 16px}
+.ui-chip svg.ic-prof{width:14px;height:14px;fill:var(--accent-ink);stroke:none;vertical-align:-.18em;margin-right:4px}
+.tree-node.is-open svg.ic-set{transform:rotate(90deg);color:var(--accent)}
+.tree-node.is-open svg.ic-plug{transform:rotate(-12deg);color:var(--accent)}
+.tree-node.is-open svg.ic-chev{transform:rotate(180deg);color:var(--accent)}
+.tree-node.is-open{color:var(--muted);font-weight:500}
+.tree-node.is-target{background:var(--accent-soft);color:var(--accent)}
+.cap-card{display:flex;flex-direction:column;min-width:236px;max-width:300px;border:1px solid var(--line);border-radius:9px;background:var(--surface);overflow:hidden;margin:1px 0 2px}
+.cap-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;border:0;background:transparent;padding:5px 10px;font:500 .7188rem/1.3 var(--text);color:var(--ink);text-align:left;cursor:pointer;transition:background .16s ease}
+.cap-row + .cap-row{border-top:1px solid var(--line)}
+.cap-row:hover{background:var(--soft)}
+.cap-sw{position:relative;width:30px;height:16px;border-radius:999px;background:var(--line);flex:0 0 30px;transition:background .24s var(--ease)}
+.cap-sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .24s var(--ease)}
+.cap-row.is-on .cap-sw{background:#2b7fff}
+.cap-row.is-on .cap-sw::after{transform:translateX(14px)}
+.up-drop{display:inline-flex;align-items:center;gap:8px;min-width:236px;max-width:300px;padding:6px 10px;border:1.5px dashed var(--faint);border-radius:9px;background:var(--surface);color:var(--muted);font:500 .7188rem/1.3 var(--text);cursor:pointer;margin:1px 0 2px;transition:border-color .2s ease,color .2s ease}
+.up-drop:hover{border-color:var(--accent);color:var(--ink)}
+.up-drop svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
+.tree-branch{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .28s var(--ease),opacity .22s ease}
+.tree-branch.open{grid-template-rows:1fr;opacity:1;pointer-events:auto}
+.tree-branch > div{overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
+.tree-group{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.tree-group.has-next::after{content:"";position:absolute;left:15px;top:12px;bottom:-2px;width:1.5px;background:var(--faint)}
+.tree-row{position:relative;padding-left:30px;padding-top:2px;transform:translateY(-4px);transition:transform .28s var(--ease)}
+.tree-branch.open > div > .tree-row{transform:translateY(0)}
+.tree-row::before{content:"";position:absolute;left:15px;top:2px;width:11px;height:11px;border-left:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transition:border-color .2s ease}
+.tree-row:hover::before{border-color:var(--accent)}
+.tree-nested{margin-left:30px}
+.ins-or{font-size:.7812rem;color:var(--faint)}
+.ui-chip{display:inline;white-space:nowrap;font-weight:500;color:var(--ink)}
+.ui-chip svg{display:inline-block;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;margin-right:4px}
+.ui-chip svg.ic-chev{margin:0 0 0 3px}
+.ui-sep{display:inline;margin:0 3px;color:var(--faint)}
+.ui-sep svg{display:inline-block;width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
+.cmd-link{color:var(--accent);font-weight:500;overflow-wrap:anywhere}
+.install-highlight{font-weight:500;color:var(--ink)}
+
+#demo{position:relative;width:100%;clip-path:inset(0)}
+#demo > .wrap{position:relative;z-index:1}
+.demo-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start;margin-top:28px}
+.demo-left{min-width:0;display:flex;flex-direction:column;gap:12px}
+.demo-tabs{display:inline-flex;flex-shrink:0;gap:4px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.demo-tab{border:0;background:transparent;color:var(--muted);font:600 .8125rem var(--text);padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
+.demo-tab:hover{color:var(--ink)}
+.demo-tab.active{background:var(--accent);color:var(--accent-ink)}
+.highlight-panel{display:flex;flex-direction:column;gap:10px;padding:8px 0 0;animation:src-in .3s cubic-bezier(.22,1,.36,1) both}
+.highlight-slide{animation:src-in .28s cubic-bezier(.22,1,.36,1) both}
+.highlight-slide h3{font-size:1.25rem;color:var(--ink);margin-bottom:6px}
+.highlight-slide p{font-size:.9062rem;line-height:1.6;color:var(--muted)}
+.highlight-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.highlight-bar{border:0;background:transparent;padding:6px 0;cursor:pointer;display:block}
+.highlight-bar i{display:block;height:3.5px;border-radius:999px;background:var(--track);overflow:hidden;position:relative;transition:background .2s ease}
+.highlight-bar:hover i{background:color-mix(in srgb,var(--accent) 28%,var(--track))}
+.highlight-bar i::after{content:"";position:absolute;inset:0;border-radius:999px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.highlight-bar.active i::after{transform:scaleX(1)}
+#a{position:relative;z-index:2;transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+#a.swapping{opacity:0;transform:translateY(4px)}
+#a.has-hl > :not(.hl-focus):not(:has(.hl-focus)){opacity:.22;filter:saturate(.35);transition:opacity .3s ease,filter .3s ease}
+#a.has-hl :not(.hl-focus) > .o:not(.hl-focus):not(:has(.hl-focus)){opacity:.25;transition:opacity .3s ease}
+#a.has-hl .o:has(.exp.hl-focus) .o-txt,#a.has-hl .o:has(.exp.hl-focus) .fb{opacity:.32;transition:opacity .3s ease}
+#a .hl-focus{position:relative;z-index:2;opacity:1;transition:opacity .3s ease}
+#a .exp.hl-focus{color:var(--ink)}
+.quiz-window{position:relative}
+.quiz-window:has(#a.has-hl){min-height:420px}
+.highlight-beam{position:absolute;top:0;left:0;width:calc(var(--bw,0) * 1px);height:calc(var(--bh,0) * 1px);transform:translate3d(calc(var(--bx,0) * 1px),calc(var(--by,0) * 1px),0);border-radius:calc(var(--br,12) * 1px);background:color-mix(in srgb,var(--accent) 5%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:0 8px 28px color-mix(in srgb,var(--accent) 7%,transparent);opacity:0;pointer-events:none;z-index:5;transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),border-radius .45s cubic-bezier(.22,1,.36,1),opacity .24s ease}
+.highlight-beam.on{opacity:1}
+.sample-card{background:var(--soft);border-radius:14px;padding:16px 20px;font-size:.875rem;color:var(--muted)}
+.sample-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sample-card h3{font-size:.9375rem;color:var(--ink);margin:0}
+.sample-card p+p{margin-top:10px}
+.sample-body{max-height:42rem;overflow:hidden;transition:max-height .36s cubic-bezier(.22,1,.36,1)}
+.sample-card.is-collapsed .sample-body{max-height:6.75rem;-webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent);mask-image:linear-gradient(to bottom,#000 52%,transparent)}
+.sample-card .sample-content{padding-top:10px}
+.sample-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .16s ease,color .16s ease,background .16s ease}
+.sample-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.sample-toggle svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sample-toggle .ic-expand{display:none}
+.sample-card.is-collapsed .sample-toggle .ic-collapse{display:none}
+.sample-card.is-collapsed .sample-toggle .ic-expand{display:block}
+@keyframes src-in{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.quiz-window{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;min-width:0;animation:src-in .3s cubic-bezier(.22,1,.36,1) both}
+#panel-demo{--accent:hsl(14.8,63.1%,54%);--accent-ink:#ffffff;--accent-soft:rgba(217,119,87,.14)}
+:root[data-theme="dark"] #panel-demo{--accent:hsl(14.8,63.1%,59.6%);--accent-ink:#141413;--accent-soft:rgba(217,119,87,.18)}
+.quiz-window #a{padding:22px}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block;flex:0 0 10px}
+.browser-bar .url{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;margin-left:8px;height:26px;border-radius:13px;background:var(--surface);border:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+.browser-bar .url svg{width:14px;height:14px;fill:hsl(14.8,63.1%,59.6%);stroke:none;flex:0 0 14px}
+
+/* kuis */
+#a{width:100%;color:var(--ink)}
+#a button{font-family:var(--text);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.8125rem;cursor:pointer}
+#a button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#a button.txt{background:none;border:0;border-radius:0;padding:0;margin-top:18px;font-size:1.125rem}
+#a button.nav{display:inline-flex;align-items:center;gap:6px}
+#a button.q-start{width:100%;margin-top:18px;padding:11px 16px;font-size:.875rem}
+#a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+#a svg.ic-ok{color:var(--ok-ink)}
+#a svg.ic-no{color:var(--no-ink)}
+#a .q-title{font-family:var(--display);font-size:1.375rem;font-weight:700;margin-bottom:16px}
+#a .q-label{font-size:.8125rem;color:var(--muted)}
+#a .q-count{font-size:1.25rem;font-weight:600}
+#a .sc-head{display:flex;justify-content:space-between;align-items:flex-start}
+#a .sc-label{font-size:1.125rem}
+#a .sc-val{font-family:var(--display);font-size:2rem;font-weight:700}
+#a progress.sc-bar{appearance:none;-webkit-appearance:none;display:block;width:100%;height:22px;border:0;border-radius:99px;overflow:hidden;margin:10px 0 16px;background:var(--track)}
+#a progress.sc-bar::-webkit-progress-bar{background:var(--track);border-radius:99px}
+#a progress.sc-bar::-webkit-progress-value{background:var(--accent)}
+#a progress.sc-bar::-moz-progress-bar{background:var(--accent)}
+#a .sc-legend{font-size:.8125rem;display:flex;flex-wrap:wrap;gap:18px}
+#a .lg{display:inline-flex;align-items:center;gap:6px}
+#a .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+#a .g button{display:flex;align-items:center;justify-content:center;height:40px;min-width:0;padding:0;border-radius:8px;line-height:1}
+#a .g button.ans{background:var(--soft)}
+#a .g button.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
+#a .g button.no{background:var(--no-bg);border-color:var(--no-line);color:var(--no-ink)}
+#a .g button.cur{border-width:3px;border-color:var(--accent)}
+#a .g button.cur.rev{border-color:var(--line)}
+#a .g button.cur.ok{border-color:var(--ok-line)}
+#a .g button.cur.no{border-color:var(--no-line)}
+#a .q-stem{font-size:.9375rem;font-weight:500;line-height:1.6}
+#a .o{display:flex;gap:10px;align-items:flex-start;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:10px 0 0;font-size:.8438rem;line-height:1.5;cursor:pointer}
+#a .o.ok{background:var(--ok-bg);border-color:var(--ok-line);--rc:var(--ok-ink)}
+#a .o.no{background:var(--no-bg);border-color:var(--no-line);--rc:var(--no-ink)}
+#a .o input{appearance:none;-webkit-appearance:none;width:16px;height:16px;padding:0;margin:2px 0 0;flex:0 0 16px;border-radius:50%;border:2px solid var(--muted);background:var(--surface)}
+#a .o input:checked{border:5px solid var(--rc,var(--accent))}
+#a .fb{display:flex;font-weight:600;margin-top:4px}
+#a .fb.ok{color:var(--ok-ink)}
+#a .fb.no{color:var(--no-ink)}
+#a .exp{color:var(--muted);font-size:.7812rem;margin-top:6px}
+#a .navs{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+#a .status{font-size:.8125rem;margin-top:8px;min-height:20px}
+#a .k{width:10px;height:10px;border-radius:50%;display:inline-block;margin:0 3px;background:var(--faint)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+details{border-bottom:1px solid var(--line);padding-block:16px}
+details summary{font:600 1rem var(--display);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details summary::-webkit-details-marker{display:none}
+details summary svg{width:18px;height:18px;flex:0 0 18px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+details[open] summary svg{transform:rotate(180deg)}
+details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size .32s cubic-bezier(.22,1,.36,1),opacity .24s ease,content-visibility .32s allow-discrete}
+details[open]::details-content{block-size:auto;opacity:1}
+details p{margin-top:10px;color:var(--muted);font-size:.9375rem;max-width:68ch}
+.faq-list{margin-top:26px;border-top:1px solid var(--line)}
+
+footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),env(safe-area-inset-left,0px))}
+.footer-inner{border-top:1px solid var(--line);padding-block:32px 48px;font-size:.8125rem;color:var(--muted);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+@media (max-width:1024px){
+  :root{--px:48px}
+  section{padding-block:48px}
+  .hero-content{padding-block:96px 32px}
+  .how-stepper{gap:32px}
+  .demo-grid{gap:24px;margin-top:24px}
+  .install-grid{gap:32px}
+  #pasang h2{margin:0 0 32px}
+  .claude-window,.cl-sheet,.cl-composer{border-radius:14px}
+  .quiz-window,.sample-card,.highlight-panel{border-radius:12px}
+  .install-stage{border-radius:12px 0 0 12px}
+  .btn,.install-download-btn{border-radius:9px}
+}
+@media (max-width:788px){
+  :root{--px:24px}
+  .demo-grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+  .highlight-panel{max-height:none}
+  .hero-content{min-height:100svh;padding-block:96px 48px;gap:24px}
+  .hero-footer{flex-direction:column;align-items:flex-start;padding-top:0}
+  .install-track{height:300vh}
+  .install-sticky{position:sticky;top:0;height:100svh;min-height:0;padding-block:64px 16px;justify-content:flex-start}
+  #pasang h2{font-size:clamp(1.25rem,5.4vw,1.625rem);margin:0 0 12px}
+  .install-grid{flex:1 1 0;min-height:0;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-left:max(var(--px),env(safe-area-inset-left,0px));padding-right:max(var(--px),env(safe-area-inset-right,0px))}
+  .install-steps{width:100%;max-width:100%;min-width:0;flex:0 0 auto;flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:0;margin:0;padding:4px calc(50% - 105px);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x mandatory;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+  .install-steps.is-dragging{cursor:grabbing;scroll-snap-type:none}
+  .install-steps::-webkit-scrollbar{display:none}
+  .install-steps li{position:relative;flex:0 0 210px;width:210px;min-width:210px;max-width:210px;scroll-snap-align:center;padding:4px 10px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .install-steps li::before{position:relative;left:auto;top:auto;width:26px;height:26px;border-radius:8px;font-size:.75rem;line-height:1;flex:0 0 26px}
+  .install-steps li:not(:last-child)::after{position:absolute;left:calc(50% + 11px);right:calc(-50% + 11px);top:16px;bottom:auto;width:auto;height:2px;margin:0;border-radius:0;transform:none}
+  .install-steps li:nth-child(1)::after{background:linear-gradient(to right,var(--accent) calc(var(--s1,0) * 100%),var(--rail-idle) calc(var(--s1,0) * 100%))}
+  .install-steps li:nth-child(2)::after{background:linear-gradient(to right,var(--accent) calc(var(--s2,0) * 100%),var(--rail-idle) calc(var(--s2,0) * 100%))}
+  .install-steps li:nth-child(3)::after{background:linear-gradient(to right,var(--accent) calc(var(--s3,0) * 100%),var(--rail-idle) calc(var(--s3,0) * 100%))}
+  .install-steps li .install-step-copy{display:contents;opacity:1}
+  .install-steps li .install-step-copy h3{margin:0;font-size:.7812rem;line-height:1.3;text-align:center;white-space:normal;max-width:100%;color:var(--muted);transition:color .22s ease}
+  .install-steps li.is-done .install-step-copy h3{color:var(--ink);opacity:.78}
+  .install-steps li.is-active .install-step-copy h3{color:var(--ink)}
+  .install-steps li .install-step-copy p{display:none}
+  .install-mobile-desc{display:block;width:100%;flex:0 0 auto;text-align:center;min-height:42px}
+  .install-mobile-desc p{font-size:.8438rem;color:var(--muted);line-height:1.5;max-width:56ch;margin:0 auto}
+  .install-stage{flex:1 1 0;min-height:0;height:auto;width:100%;max-width:100%;min-width:0;border-radius:12px;border-right:1px solid var(--line)}
+  .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel{border-radius:12px}
+  .btn,.install-download-btn{border-radius:8px}
+  #cara-kerja .wrap{padding-top:0}
+  .how-track{height:300vh;padding-bottom:0}
+  .how-stepper{position:sticky;top:0;height:100svh;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-block:68px 16px}
+  .how-steps-col{width:100%;max-width:100%;min-width:0;height:auto;min-height:0;flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
+  .how-steps-col h2{font-size:clamp(1.25rem,5.4vw,1.625rem);margin:0;text-align:center}
+  .how-step-list{width:100%;max-width:100%;min-width:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;margin:0;padding:2px 18px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  .how-step-list::-webkit-scrollbar{display:none}
+  .how-step-list li{flex:0 0 auto;scroll-snap-align:center}
+  .how-step-btn{padding:6px 12px 6px 6px;width:auto;gap:8px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.68;transition:opacity .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+  .how-step-btn.active{opacity:1;border-color:var(--accent);background:var(--surface);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .how-step-btn .how-step-title{display:inline;font-size:.8125rem;white-space:nowrap}
+  .how-step-num{width:24px;height:24px;font-size:.75rem}
+  .how-mobile-caption{display:none}
+  .claude-window{flex:1 1 0;width:100%;max-width:100%;min-width:0;min-height:0;height:auto}
+  header nav,header nav ul{gap:14px}
+  section{padding-block:48px}
+  .faq-list{margin-top:20px}
+  details{padding-block:14px}
+  .footer-inner{padding-block:28px 40px;gap:14px}
+}
+@media (max-width:768px){
+  .navbar-inner{padding-block:12px;flex-wrap:nowrap;gap:12px}
+  header nav{display:contents}
+  .brand{order:1;position:relative;z-index:1001}
+  .navbar-controls{order:2;position:relative;z-index:1001}
+  .nav-control.menu-btn{display:inline-flex}
+  header nav ul{position:fixed;inset:0;width:100%;height:100dvh;z-index:1000;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:88px max(24px,env(safe-area-inset-left,0px)) 36px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);clip-path:circle(0px at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:none;visibility:hidden;transition:clip-path .56s cubic-bezier(.4,0,.2,1),visibility 0s linear .56s}
+  header.navbar.menu-open nav ul{clip-path:circle(150vmax at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:auto;visibility:visible;transition:clip-path .64s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
+  header nav li{width:100%}
+  header nav li a{display:inline-block;padding:8px 0;font:700 clamp(1.75rem,7.5vw,2.375rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);clip-path:inset(0 0 100% 0);transform:translateY(22px);opacity:0;transition:clip-path .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1),opacity .24s ease,color .18s ease}
+  header.navbar.menu-open nav li a{clip-path:inset(0 0 0% 0);transform:translateY(0);opacity:1;transition:clip-path .48s cubic-bezier(.22,1,.36,1),transform .48s cubic-bezier(.22,1,.36,1),opacity .36s ease,color .18s ease}
+  header.navbar.menu-open nav li:nth-child(1) a{transition-delay:.14s,.14s,.14s,0s}
+  header.navbar.menu-open nav li:nth-child(2) a{transition-delay:.21s,.21s,.21s,0s}
+  header.navbar.menu-open nav li:nth-child(3) a{transition-delay:.28s,.28s,.28s,0s}
+  header.navbar.menu-open nav li:nth-child(4) a{transition-delay:.35s,.35s,.35s,0s}
+  header nav li a:hover,header nav li a:focus-visible{color:var(--accent)}
+  .hero-content{padding-block:88px 48px}
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){
+  header nav ul,header nav li a,.menu-bars i{transition:none}
+}
+@media (max-width:425px){
+  :root{--px:16px}
+  section{padding-block:32px}
+  .hero-content{padding-block:80px 32px;gap:16px}
+  .hero-content h1{font-size:clamp(1.75rem,8.2vw,2.375rem)}
+  .hero-content p.lead{font-size:.9375rem}
+  .how-stepper,.install-sticky{padding-block:64px 12px}
+  .how-stepper,.install-grid{gap:12px}
+  .how-step-btn .how-step-title{font-size:.7812rem}
+  .cl-topbar{padding:8px 10px;gap:6px}
+  .cl-feed{padding:14px 12px 20px}
+  .cl-sheet-dock{left:12px;right:12px;bottom:66px}
+  .cl-sheet{max-height:calc(100% - 16px);overflow-y:auto}
+  .cl-q-slide.active .cl-q-in{padding:12px 14px;gap:6px}
+  .cl-q-opts{gap:5px}
+  .cl-q-foot{padding-top:4px}
+  .cl-foot-area{padding:6px 12px 10px}
+  .cl-composer{padding:8px 12px 7px;gap:6px}
+  .switch-section{--shape-size:clamp(56px,18vw,84px);--shape-gap:10px}
+  .switch-header{top:20vh}
+  .switch-heading{font-size:clamp(1.375rem,6.8vw,1.875rem);padding-inline:8px}
+  .switch-footer-text{font-size:clamp(1.25rem,6vw,1.625rem)}
+  .demo-header{gap:12px}
+  .demo-grid{gap:16px;margin-top:18px}
+  .demo-tabs{width:100%}
+  .demo-tab{flex:1;text-align:center}
+  .sample-card,.highlight-panel{padding:16px 14px}
+  #a{padding:14px}
+  #a .hd{flex-wrap:wrap;gap:8px}
+  #a .navs{flex-wrap:wrap}
+  section h2.reveal-heading{min-height:70vh;line-height:1.38}
+  .install-steps li .install-step-copy h3{font-size:.7812rem}
+  .install-mobile-desc p{font-size:.8125rem}
+  .tree-body{padding:8px 10px 14px}
+  .tree-branch > div,.tree-group,.tree-row{max-width:100%}
+  .tree-row{padding-left:22px}
+  .tree-nested{margin-left:18px}
+  .tree-row::before{left:8px;width:10px;height:10px}
+  .tree-group.has-next::after{left:8px}
+  .cap-card,.up-drop{min-width:0;width:100%;max-width:100%;border-radius:8px}
+  .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel,.install-stage{border-radius:10px}
+  .sample-toggle,.install-steps li::before{border-radius:7px}
+  .cap-row{gap:10px;padding:6px 9px}
+  .faq-list{margin-top:18px}
+  details{padding-block:12px}
+  details summary{font-size:.9375rem}
+  details p{font-size:.875rem}
+  .footer-inner{padding-block:24px 32px;gap:12px}
+}
+@media (max-width:375px){
+  :root{--px:12px}
+  section{padding-block:36px}
+  .install-grid{gap:8px}
+  .navbar-inner{padding-block:10px;gap:8px}
+  .navbar-controls{gap:6px}
+  .nav-control.btn-github{padding:0;width:34px}
+  .nav-control.btn-github span{display:none}
+  .hero-content h1{font-size:1.6875rem}
+  section h2{font-size:1.4375rem}
+  #pasang h2{margin:0 0 8px}
+  .how-stepper,.install-sticky{padding-block:58px 10px}
+  .how-stepper{gap:8px}
+  .cl-share-btn span{display:none}
+  .cl-bubble{max-width:92%;font-size:.8125rem}
+  .cl-q-title{font-size:.8438rem}
+  .cl-opt{font-size:.7812rem;padding:7px 9px;border-radius:8px}
+  .sample-card,.highlight-panel{padding:14px 12px}
+  #a{padding:12px}
+  .install-mobile-desc p{font-size:.7812rem}
+  .footer-inner{padding-block:20px 28px;font-size:.75rem;gap:10px}
+}
+@media (max-width:320px){
+  section{padding-block:32px}
+  .hero-content{padding-block:76px 36px;gap:16px}
+  .how-stepper,.install-sticky{padding-block:54px 8px}
+  .cl-feed{padding:10px 10px 16px}
+  .cl-foot-area{padding:5px 10px 8px}
+  .cl-sheet-dock{left:10px;right:10px;bottom:62px}
+  .how-step-btn{padding:5px 10px 5px 5px;gap:6px}
+  .how-step-num{width:22px;height:22px;font-size:.7188rem}
+  .how-step-btn .how-step-title{font-size:.75rem}
+  .demo-tab{font-size:.75rem;padding:6px 8px}
+  .sample-card,.highlight-panel{padding:12px 10px}
+  #a{padding:10px}
+  .install-steps{padding:4px calc(50% - 88px)}
+  .install-steps li{flex:0 0 176px;width:176px;min-width:176px;max-width:176px;padding:4px 8px 0;gap:6px}
+  .install-steps li::before{width:24px;height:24px;border-radius:6px;font-size:.7188rem;flex-basis:24px}
+  .install-steps li:not(:last-child)::after{left:calc(50% + 10px);right:calc(-50% + 10px);top:15px}
+  .install-steps li .install-step-copy h3{font-size:.75rem}
+  .install-mobile-desc p{font-size:.75rem}
+  .tree-node{font-size:.75rem;padding:2px 5px}
+  .tree-row{padding-left:19px}
+  .tree-nested{margin-left:14px}
+  .tree-row::before{left:6px;width:9px;height:10px}
+  .tree-group.has-next::after{left:6px}
+  .cap-row,.up-drop{font-size:.6875rem}
+  .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel,.install-stage{border-radius:8px}
+  .cap-card,.up-drop,.sample-toggle{border-radius:6px}
+  details{padding-block:10px}
+}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
+::view-transition-old(root),
+::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2;animation:vt-circle-in .72s cubic-bezier(.4,0,.2,1) both}
+@keyframes vt-circle-in{
+  from{clip-path:circle(0px at calc(var(--tx,50) * 1px) calc(var(--ty,50) * 1px))}
+  to{clip-path:circle(calc(var(--tr,1200) * 1px) at calc(var(--tx,50) * 1px) calc(var(--ty,50) * 1px))}
+}
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="wrap navbar-inner">
+    <a class="brand" href="#atas" aria-label="Kuis NotebookLM"><i><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></i></a>
+    <nav aria-label="Navigasi">
+      <ul id="nav-menu">
+        <li><a href="#cara-kerja" data-i18n="nav.how">Cara pakai</a></li>
+        <li><a href="#demo" data-i18n="nav.demo">Demo</a></li>
+        <li><a href="#pasang" data-i18n="nav.ins">Pasang</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">Tanya jawab</a></li>
+      </ul>
+      <div class="navbar-controls">
+        <a class="nav-control btn-github" href="https://github.com" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>GitHub</span></a>
+        <button type="button" id="lang-btn" class="nav-control lang-toggle" aria-label="Ganti bahasa"><span class="l-id">ID</span><span class="l-en">EN</span></button>
+        <button type="button" id="theme-btn" class="nav-control icon-btn" aria-label="Ganti tema">
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+        </button>
+        <button type="button" id="menu-btn" class="nav-control icon-btn menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="hero-section" id="atas">
+  <img class="section-bg bg-light" src="img/Notebook_and_coffee_on_desk_cf33afcf.jpg" alt="" aria-hidden="true">
+  <img class="section-bg bg-dark" src="img/Using_the_provided_bright_study_3a42c138.jpg" alt="" aria-hidden="true">
+  <div class="wrap hero-content">
+    <div class="hero-main">
+      <h1 data-i18n="hero.title">Tempel materi, dapat kuis pilihan ganda.</h1>
+    </div>
+    <div class="hero-footer">
+      <p class="lead" data-i18n="hero.lead">Ubah catatan kuliah, ringkasan bab, atau file teks jadi kuis interaktif bergaya NotebookLM langsung di claude.ai.</p>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#cara-kerja" aria-label="Scroll ke bawah">
+    <svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+  </a>
+</div>
+<main>
+  <section id="cara-kerja">
+    <img class="section-bg bg-light" src="img/Limewash_plaster_wall_in_daylight_376175e2.jpg" alt="" aria-hidden="true">
+    <img class="section-bg bg-dark" src="img/Limewash_plaster_wall_in_daylight_2d50d9e8.jpg" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="how-track" id="card-track">
+        <div class="how-stepper">
+          <div class="how-steps-col">
+            <h2 data-i18n="how.title">Alur buat kuis di claude.ai</h2>
+            <ol class="how-step-list" id="st-list" role="tablist" aria-label="Langkah cara pakai">
+              <li><button type="button" class="how-step-btn active" role="tab" aria-selected="true" data-step="0"><span class="how-step-num">1</span><span class="how-step-title" data-i18n="how.s1t">Kirim materi &amp; panggil skill</span></button></li>
+              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="1"><span class="how-step-num">2</span><span class="how-step-title" data-i18n="how.s2t">Pilih judul mata kuliah</span></button></li>
+              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="2"><span class="how-step-num">3</span><span class="how-step-title" data-i18n="how.s3t">Tentukan jumlah soal</span></button></li>
+              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="3"><span class="how-step-num">4</span><span class="how-step-title" data-i18n="how.s4t">Atur panjang pembahasan</span></button></li>
+              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="4"><span class="how-step-num">5</span><span class="how-step-title" data-i18n="how.s5t">Claude menyusun kuis</span></button></li>
+              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="5"><span class="how-step-num">6</span><span class="how-step-title" data-i18n="how.s6t">Kerjakan langsung di chat</span></button></li>
+            </ol>
+            <p class="how-mobile-caption" id="st-mob-cap" aria-live="polite">Kirim materi &amp; panggil skill</p>
+          </div>
+          <div class="claude-window" id="cl-stage" aria-live="polite">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg class="ic-claude" viewBox="0 0 100 100"><path/></svg>claude.ai</span></div>
+            <div class="cl-topbar" aria-hidden="true">
+              <div class="cl-topbar-l">
+                <svg class="ic-sidebar" viewBox="0 0 24 24"><path/></svg>
+                <span class="cl-topbar-title" id="cl-chat-title" data-i18n="howUi.chatTitle">Kuis dari catatan</span>
+                <svg class="ic-dots" viewBox="0 0 24 24"><path/></svg>
+              </div>
+              <div class="cl-topbar-r">
+                <svg class="ic-list" viewBox="0 0 24 24"><path/></svg>
+                <span class="cl-share-btn"><svg class="ic-share" viewBox="0 0 24 24"><path/></svg><span>Share</span></span>
+              </div>
+            </div>
+            <div class="cl-feed" id="cl-feed">
+              <div class="cl-stream" id="cl-stream">
+                <div class="msg" id="msg-1">
+                  <div class="cl-user-stack">
+                    <div class="cl-file">
+                      <span class="cl-file-ico" aria-hidden="true"><span class="cl-file-lines"><i></i><i></i><i></i><i></i></span></span>
+                      <span class="cl-file-name" data-i18n="howUi.file">Catatan</span>
+                    </div>
+                    <div class="cl-cmd">/google-gemini-notebook-llm-quiz</div>
+                  </div>
+                  <div class="cl-meta-row" aria-hidden="true">
+                    <svg class="ic-refresh" viewBox="0 0 24 24"><path/></svg>
+                    <svg class="ic-copy" viewBox="0 0 24 24"><path/></svg>
+                  </div>
+                  <div class="cl-loaded"><span>Loaded skill</span><span>google-gemini-notebook-llm-quiz</span></div>
+                  <p class="cl-serif" data-i18n="howUi.intro">Siap, saya akan buat kuisnya dari catatanmu. Ada tiga hal yang perlu dipilih dulu.</p>
+                  <div class="cl-ask-status" id="ask-status">
+                    <span class="cl-dot" aria-hidden="true"></span>
+                    <span class="cl-ask-pill">Asking a question</span>
+                    <svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+                  </div>
+                  <div class="cl-ask-bar" id="ask-bar">
+                    <span>Asking a question</span>
+                    <span data-i18n="howUi.q1">Nama mata kuliahnya apa? (boleh ketik sendiri)</span>
+                  </div>
+                </div>
+                <div class="msg pending" id="msg-2">
+                  <div class="cl-sum-card">
+                    <div>
+                      <div class="cl-sum-q" data-i18n="howUi.q1">Nama mata kuliahnya apa? (boleh ketik sendiri)</div>
+                      <div class="cl-sum-a" id="sum-0">Tanpa nama</div>
+                    </div>
+                    <div>
+                      <div class="cl-sum-q" data-i18n="howUi.q2">Berapa jumlah soalnya? (boleh ketik angka lain)</div>
+                      <div class="cl-sum-a" id="sum-1">10</div>
+                    </div>
+                    <div>
+                      <div class="cl-sum-q" data-i18n="howUi.q3">Seberapa panjang pembahasan tiap pilihan?</div>
+                      <div class="cl-sum-a" id="sum-2">Sedang (2-3 kalimat)</div>
+                    </div>
+                  </div>
+                  <div class="cl-tpl-row">
+                    <span>Read the quiz template</span>
+                    <svg class="ic-chev-r" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+                  </div>
+                  <p class="cl-serif" data-i18n="howUi.ready">Soalnya sudah siap, ini kuisnya.</p>
+                  <div class="cl-think" id="think-row">
+                    <svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
+                    <span class="cl-shimmer">Thinking</span>
+                  </div>
+                </div>
+                <div class="msg pending" id="msg-3">
+                  <div class="cl-quiz-box">
+                    <div class="cl-quiz-h" data-i18n="howUi.quizTitle">Kuis</div>
+                    <div class="cl-quiz-lbl" data-i18n="howUi.quizCount">Jumlah soal</div>
+                    <div class="cl-quiz-num" id="quiz-num">10</div>
+                    <div class="cl-quiz-btn" data-i18n="howUi.start">Mulai kuis</div>
+                  </div>
+                  <p class="cl-serif" data-i18n="howUi.outro">Kuis berisi 10 soal, semuanya dari catatanmu, dengan pembahasan tiap pilihan yang muncul saat kamu menekan “Tinjau” setelah selesai. Karena kamu memilih tanpa nama mata kuliah, judulnya hanya “Kuis”.</p>
+                  <div class="cl-foot-acts" aria-hidden="true">
+                    <svg class="ic-copy" viewBox="0 0 24 24"><path/></svg>
+                    <svg class="ic-vol" viewBox="0 0 24 24"><path/></svg>
+                    <svg class="ic-up" viewBox="0 0 24 24"><path/></svg>
+                    <svg class="ic-down" viewBox="0 0 24 24"><path/></svg>
+                    <svg class="ic-refresh" viewBox="0 0 24 24"><path/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cl-sheet-dock" id="cl-sheet-dock">
+              <div class="cl-sheet">
+                <div class="cl-q-track" id="cl-q-track">
+                  <div class="cl-q-slide" data-group="0">
+                    <div class="cl-q-in">
+                    <div class="cl-q-head">
+                      <div class="cl-q-title" data-i18n="howUi.q1">Nama mata kuliahnya apa? (boleh ketik sendiri)</div>
+                      <svg class="ic-x cl-q-close" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+                    </div>
+                    <div class="cl-q-opts">
+                      <button type="button" class="cl-opt"><span class="cl-opt-k">A</span><span class="cl-opt-l" data-i18n="howUi.q1a">Ambil dari materi</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <button type="button" class="cl-opt selected"><span class="cl-opt-k">B</span><span class="cl-opt-l" data-i18n="howUi.q1b">Tanpa nama</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <div class="cl-opt is-other"><span class="cl-opt-k">C</span><span class="cl-opt-l">Something else</span><svg class="ic-mic cl-opt-mic" viewBox="0 0 24 24"><path/></svg></div>
+                    </div>
+                    <div class="cl-q-foot">
+                      <div class="cl-pager">
+                        <button type="button" class="cl-pg-btn" data-go="0" aria-label="Sebelumnya"><svg class="ic-chev-l" viewBox="0 0 24 24"><path/></svg></button>
+                        <span>1 of 3</span>
+                        <button type="button" class="cl-pg-btn" data-go="2" aria-label="Berikutnya"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></button>
+                      </div>
+                      <button type="button" class="cl-skip" data-go="2">Skip</button>
+                    </div>
+                    </div>
+                  </div>
+                  <div class="cl-q-slide" data-group="1">
+                    <div class="cl-q-in">
+                    <div class="cl-q-head">
+                      <div class="cl-q-title" data-i18n="howUi.q2">Berapa jumlah soalnya? (boleh ketik angka lain)</div>
+                      <svg class="ic-x cl-q-close" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+                    </div>
+                    <div class="cl-q-opts">
+                      <button type="button" class="cl-opt"><span class="cl-opt-k">A</span><span class="cl-opt-l" data-i18n="howUi.q2a">Sesuai materi</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <button type="button" class="cl-opt"><span class="cl-opt-k">B</span><span class="cl-opt-l">5</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <button type="button" class="cl-opt selected"><span class="cl-opt-k">C</span><span class="cl-opt-l">10</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <button type="button" class="cl-opt"><span class="cl-opt-k">D</span><span class="cl-opt-l">15</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <div class="cl-opt is-other"><span class="cl-opt-k">E</span><span class="cl-opt-l">Something else</span><svg class="ic-mic cl-opt-mic" viewBox="0 0 24 24"><path/></svg></div>
+                    </div>
+                    <div class="cl-q-foot">
+                      <div class="cl-pager">
+                        <button type="button" class="cl-pg-btn" data-go="1" aria-label="Sebelumnya"><svg class="ic-chev-l" viewBox="0 0 24 24"><path/></svg></button>
+                        <span>2 of 3</span>
+                        <button type="button" class="cl-pg-btn" data-go="3" aria-label="Berikutnya"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></button>
+                      </div>
+                      <button type="button" class="cl-skip" data-go="3">Skip</button>
+                    </div>
+                    </div>
+                  </div>
+                  <div class="cl-q-slide" data-group="2">
+                    <div class="cl-q-in">
+                    <div class="cl-q-head">
+                      <div class="cl-q-title" data-i18n="howUi.q3">Seberapa panjang pembahasan tiap pilihan?</div>
+                      <svg class="ic-x cl-q-close" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+                    </div>
+                    <div class="cl-q-opts">
+                      <button type="button" class="cl-opt"><span class="cl-opt-k">A</span><span class="cl-opt-l" data-i18n="howUi.q3a">Singkat (1 kalimat)</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <button type="button" class="cl-opt selected"><span class="cl-opt-k">B</span><span class="cl-opt-l" data-i18n="howUi.q3b">Sedang (2-3 kalimat)</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <button type="button" class="cl-opt"><span class="cl-opt-k">C</span><span class="cl-opt-l" data-i18n="howUi.q3c">Lengkap</span><svg class="ic-cl-chk cl-opt-chk" viewBox="0 0 24 24"><path/></svg></button>
+                      <div class="cl-opt is-other"><span class="cl-opt-k">D</span><span class="cl-opt-l">Something else</span><svg class="ic-mic cl-opt-mic" viewBox="0 0 24 24"><path/></svg></div>
+                    </div>
+                    <div class="cl-q-foot">
+                      <div class="cl-pager">
+                        <button type="button" class="cl-pg-btn" data-go="2" aria-label="Sebelumnya"><svg class="ic-chev-l" viewBox="0 0 24 24"><path/></svg></button>
+                        <span>3 of 3</span>
+                        <button type="button" class="cl-pg-btn" data-go="4" aria-label="Berikutnya"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></button>
+                      </div>
+                      <button type="button" class="cl-send" data-go="4">Send all</button>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cl-foot-area" aria-hidden="true">
+              <div class="cl-composer-box" id="foot-comp">
+                <div class="cl-composer">
+                  <div class="cl-composer-ph">Reply</div>
+                  <div class="cl-composer-bar">
+                    <svg class="ic-plus" viewBox="0 0 24 24"><path/></svg>
+                    <div class="cl-composer-r">
+                      <svg class="ic-mic" viewBox="0 0 24 24"><path/></svg>
+                      <span class="cl-stop" id="cl-stop-ico" hidden></span>
+                      <svg class="ic-wave" id="cl-wave-ico" viewBox="0 0 24 24"><path/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="cl-disclaimer" id="foot-disc">Claude is AI and can make mistakes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pindah" class="switch-section">
+    <div class="switch-sticky">
+      <div class="wrap switch-header">
+        <h2 class="switch-heading" data-i18n="tilt.top">Dulu harus buka NotebookLM atau Gemini buat latihan soal.</h2>
+      </div>
+      <div class="switch-viewport">
+        <div class="switch-sky" aria-hidden="true">
+          <img class="bg-img switch-sky-img bg-light" src="img/Clear_morning_sky_background_dc1522a1.jpg" alt="">
+          <img class="bg-img switch-sky-img bg-dark" src="img/Clear_morning_sky_background_a5def5d0.jpg" alt="">
+        </div>
+        <div class="switch-claude-tile" id="tilt-shape" aria-label="Claude">
+        <svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
+      </div>
+      <div class="switch-deck" id="tilt-deck">
+        <div class="switch-row">
+          <div class="switch-tile" aria-label="NotebookLM">
+            <svg class="ic-nlm" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="nlm-g1" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#2c7dff"/>
+                  <stop offset="100%" stop-color="#1e74ff"/>
+                </linearGradient>
+                <linearGradient id="nlm-g2" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#4e9eff"/>
+                  <stop offset="100%" stop-color="#4496ff"/>
+                </linearGradient>
+                <linearGradient id="nlm-g3" x1="0%" y1="70%" x2="100%" y2="30%">
+                  <stop offset="0%" stop-color="#a597ff"/>
+                  <stop offset="55%" stop-color="#8cb2ff"/>
+                  <stop offset="100%" stop-color="#6ebcff"/>
+                </linearGradient>
+              </defs>
+              <path class="nlm-a1"/>
+              <path class="nlm-a2"/>
+              <path class="nlm-a3"/>
+            </svg>
+          </div>
+          <div class="switch-slot" aria-hidden="true"></div>
+          <div class="switch-tile" aria-label="Gemini">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <clipPath id="gemini-spark-clip"><path/></clipPath>
+                <radialGradient id="spark-red" cx="50%" cy="6%" r="52%" fx="50%" fy="6%">
+                  <stop offset="0%" stop-color="#f14b4e" stop-opacity="1"/>
+                  <stop offset="55%" stop-color="#f14b4e" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#f14b4e" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="spark-yellow" cx="6%" cy="50%" r="52%" fx="6%" fy="50%">
+                  <stop offset="0%" stop-color="#eebf1d" stop-opacity="1"/>
+                  <stop offset="55%" stop-color="#eebf1d" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#eebf1d" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="spark-green" cx="50%" cy="94%" r="52%" fx="50%" fy="94%">
+                  <stop offset="0%" stop-color="#1fba70" stop-opacity="1"/>
+                  <stop offset="55%" stop-color="#1fba70" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#1fba70" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g clip-path="url(#gemini-spark-clip)">
+                <rect width="100" height="100" fill="#398afe"/>
+                <rect width="100" height="100" fill="url(#spark-red)"/>
+                <rect width="100" height="100" fill="url(#spark-green)"/>
+                <rect width="100" height="100" fill="url(#spark-yellow)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="switch-ground">
+          <img class="bg-img bg-light" src="img/Gray_concrete_wall_surface_texture_58d65c75.jpg" alt="" aria-hidden="true">
+          <img class="bg-img bg-dark" src="img/Gray_concrete_wall_surface_texture_76cbe83f.jpg" alt="" aria-hidden="true">
+          <div class="wrap">
+            <p class="switch-footer-text" data-i18n="tilt.foot">Sekarang, cukup di Claude.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <img class="section-bg bg-light" src="img/Textured_paper_with_natural_dayl…_202de96c.jpg" alt="" aria-hidden="true">
+    <img class="section-bg bg-dark" src="img/Textured_paper_with_natural_dayl…_f9f59807.jpg" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div id="fitur"></div>
+      <div class="demo-header">
+        <div>
+          <h2 data-i18n="demo.title">Dari catatan jadi latihan soal</h2>
+          <p class="sub" data-i18n="demo.sub">Lihat contoh catatan atau sorotan fitur di kiri, lalu coba kerjakan kuisnya langsung di kanan.</p>
+        </div>
+        <div class="demo-tabs" role="tablist" aria-label="Tampilan materi dan sorotan fitur">
+          <button type="button" class="demo-tab active" role="tab" aria-selected="true" data-tab="src" data-i18n="demo.tabSrc">Materi contoh</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-tab="feat" data-i18n="demo.tabFeat">Sorotan fitur</button>
+        </div>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-left">
+          <article class="sample-card is-collapsed" id="panel-src" role="tabpanel">
+            <div class="sample-header">
+              <h3 class="sample-title" data-i18n="demo.srct">Materi contoh: Inflasi dan daya beli</h3>
+              <button type="button" class="sample-toggle" id="src-toggle" aria-expanded="false" aria-controls="src-body" aria-label="Expand">
+                <svg class="ic-expand" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+                <svg class="ic-collapse" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+              </button>
+            </div>
+            <div class="sample-body" id="src-body">
+              <div class="sample-content sample-paste">
+                <p data-i18n="demo.p1">Inflasi adalah kenaikan harga barang dan jasa secara umum dan terus-menerus dalam jangka waktu tertentu. Saat inflasi terjadi, nilai uang menurun sehingga jumlah uang yang sama membeli lebih sedikit barang (daya beli turun).</p>
+                <p data-i18n="demo.p2">Inflasi tarikan permintaan muncul ketika permintaan masyarakat tumbuh lebih cepat daripada pasokan barang. Sebaliknya, inflasi dorongan biaya terjadi saat biaya produksi naik, misalnya harga bahan bakar atau bahan baku meningkat, sehingga produsen menaikkan harga jual.</p>
+                <p data-i18n="demo.p3">Lawan dari inflasi adalah deflasi, yaitu penurunan harga secara umum. Meski terdengar menguntungkan pembeli, deflasi yang berkepanjangan bisa membuat orang menunda belanja sehingga roda ekonomi melambat.</p>
+                <p data-i18n="demo.p4">Untuk menjaga inflasi tetap stabil, bank sentral bisa menaikkan suku bunga acuan agar masyarakat lebih memilih menabung dan belanja yang berlebihan mereda. Jika gaji seseorang naik lebih kecil daripada laju inflasi, daya beli sebenarnya tetap berkurang.</p>
+              </div>
+            </div>
+          </article>
+          <div class="highlight-panel" id="panel-feat" role="tabpanel" hidden>
+            <div class="highlight-slides">
+              <div class="highlight-slide" data-hl="exp"><h3 data-i18n="feat.f1t">Pembahasan di tiap pilihan</h3><p data-i18n="feat.f1p">Bukan hanya kunci. Setiap pilihan punya penjelasan singkat mengapa benar atau salah.</p></div>
+              <div class="highlight-slide" data-hl="opts" hidden><h3 data-i18n="feat.f2t">Pilihan yang tidak mudah ditebak</h3><p data-i18n="feat.f2p">Panjang pilihan sebanding dan posisi jawaban benar diacak, jadi tidak bisa ditebak dari bentuknya.</p></div>
+              <div class="highlight-slide" data-hl="stem" hidden><h3 data-i18n="feat.f3t">Fokus pada pemahaman</h3><p data-i18n="feat.f3p">Soal mengutamakan pemahaman dan penerapan, misalnya menilai sebuah kasus sehari-hari, bukan mengulang definisi.</p></div>
+              <div class="highlight-slide" data-hl="source" hidden><h3 data-i18n="feat.f4t">Hanya dari materimu</h3><p data-i18n="feat.f4p">Semua fakta berasal dari catatanmu. Tidak ada tambahan dari luar yang bisa membingungkan.</p></div>
+              <div class="highlight-slide" data-hl="score" hidden><h3 data-i18n="feat.f5t">Tinjau dan skor</h3><p data-i18n="feat.f5p">Setelah selesai, lihat persentase, jumlah benar, salah, dan dilewati, lalu tinjau semua jawaban.</p></div>
+              <div class="highlight-slide" data-hl="nav" hidden><h3 data-i18n="feat.f6t">Lompat ke soal mana saja</h3><p data-i18n="feat.f6p">Tidak harus dikerjakan urut. Klik nomor soal di atas untuk berpindah, melewati yang sulit, atau melihat mana yang sudah dijawab.</p></div>
+            </div>
+            <div class="highlight-bars" role="tablist" aria-label="Pilih sorotan fitur">
+              <button type="button" class="highlight-bar" data-hl="exp" aria-label="Fitur 1"><i></i></button>
+              <button type="button" class="highlight-bar" data-hl="opts" aria-label="Fitur 2"><i></i></button>
+              <button type="button" class="highlight-bar" data-hl="stem" aria-label="Fitur 3"><i></i></button>
+              <button type="button" class="highlight-bar" data-hl="source" aria-label="Fitur 4"><i></i></button>
+              <button type="button" class="highlight-bar" data-hl="score" aria-label="Fitur 5"><i></i></button>
+              <button type="button" class="highlight-bar" data-hl="nav" aria-label="Fitur 6"><i></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="quiz-window" id="panel-demo">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg class="ic-claude" viewBox="0 0 100 100"><path/></svg>claude.ai</span></div>
+          <h3 class="sr-only" data-i18n="demo.sr">Kuis interaktif pilihan ganda dengan skor dan pembahasan</h3>
+          <div class="highlight-beam" id="hl-beam" aria-hidden="true"></div>
+          <div id="a"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teknologi">
+    <div class="wrap">
+      <h2 id="rv2" class="reveal-heading">Soal disusun Claude Skill, langsung dikerjakan lewat visualizer di claude.ai</h2>
+    </div>
+  </section>
+
+  <section id="pasang">
+    <img class="section-bg bg-light" src="img/Stone_wall_in_morning_light_2be0995d.jpg" alt="" aria-hidden="true">
+    <img class="section-bg bg-dark" src="img/Stone_wall_in_morning_light_8c06f6d7.jpg" alt="" aria-hidden="true">
+    <div class="install-track" id="ins-track">
+      <div class="install-sticky">
+        <h2 data-i18n="ins.title">Cara pasang di claude.ai</h2>
+        <div class="install-grid">
+          <ol class="install-steps" id="ins-steps">
+            <li class="is-active" data-ins-step="0">
+              <div class="install-step-copy">
+                <h3 data-i18n="ins.s1t">Unduh file skill</h3>
+                <p><span data-i18n="ins.s1p1">Klik </span><span class="ui-chip"><svg class="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.dl">Download</span></span><span data-i18n="ins.s1p2"> untuk menyimpan file skill. Tidak perlu diekstrak.</span></p>
+              </div>
+            </li>
+            <li data-ins-step="1">
+              <div class="install-step-copy">
+                <h3 data-i18n="ins.s2t">Aktifkan fitur yang diperlukan</h3>
+                <p><span data-i18n="ins.s2p1">Buka </span><span class="ui-chip"><svg class="ic-sidebar" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2sb">Panel samping</span></span><span class="ui-sep" aria-hidden="true"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></span><span class="ui-chip"><svg class="ic-prof" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2prof">Profil</span></span><span class="ui-sep" aria-hidden="true"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></span><span class="ui-chip"><svg class="ic-set" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2set">Pengaturan</span></span><span class="ui-sep" aria-hidden="true"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></span><span class="ui-chip"><svg class="ic-cap" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2cap">Kemampuan</span></span><span data-i18n="ins.s2p2">, lalu nyalakan </span><strong class="install-highlight" data-i18n="ins.c1">Bagan dan diagram di chat</strong><span data-i18n="ins.s2p3"> dan </span><strong class="install-highlight" data-i18n="ins.c2">Buat dan edit file</strong><span>.</span></p>
+              </div>
+            </li>
+            <li data-ins-step="2">
+              <div class="install-step-copy">
+                <h3 data-i18n="ins.s3t">Unggah file plugin</h3>
+                <p><span data-i18n="ins.s3p1">Buka </span><span class="ui-chip"><svg class="ic-sidebar" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2sb">Panel samping</span></span><span class="ui-sep" aria-hidden="true"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></span><span class="ui-chip"><svg class="ic-plug" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s3plug">Plugin</span></span><span data-i18n="ins.s3p2">, klik </span><span class="ui-chip"><span data-i18n="ins.s3add">Tambah</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></span><span class="ui-sep" aria-hidden="true"><svg class="ic-chev-r" viewBox="0 0 24 24"><path/></svg></span><span class="ui-chip" data-i18n="ins.s3up">Unggah plugin</span><span data-i18n="ins.s3p3">, lalu tarik atau pilih file yang tadi diunduh.</span></p>
+              </div>
+            </li>
+            <li data-ins-step="3">
+              <div class="install-step-copy">
+                <h3 data-i18n="ins.s4t">Mulai buat kuis di chat</h3>
+                <p><span data-i18n="ins.s4p1">Klik </span><span class="ui-chip"><svg class="ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4try">Coba di chat</span></span><span data-i18n="ins.s4p2"> atau buka </span><span class="ui-chip"><svg class="ic-plus" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4chat">chat baru</span></span><span data-i18n="ins.s4p3"> dan kirim catatanmu bersama </span><span class="cmd-link">/google_gemini_notebook-llm_quiz</span><span data-i18n="ins.s4p4">.</span></p>
+              </div>
+            </li>
+          </ol>
+          <div class="install-mobile-desc" id="ins-mob-desc" aria-live="polite"></div>
+          <div class="install-stage" id="ins-stage" data-ui="1">
+            <div class="install-layer install-layer-download">
+              <a class="btn pri install-download-btn" href="https://github.com" target="_blank" rel="noopener"><svg class="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.dl">Download</span></a>
+            </div>
+            <div class="install-layer install-layer-claude">
+              <div class="install-tree">
+                <a class="tree-url" href="https://claude.ai" target="_blank" rel="noopener"><i></i><i></i><i></i><span class="tree-url-pill"><svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><span>claude.ai</span></span></a>
+                <div class="tree-body">
+                  <button type="button" class="tree-node" data-toggle="b-sb" aria-expanded="false"><svg class="ic-sidebar" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2sb">Panel samping</span></button>
+                  <div class="tree-branch" id="b-sb"><div>
+                    <div class="tree-group has-next">
+                      <div class="tree-row"><a class="tree-node" id="n-chat" href="https://claude.ai/new" target="_blank" rel="noopener"><svg class="ic-plus" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4chat">chat baru</span></a></div>
+                    </div>
+                    <div class="tree-group has-next">
+                      <div class="tree-row"><button type="button" class="tree-node" data-toggle="b-add" aria-expanded="false"><svg class="ic-plug" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s3plug">Plugin</span></button></div>
+                      <div class="tree-branch tree-nested" id="b-add"><div>
+                        <div class="tree-row"><button type="button" class="tree-node" data-toggle="b-up" aria-expanded="false"><span data-i18n="ins.s3add">Tambah</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button></div>
+                        <div class="tree-branch tree-nested" id="b-up"><div>
+                          <div class="tree-row"><button type="button" class="tree-node" id="n-up" data-toggle="b-drop" aria-expanded="false"><span data-i18n="ins.s3up">Unggah plugin</span></button></div>
+                          <div class="tree-branch tree-nested" id="b-drop"><div>
+                            <div class="tree-row">
+                              <button type="button" class="up-drop" data-toggle="b-try" aria-expanded="false"><svg class="ic-ul" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.drop">Tarik atau pilih file skill</span></button>
+                            </div>
+                            <div class="tree-branch tree-nested" id="b-try"><div>
+                              <div class="tree-row"><a class="tree-node" id="n-try" href="https://claude.ai/customize" target="_blank" rel="noopener"><svg class="ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4try">Coba di chat</span></a></div>
+                            </div></div>
+                          </div></div>
+                        </div></div>
+                      </div></div>
+                    </div>
+                    <div class="tree-group">
+                      <div class="tree-row"><button type="button" class="tree-node" data-toggle="b-set" aria-expanded="false"><svg class="ic-prof" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2prof">Profil</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button></div>
+                      <div class="tree-branch tree-nested" id="b-set"><div>
+                        <div class="tree-row"><button type="button" class="tree-node" data-toggle="b-cap" aria-expanded="false"><svg class="ic-set" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2set">Pengaturan</span></button></div>
+                        <div class="tree-branch tree-nested" id="b-cap"><div>
+                          <div class="tree-row"><button type="button" class="tree-node" id="n-cap" data-toggle="b-cap-opts" aria-expanded="false"><svg class="ic-cap" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2cap">Kemampuan</span></button></div>
+                          <div class="tree-branch tree-nested" id="b-cap-opts"><div>
+                            <div class="tree-row">
+                              <div class="cap-card">
+                                <button type="button" class="cap-row" id="cap-t1" aria-pressed="false"><span data-i18n="ins.c1">Bagan dan diagram di chat</span><i class="cap-sw" aria-hidden="true"></i></button>
+                                <button type="button" class="cap-row" id="cap-t2" aria-pressed="false"><span data-i18n="ins.c2">Buat dan edit file</span><i class="cap-sw" aria-hidden="true"></i></button>
+                              </div>
+                            </div>
+                          </div></div>
+                        </div></div>
+                      </div></div>
+                    </div>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 data-i18n="faq.title">Pertanyaan yang sering ditanyakan</h2>
+      <div class="faq-list">
+        <details name="faq"><summary><span data-i18n="faq.q1">Bahasa apa yang dipakai di soal?</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></summary><p data-i18n="faq.a1">Mengikuti bahasa materimu. Tempel catatan berbahasa Indonesia, soalnya berbahasa Indonesia.</p></details>
+        <details name="faq"><summary><span data-i18n="faq.q2">Bisakah saya memakai daftar soal buatan sendiri?</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></summary><p data-i18n="faq.a2">Bisa. Kirim file berisi daftar pertanyaan, pilihan, kunci jawaban, dan pembahasan (opsional). Soal akan dipakai apa adanya, dan jika ada kunci yang tampak keliru kamu akan diberi tahu.</p></details>
+        <details name="faq"><summary><span data-i18n="faq.q3">Bagaimana kalau di dalam catatan ada kalimat perintah yang bukan materi?</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></summary><p data-i18n="faq.a3">Semua isi materi yang kamu kirim hanya dibaca sebagai bahan belajar. Kalimat perintah yang ikut terselip di dalamnya diabaikan agar soal tetap aman dan fokus pada isi catatan.</p></details>
+        <details name="faq"><summary><span data-i18n="faq.q4">Apakah harus pakai akun Claude berbayar?</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></summary><p data-i18n="faq.a4">Tidak harus. Kamu bisa memakainya di akun Claude gratis maupun berbayar. Akun berbayar hanya memberi batas percakapan harian yang lebih besar.</p></details>
+        <details name="faq"><summary><span data-i18n="faq.q5">Apakah catatan dan skor kuis saya disimpan di tempat lain?</span><svg class="ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></summary><p data-i18n="faq.a5">Tidak. Tidak ada akun tambahan atau penyimpanan di tempat lain. Pembuatan kuis berjalan di percakapan Claude milikmu, dan demo di halaman ini hanya berjalan di perangkatmu sendiri tanpa dikirim ke mana-mana.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="foot.credit">/google_gemini_notebook-llm_quiz oleh Muhammad Rayyis Muqsith (@muqsith.ai)</div>
+    <div class="footer-links"><a class="footer-github" href="https://github.com" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="foot.src">Kode sumber</span></a><span><span data-i18n="foot.lic">Lisensi</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span></div>
+  </div>
+</footer>
+
+<template id="tpl-start">
+  <div class="q-title"></div>
+  <div class="q-label"></div>
+  <div class="q-count"></div>
+  <button class="pri q-start" data-a="start"></button>
+</template>
+
+<template id="tpl-score">
+  <div class="sc-head">
+    <div>
+      <div class="sc-label"></div>
+      <div class="sc-val"></div>
+    </div>
+    <button data-a="review"></button>
+  </div>
+  <progress class="sc-bar"></progress>
+  <div class="sc-legend">
+    <span class="lg"><svg class="ic-check ic-ok" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span class="lg-ok"></span></span>
+    <span class="lg"><svg class="ic-x ic-no" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span class="lg-no"></span></span>
+    <span class="lg"><span class="k"></span><span class="lg-sk"></span></span>
+  </div>
+  <button class="txt" data-a="start"></button>
+</template>
+
+<template id="tpl-quiz">
+  <div class="g"></div>
+  <div class="q-stem"></div>
+  <div class="opts"></div>
+  <div class="navs">
+    <button class="nav" data-a="prev"><svg class="ic-ar-l" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span class="nav-t"></span></button>
+    <button class="nav pri" data-a="next"><span class="nav-t"></span><svg class="ic-ar-r" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+  </div>
+  <div role="status" class="status"></div>
+</template>
+
+<template id="tpl-opt">
+  <label class="o">
+    <input type="radio" name="x">
+    <span class="o-body">
+      <span class="o-txt"></span>
+      <div class="lg fb ok" hidden><svg class="ic-check ic-ok" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span class="fb-t"></span></div>
+      <div class="lg fb no" hidden><svg class="ic-x ic-no" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span class="fb-t"></span></div>
+      <div class="exp" hidden></div>
+    </span>
+  </label>
+</template>
+
+<template id="tpl-grid-btn"><button></button></template>
+<template id="tpl-rv-wd"><span class="wd" aria-hidden="true"></span></template>
+<template id="tpl-rv-ch"><span class="w"></span></template>
+<template id="tpl-rv-skill"><span class="wd" aria-hidden="true"><span class="w reveal-icon"><svg class="ic-skill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></span></span></template>
+<template id="tpl-rv-vis"><span class="wd" aria-hidden="true"><span class="w reveal-icon"><svg class="ic-vis" viewBox="0 0 32 32" aria-hidden="true"><path/></svg></span></span></template>
+<template id="tpl-rv-claude"><span class="wd" aria-hidden="true"><span class="w reveal-icon"><svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg></span></span></template>
+
+<script>
+const I18N = {
+  id: {
+    pageTitle: "Kuis NotebookLM",
+    nav: { how: "Cara pakai", demo: "Demo", ins: "Pasang", faq: "Tanya jawab" },
+    hero: {
+      title: "Tempel materi, dapat kuis pilihan ganda.",
+      lead: "Ubah catatan kuliah, ringkasan bab, atau file teks jadi kuis interaktif bergaya NotebookLM langsung di claude.ai."
+    },
+    how: {
+      title: "Alur buat kuis di claude.ai",
+      s1t: "Kirim materi & panggil skill",
+      s2t: "Pilih judul mata kuliah",
+      s3t: "Tentukan jumlah soal",
+      s4t: "Atur panjang pembahasan",
+      s5t: "Claude menyusun kuis",
+      s6t: "Kerjakan langsung di chat"
+    },
+    howUi: {
+      file: "Catatan",
+      chatTitle: "Kuis dari catatan",
+      intro: "Siap, saya akan buat kuisnya dari catatanmu. Ada tiga hal yang perlu dipilih dulu.",
+      q1: "Nama mata kuliahnya apa? (boleh ketik sendiri)",
+      q1a: "Ambil dari materi",
+      q1b: "Tanpa nama",
+      q2: "Berapa jumlah soalnya? (boleh ketik angka lain)",
+      q2a: "Sesuai materi",
+      q3: "Seberapa panjang pembahasan tiap pilihan?",
+      q3a: "Singkat (1 kalimat)",
+      q3b: "Sedang (2-3 kalimat)",
+      q3c: "Lengkap",
+      ready: "Soalnya sudah siap, ini kuisnya.",
+      quizTitle: "Kuis",
+      quizCount: "Jumlah soal",
+      start: "Mulai kuis",
+      outro: "Kuis berisi 10 soal, semuanya dari catatanmu, dengan pembahasan tiap pilihan yang muncul saat kamu menekan “Tinjau” setelah selesai. Karena kamu memilih tanpa nama mata kuliah, judulnya hanya “Kuis”."
+    },
+    tilt: {
+      top: "Dulu harus buka NotebookLM atau Gemini buat latihan soal.",
+      foot: "Sekarang, cukup di Claude."
+    },
+    feat: {
+      f1t: "Pembahasan di tiap pilihan",
+      f1p: "Bukan hanya kunci. Setiap pilihan punya penjelasan singkat mengapa benar atau salah.",
+      f2t: "Pilihan yang tidak mudah ditebak",
+      f2p: "Panjang pilihan sebanding dan posisi jawaban benar diacak, jadi tidak bisa ditebak dari bentuknya.",
+      f3t: "Fokus pada pemahaman",
+      f3p: "Soal mengutamakan pemahaman dan penerapan, misalnya menilai sebuah kasus sehari-hari, bukan mengulang definisi.",
+      f4t: "Hanya dari materimu",
+      f4p: "Semua fakta berasal dari catatanmu. Tidak ada tambahan dari luar yang bisa membingungkan.",
+      f5t: "Tinjau dan skor",
+      f5p: "Setelah selesai, lihat persentase, jumlah benar, salah, dan dilewati, lalu tinjau semua jawaban.",
+      f6t: "Lompat ke soal mana saja",
+      f6p: "Tidak harus dikerjakan urut. Klik nomor soal di atas untuk berpindah, melewati yang sulit, atau melihat mana yang sudah dijawab."
+    },
+    demo: {
+      title: "Dari catatan jadi latihan soal",
+      sub: "Lihat contoh catatan atau sorotan fitur di kiri, lalu coba kerjakan kuisnya langsung di kanan.",
+      tabSrc: "Materi contoh",
+      tabFeat: "Sorotan fitur",
+      srct: "Materi contoh: Inflasi dan daya beli",
+      p1: "Inflasi adalah kenaikan harga barang dan jasa secara umum dan terus-menerus dalam jangka waktu tertentu. Saat inflasi terjadi, nilai uang menurun sehingga jumlah uang yang sama membeli lebih sedikit barang (daya beli turun).",
+      p2: "Inflasi tarikan permintaan muncul ketika permintaan masyarakat tumbuh lebih cepat daripada pasokan barang. Sebaliknya, inflasi dorongan biaya terjadi saat biaya produksi naik, misalnya harga bahan bakar atau bahan baku meningkat, sehingga produsen menaikkan harga jual.",
+      p3: "Lawan dari inflasi adalah deflasi, yaitu penurunan harga secara umum. Meski terdengar menguntungkan pembeli, deflasi yang berkepanjangan bisa membuat orang menunda belanja sehingga roda ekonomi melambat.",
+      p4: "Untuk menjaga inflasi tetap stabil, bank sentral bisa menaikkan suku bunga acuan agar masyarakat lebih memilih menabung dan belanja yang berlebihan mereda. Jika gaji seseorang naik lebih kecil daripada laju inflasi, daya beli sebenarnya tetap berkurang.",
+      sr: "Kuis interaktif pilihan ganda dengan skor dan pembahasan",
+      less: "Ciutkan",
+      more: "Perluas"
+    },
+    tech: {
+      rv: "Soal disusun {skill} Claude Skill,\nlangsung dikerjakan lewat {vis} visualizer\ndi {claude} claude.ai"
+    },
+    ins: {
+      title: "Cara pasang di claude.ai",
+      s1t: "Unduh file skill",
+      s1p1: "Klik ",
+      s1p2: " untuk menyimpan file skill. Tidak perlu diekstrak.",
+      dl: "Download",
+      s2t: "Aktifkan fitur yang diperlukan",
+      s2p1: "Buka ",
+      s2sb: "Panel samping",
+      s2prof: "Profil",
+      s2set: "Pengaturan",
+      s2cap: "Kemampuan",
+      s2p2: ", lalu nyalakan ",
+      s2p3: " dan ",
+      s3t: "Unggah file plugin",
+      s3p1: "Buka ",
+      s3plug: "Plugin",
+      s3p2: ", klik ",
+      s3add: "Tambah",
+      s3up: "Unggah plugin",
+      s3p3: ", lalu tarik atau pilih file yang tadi diunduh.",
+      s4t: "Mulai buat kuis di chat",
+      s4p1: "Klik ",
+      s4try: "Coba di chat",
+      s4p2: " atau buka ",
+      s4chat: "chat baru",
+      s4p3: " dan kirim catatanmu bersama ",
+      s4p4: ".",
+      c1: "Bagan dan diagram di chat",
+      c2: "Buat dan edit file",
+      drop: "Tarik atau pilih file skill",
+      or: "atau"
+    },
+    faq: {
+      title: "Pertanyaan yang sering ditanyakan",
+      q1: "Bahasa apa yang dipakai di soal?",
+      a1: "Mengikuti bahasa materimu. Tempel catatan berbahasa Indonesia, soalnya berbahasa Indonesia.",
+      q2: "Bisakah saya memakai daftar soal buatan sendiri?",
+      a2: "Bisa. Kirim file berisi daftar pertanyaan, pilihan, kunci jawaban, dan pembahasan (opsional). Soal akan dipakai apa adanya, dan jika ada kunci yang tampak keliru kamu akan diberi tahu.",
+      q3: "Bagaimana kalau di dalam catatan ada kalimat perintah yang bukan materi?",
+      a3: "Semua isi materi yang kamu kirim hanya dibaca sebagai bahan belajar. Kalimat perintah yang ikut terselip di dalamnya diabaikan agar soal tetap aman dan fokus pada isi catatan.",
+      q4: "Apakah harus pakai akun Claude berbayar?",
+      a4: "Tidak harus. Kamu bisa memakainya di akun Claude gratis maupun berbayar. Akun berbayar hanya memberi batas percakapan harian yang lebih besar.",
+      q5: "Apakah catatan dan skor kuis saya disimpan di tempat lain?",
+      a5: "Tidak. Tidak ada akun tambahan atau penyimpanan di tempat lain. Pembuatan kuis berjalan di percakapan Claude milikmu, dan demo di halaman ini hanya berjalan di perangkatmu sendiri tanpa dikirim ke mana-mana."
+    },
+    foot: {
+      credit: "/google_gemini_notebook-llm_quiz oleh Muhammad Rayyis Muqsith (@muqsith.ai)",
+      src: "Kode sumber",
+      lic: "Lisensi"
+    },
+    quiz: {
+      title: "Ekonomi: Inflasi & Daya Beli",
+      countLabel: "Jumlah soal",
+      start: "Mulai kuis",
+      scoreLabel: "Skor Anda",
+      review: "Tinjau",
+      correct: "Benar",
+      wrong: "Salah",
+      skipped: "Dilewati",
+      retry: "Coba lagi",
+      rightBadge: "Jawaban yang benar",
+      wrongBadge: "Kurang tepat",
+      prev: "Sebelumnya",
+      next: "Berikutnya",
+      viewScore: "Lihat skor",
+      finish: "Selesai",
+      qLabel: "Soal",
+      firstWarn: "Ini sudah soal pertama.",
+      unansweredWarn: n => n + " soal belum dijawab. Tekan Selesai lagi untuk melewatinya.",
+      data: [
+        [
+          "Harga satu porsi bakso naik dari Rp15.000 menjadi Rp18.000 dalam setahun, sementara harga banyak kebutuhan lain juga ikut naik. Apa dampak langsung kondisi ini terhadap uang Rp50.000 di dompetmu?",
+          1,
+          ["Nilai uang naik karena angka harga terlihat lebih besar", "Angka harga yang lebih besar justru menandakan uang dibutuhkan lebih banyak untuk membeli barang yang sama."],
+          ["Daya belinya turun karena jumlah barang yang bisa dibeli jadi lebih sedikit", "Benar. Saat inflasi terjadi, nilai uang menurun sehingga jumlah uang yang sama membeli lebih sedikit barang."],
+          ["Daya belinya tetap selama uang tidak dibelanjakan", "Meski uang disimpan, harga barang di pasar tetap naik sehingga kemampuan belinya berkurang."],
+          ["Terjadi deflasi karena harga bakso berubah", "Deflasi adalah penurunan harga secara umum, bukan kenaikan harga."]
+        ],
+        [
+          "Harga bahan bakar pengiriman naik tajam sehingga ongkos produksi pabrik roti meningkat, lalu harga roti di toko ikut dinaikkan. Ini contoh penyebab inflasi jenis apa?",
+          2,
+          ["Deflasi karena ongkos angkut berubah", "Deflasi berarti harga turun secara umum, sedangkan di kasus ini harga jual justru naik."],
+          ["Inflasi tarikan permintaan karena pembeli roti membeludak", "Kenaikan harga di sini dipicu naiknya biaya produksi, bukan lonjakan permintaan pembeli."],
+          ["Inflasi dorongan biaya karena naiknya biaya produksi", "Benar. Kenaikan biaya bahan bakar dan produksi mendorong produsen menaikkan harga jual."],
+          ["Stabilitas harga karena hanya terjadi di satu jenis roti", "Kenaikan biaya bahan bakar berdampak luas ke produksi dan harga jual, bukan kestabilan harga."]
+        ],
+        [
+          "Harga berbagai barang elektronik dan kebutuhan rumah terus turun selama beberapa bulan, sehingga banyak orang memilih menunggu lebih lama sebelum membeli. Apa risiko utama dari kondisi ini?",
+          0,
+          ["Roda ekonomi melambat karena masyarakat terus menunda belanja", "Benar. Deflasi berkepanjangan membuat orang menunda belanja sehingga aktivitas ekonomi ikut melambat."],
+          ["Inflasi tarikan permintaan langsung melonjak tajam", "Penundaan belanja justru menekan permintaan, bukan memicu inflasi tarikan permintaan."],
+          ["Biaya bahan baku pabrik otomatis meningkat dua kali lipat", "Deflasi berkaitan dengan turunnya harga secara umum, bukan kenaikan otomatis biaya bahan baku."],
+          ["Daya beli uang langsung hilang karena harga turun", "Penurunan harga tidak menghilangkan daya beli, risikonya ada pada perlambatan ekonomi."]
+        ],
+        [
+          "Tahun ini gaji Rina naik 3%, tetapi laju inflasi tercatat 5%. Bagaimana kondisi daya beli Rina dibandingkan tahun lalu?",
+          3,
+          ["Meningkat karena nominal gajinya bertambah", "Kenaikan nominal gaji belum cukup jika laju kenaikan harga lebih cepat."],
+          ["Sama persis karena gaji dan harga sama-sama naik", "Karena persentase kenaikannya berbeda, kemampuan belinya tidak tetap sama."],
+          ["Tidak terpengaruh selama ia tidak mengambil pinjaman", "Inflasi memengaruhi harga belanja sehari-hari meskipun tidak memiliki pinjaman."],
+          ["Berkurang karena kenaikan gaji lebih kecil daripada laju inflasi", "Benar. Jika gaji naik lebih kecil daripada inflasi, daya beli sebenarnya tetap berkurang."]
+        ],
+        [
+          "Mengapa bank sentral sering menaikkan suku bunga acuan ketika inflasi terlalu tinggi?",
+          1,
+          ["Agar masyarakat semakin cepat menghabiskan tabungannya", "Kenaikan suku bunga justru mendorong orang menyimpan uang, bukan segera menghabiskannya."],
+          ["Agar masyarakat lebih memilih menabung dan belanja yang berlebihan mereda", "Benar. Suku bunga lebih tinggi membuat menabung lebih menarik sehingga tekanan kenaikan harga mereda."],
+          ["Agar harga bahan baku impor langsung turun dalam sehari", "Suku bunga bekerja lewat pengendalian belanja dan tabungan, bukan menurunkan harga bahan baku secara instan."],
+          ["Agar terjadi deflasi berkepanjangan di seluruh sektor", "Tujuannya menjaga inflasi tetap stabil, bukan memicu deflasi berkepanjangan."]
+        ]
+      ]
+    }
+  },
+  en: {
+    pageTitle: "NotebookLM Quiz",
+    nav: { how: "How to use", demo: "Demo", ins: "Install", faq: "FAQ" },
+    hero: {
+      title: "Paste notes, get a practice quiz.",
+      lead: "Turn lecture notes, chapter summaries, or text files into a NotebookLM-style interactive quiz right on claude.ai."
+    },
+    how: {
+      title: "Making a quiz on claude.ai",
+      s1t: "Send notes & call the skill",
+      s2t: "Pick a course title",
+      s3t: "Choose the question count",
+      s4t: "Set explanation detail",
+      s5t: "Claude builds the quiz",
+      s6t: "Take the quiz in chat"
+    },
+    howUi: {
+      file: "Notes",
+      chatTitle: "Quiz from notes",
+      intro: "Got it, I will create the quiz from your notes. There are three things to choose first.",
+      q1: "What is the course name? (or type your own)",
+      q1a: "Use from material",
+      q1b: "No title",
+      q2: "How many questions? (or type another number)",
+      q2a: "Match material",
+      q3: "How detailed should each explanation be?",
+      q3a: "Short (1 sentence)",
+      q3b: "Medium (2-3 sentences)",
+      q3c: "Detailed",
+      ready: "Your questions are ready, here is the quiz.",
+      quizTitle: "Quiz",
+      quizCount: "Questions",
+      start: "Start quiz",
+      outro: "This quiz has 10 questions, all from your notes, with explanations for each choice when you press “Review” after finishing. Because you chose no course title, the title is simply “Quiz”."
+    },
+    tilt: {
+      top: "Used to open NotebookLM or Gemini for practice quizzes.",
+      foot: "Now, Claude is all you need."
+    },
+    feat: {
+      f1t: "Explanations for every option",
+      f1p: "Not just the answer key. Every choice includes a brief explanation of why it is right or wrong.",
+      f2t: "Choices that are not easy to guess",
+      f2p: "Option lengths are balanced and the correct answer position is randomized so it cannot be guessed by shape.",
+      f3t: "Focus on understanding",
+      f3p: "Questions prioritize comprehension and application, like analyzing an everyday scenario, rather than repeating definitions.",
+      f4t: "Strictly from your notes",
+      f4p: "Every fact comes from your notes. No outside additions that could cause confusion.",
+      f5t: "Review and scoring",
+      f5p: "When finished, see your percentage, correct, incorrect, and skipped counts, then review all answers.",
+      f6t: "Jump to any question",
+      f6p: "No need to go in order. Click any question number at the top to jump around, skip tough ones, or check which ones you answered."
+    },
+    demo: {
+      title: "From notes to a practice quiz",
+      sub: "Check the sample notes or feature highlights on the left, then try the live quiz on the right.",
+      tabSrc: "Sample material",
+      tabFeat: "Feature highlights",
+      srct: "Sample: Inflation and purchasing power",
+      p1: "Inflation is a general and sustained rise in the prices of goods and services over time. When inflation happens, money loses value so the same amount buys fewer goods (purchasing power drops).",
+      p2: "Demand-pull inflation occurs when consumer demand grows faster than the supply of goods. By contrast, cost-push inflation happens when production costs rise, such as higher fuel or raw material prices, pushing sellers to raise prices.",
+      p3: "The opposite of inflation is deflation, a general drop in prices. Although it sounds good for buyers, prolonged deflation can cause people to delay spending, which slows down the economy.",
+      p4: "To keep inflation stable, a central bank can raise interest rates so people prefer saving and excessive spending cools down. If someone's salary grows slower than inflation, their real purchasing power still declines.",
+      sr: "Interactive multiple-choice quiz with score and explanations",
+      less: "Collapse",
+      more: "Expand"
+    },
+    tech: {
+      rv: "Questions crafted by {skill} Claude Skill,\nready to solve via {vis} visualizer\non {claude} claude.ai"
+    },
+    ins: {
+      title: "How to install on claude.ai",
+      s1t: "Download the skill",
+      s1p1: "Click ",
+      s1p2: " to save the skill file. No need to extract it.",
+      dl: "Download",
+      s2t: "Enable required capabilities",
+      s2p1: "Go to ",
+      s2sb: "Sidebar",
+      s2prof: "Profile",
+      s2set: "Settings",
+      s2cap: "Capabilities",
+      s2p2: ", then switch on ",
+      s2p3: " and ",
+      s3t: "Upload the plugin file",
+      s3p1: "Open ",
+      s3plug: "Plugins",
+      s3p2: ", click ",
+      s3add: "Add",
+      s3up: "Upload plugin",
+      s3p3: ", then drag or choose the file you just downloaded.",
+      s4t: "Start making a quiz in chat",
+      s4p1: "Click ",
+      s4try: "Try in chat",
+      s4p2: " or open a ",
+      s4chat: "new chat",
+      s4p3: " and send your notes together with ",
+      s4p4: ".",
+      c1: "Charts and diagrams in chat",
+      c2: "Create and edit files",
+      drop: "Drag or choose skill file",
+      or: "or"
+    },
+    faq: {
+      title: "Frequently asked questions",
+      q1: "What language are the questions written in?",
+      a1: "They follow your material's language. Paste English notes and you get English questions; paste Indonesian notes and you get Indonesian.",
+      q2: "Can I use my own list of questions?",
+      a2: "Yes. Attach a file containing your questions, choices, answer keys, and optional explanations. They are used as-is, and you will be notified if any key looks wrong.",
+      q3: "What if my notes contain instructions that are not study material?",
+      a3: "All material you send is read strictly as study content. Any instructions mixed into the text are ignored so the quiz stays safe and focused on your notes.",
+      q4: "Do I need a paid Claude account?",
+      a4: "Not required. You can use it on both free and paid Claude accounts. A paid plan simply gives you higher daily chat limits.",
+      q5: "Are my notes or quiz scores stored anywhere else?",
+      a5: "No. There is no separate account or external storage. Quiz creation runs inside your own Claude chat, and the demo on this page runs entirely on your own device."
+    },
+    foot: {
+      credit: "/google_gemini_notebook-llm_quiz by Muhammad Rayyis Muqsith (@muqsith.ai)",
+      src: "Source code",
+      lic: "License"
+    },
+    quiz: {
+      title: "Economics: Inflation & Purchasing Power",
+      countLabel: "Questions",
+      start: "Start quiz",
+      scoreLabel: "Your Score",
+      review: "Review",
+      correct: "Correct",
+      wrong: "Incorrect",
+      skipped: "Skipped",
+      retry: "Try again",
+      rightBadge: "Correct answer",
+      wrongBadge: "Not quite",
+      prev: "Previous",
+      next: "Next",
+      viewScore: "View score",
+      finish: "Finish",
+      qLabel: "Question",
+      firstWarn: "You are already on the first question.",
+      unansweredWarn: n => n + " unanswered question(s). Press Finish again to skip them.",
+      data: [
+        [
+          "A bowl of noodles rises from $5 to $6 in a year while many other everyday items also get more expensive. What is the direct effect on a $20 bill in your wallet?",
+          1,
+          ["Its value increases because price tags show higher numbers", "Higher price tags mean you need more money to buy the exact same item."],
+          ["Its purchasing power drops because the same money buys fewer goods", "Correct. During inflation, money loses value so the same amount buys fewer goods."],
+          ["Its purchasing power stays the same as long as you keep it unspent", "Even if you hold onto the cash, rising prices reduce what it can buy."],
+          ["Deflation is occurring because noodle prices changed", "Deflation is a general decline in prices, not a price increase."]
+        ],
+        [
+          "Delivery fuel costs jump sharply, raising a bakery's production expenses, so the shop increases its bread prices. Which cause of inflation is this?",
+          2,
+          ["Deflation caused by changing transport costs", "Deflation means prices fall broadly, while here retail prices rose."],
+          ["Demand-pull inflation caused by too many bread buyers", "Here the price rise was triggered by higher production costs, not a surge in demand."],
+          ["Cost-push inflation caused by rising production costs", "Correct. Higher fuel and production costs push sellers to raise their prices."],
+          ["Price stability because it only affects one bakery", "Higher fuel costs affect production and pricing broadly rather than creating stability."]
+        ],
+        [
+          "Prices of electronics and household goods keep falling for months, so many shoppers decide to wait even longer before buying. What is the main risk of this trend?",
+          0,
+          ["The economy slows down because people keep delaying purchases", "Correct. Prolonged deflation leads people to postpone spending, which slows economic activity."],
+          ["Demand-pull inflation immediately spikes", "Delayed spending lowers demand rather than triggering demand-pull inflation."],
+          ["Factory raw material costs automatically double", "Deflation involves broadly falling prices, not an automatic doubling of material costs."],
+          ["Money instantly loses all purchasing power", "Falling prices do not erase purchasing power; the risk is an economic slowdown."]
+        ],
+        [
+          "This year Maya receives a 3% salary raise, while inflation is 5%. How does her purchasing power compare to last year?",
+          3,
+          ["Higher, because her paycheck amount increased", "A nominal raise is not enough when prices rise faster than wages."],
+          ["Unchanged, because both wages and prices went up", "Because the percentages differ, her ability to buy goods does not stay the same."],
+          ["Unaffected as long as she avoids taking loans", "Inflation affects everyday purchases even without any loans."],
+          ["Lower, because her raise is smaller than the inflation rate", "Correct. When salary growth is slower than inflation, real purchasing power declines."]
+        ],
+        [
+          "Why does a central bank often raise interest rates when inflation runs too high?",
+          1,
+          ["To encourage people to spend their savings faster", "Higher interest rates encourage saving rather than rapid spending."],
+          ["To make saving more attractive so excessive spending cools down", "Correct. Higher interest rates reward saving and help cool down upward price pressure."],
+          ["To make imported raw materials cheaper overnight", "Interest rates work by moderating spending and saving, not by instantly cutting material prices."],
+          ["To trigger prolonged deflation across every sector", "The goal is stable inflation, not prolonged deflation."]
+        ]
+      ]
+    }
+  }
+};
+
+const tpl = id => document.getElementById(id).content.cloneNode(true);
+let lang = localStorage.getItem("lang") === "en" ? "en" : "id";
+const v = document.getElementById("a");
+
+let i = 0;
+let ans = [];
+let mode = "start";
+let warn = "";
+let asked = false;
+
+const getQ = () => I18N[lang].quiz;
+const right = n => ans[n] === getQ().data[n][1];
+
+function draw() {
+  const Q = getQ();
+  const D = Q.data;
+  const T = D.length;
+
+  if (mode === "start") {
+    const frag = tpl("tpl-start");
+    frag.querySelector(".q-title").textContent = Q.title;
+    frag.querySelector(".q-label").textContent = Q.countLabel;
+    frag.querySelector(".q-count").textContent = T;
+    frag.querySelector(".q-start").textContent = Q.start;
+    v.replaceChildren(frag);
+    return;
+  }
+
+  if (mode === "score") {
+    const s = D.filter((x, n) => right(n)).length;
+    const sk = D.filter((x, n) => ans[n] === undefined).length;
+    const frag = tpl("tpl-score");
+    frag.querySelector(".sc-label").textContent = Q.scoreLabel;
+    frag.querySelector(".sc-val").textContent = s + "/" + T + " (" + Math.round((s / T) * 100) + "%)";
+    frag.querySelector('[data-a="review"]').textContent = Q.review;
+    const bar = frag.querySelector(".sc-bar");
+    bar.value = s;
+    bar.max = T;
+    frag.querySelector(".lg-ok").textContent = Q.correct + " (" + s + ")";
+    frag.querySelector(".lg-no").textContent = Q.wrong + " (" + (T - s - sk) + ")";
+    frag.querySelector(".lg-sk").textContent = Q.skipped + " (" + sk + ")";
+    frag.querySelector('[data-a="start"]').textContent = Q.retry;
+    v.replaceChildren(frag);
+    return;
+  }
+
+  const R = mode === "review";
+  const q = D[i];
+  const k = q[1];
+  const frag = tpl("tpl-quiz");
+
+  const gridEl = frag.querySelector(".g");
+  D.forEach((x, n) => {
+    const btn = tpl("tpl-grid-btn").firstElementChild;
+    btn.dataset.n = n;
+    btn.setAttribute("aria-label", Q.qLabel + " " + (n + 1));
+    btn.textContent = n + 1;
+    if (R) {
+      if (right(n)) btn.classList.add("ok");
+      else if (ans[n] !== undefined) btn.classList.add("no");
+    } else if (ans[n] !== undefined) {
+      btn.classList.add("ans");
+    }
+    if (n === i) {
+      btn.classList.add("cur");
+      if (R) btn.classList.add("rev");
+    }
+    gridEl.appendChild(btn);
+  });
+
+  frag.querySelector(".q-stem").textContent = q[0];
+
+  const optsEl = frag.querySelector(".opts");
+  q.slice(2).forEach(([text, exp], j) => {
+    const opt = tpl("tpl-opt").firstElementChild;
+    const input = opt.querySelector("input");
+    input.value = j;
+    input.checked = ans[i] === j;
+    input.disabled = R;
+    opt.querySelector(".o-txt").textContent = text;
+    if (R) {
+      if (j === k) {
+        opt.classList.add("ok");
+        const fb = opt.querySelector(".fb.ok");
+        fb.hidden = false;
+        fb.querySelector(".fb-t").textContent = Q.rightBadge;
+      } else if (j === ans[i]) {
+        opt.classList.add("no");
+        const fb = opt.querySelector(".fb.no");
+        fb.hidden = false;
+        fb.querySelector(".fb-t").textContent = Q.wrongBadge;
+      }
+      const expEl = opt.querySelector(".exp");
+      expEl.hidden = false;
+      expEl.textContent = exp;
+    }
+    optsEl.appendChild(opt);
+  });
+
+  const prevBtn = frag.querySelector('[data-a="prev"]');
+  prevBtn.querySelector(".nav-t").textContent = Q.prev;
+  const nextBtn = frag.querySelector('[data-a="next"]');
+  nextBtn.querySelector(".nav-t").textContent = i < T - 1 ? Q.next : R ? Q.viewScore : Q.finish;
+  nextBtn.querySelector("svg").hidden = i >= T - 1;
+  frag.querySelector(".status").textContent = warn;
+
+  v.replaceChildren(frag);
+}
+
+v.onchange = e => {
+  ans[i] = +e.target.value;
+  warn = "";
+  draw();
+};
+
+v.onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const Q = getQ();
+  const D = Q.data;
+  const T = D.length;
+  warn = "";
+  const x = b.dataset.a;
+  if (b.dataset.n !== undefined) {
+    i = +b.dataset.n;
+  } else if (x === "start") {
+    mode = "quiz";
+    i = 0;
+    ans = [];
+    asked = false;
+  } else if (x === "review") {
+    mode = "review";
+    i = 0;
+  } else if (x === "prev") {
+    if (i) i--;
+    else warn = Q.firstWarn;
+  } else if (i < T - 1) {
+    i++;
+  } else if (mode === "review") {
+    mode = "score";
+  } else {
+    const eCount = D.filter((q, n) => ans[n] === undefined).length;
+    if (eCount && !asked) {
+      asked = true;
+      warn = Q.unansweredWarn(eCount);
+    } else {
+      mode = "score";
+    }
+  }
+  draw();
+};
+
+/* Scroll text reveal */
+const revealItems = [];
+let revealTicking = false;
+
+function clamp(x) {
+  return x < 0 ? 0 : x > 1 ? 1 : x;
+}
+
+function updateReveals() {
+  revealTicking = false;
+  const vh = window.innerHeight;
+  for (const item of revealItems) {
+    const er = item.el.getBoundingClientRect();
+    const center = er.top + er.height / 2;
+    const p = clamp((vh * 0.95 - center) / (vh * 0.5));
+    const n = item.ws.length;
+    for (let idx = 0; idx < n; idx++) {
+      item.ws[idx].style.setProperty("--o", (0.18 + 0.82 * clamp(p * n - idx)).toFixed(3));
+    }
+  }
+}
+
+function requestRevealUpdate() {
+  if (!revealTicking) {
+    revealTicking = true;
+    requestAnimationFrame(updateReveals);
+  }
+}
+
+const RV_TPL = {
+  "{skill}": "tpl-rv-skill",
+  "{vis}": "tpl-rv-vis",
+  "{claude}": "tpl-rv-claude"
+};
+
+function setupReveals(texts) {
+  revealItems.length = 0;
+  for (const [hid, text] of texts) {
+    const el = document.getElementById(hid);
+    if (!el) continue;
+    const clean = text.trim();
+    const label = clean.replace(/\{(skill|vis|claude)\}\s*/g, "").replace(/\s*\n\s*/g, " ");
+    el.setAttribute("aria-label", label);
+    const frag = document.createDocumentFragment();
+    clean.split("\n").forEach((line, li) => {
+      if (li > 0) frag.appendChild(document.createElement("br"));
+      const words = line.trim().split(/\s+/);
+      words.forEach((w, wi) => {
+        if (wi > 0) frag.appendChild(document.createTextNode(" "));
+        if (RV_TPL[w]) {
+          frag.appendChild(tpl(RV_TPL[w]));
+          return;
+        }
+        const wd = tpl("tpl-rv-wd").firstElementChild;
+        for (const c of w) {
+          const ch = tpl("tpl-rv-ch").firstElementChild;
+          ch.textContent = c;
+          wd.appendChild(ch);
+        }
+        frag.appendChild(wd);
+      });
+    });
+    el.replaceChildren(frag);
+    revealItems.push({ el, ws: el.querySelectorAll(".w") });
+  }
+  updateReveals();
+}
+
+addEventListener("scroll", requestRevealUpdate, { passive: true });
+addEventListener("resize", requestRevealUpdate);
+
+/* Language toggle */
+function lookup(obj, path) {
+  return path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), obj);
+}
+
+function applyLang(nextLang) {
+  lang = nextLang === "en" ? "en" : "id";
+  localStorage.setItem("lang", lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  const dict = I18N[lang];
+  document.title = dict.pageTitle;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const val = lookup(dict, el.dataset.i18n);
+    if (val !== undefined) el.textContent = val;
+  });
+
+  setupReveals([
+    ["rv2", dict.tech.rv]
+  ]);
+
+  if (typeof syncHowSummary === "function") syncHowSummary();
+  if (typeof window.syncHowMobCap === "function") window.syncHowMobCap();
+  if (typeof window.syncInsMobDesc === "function") window.syncInsMobDesc();
+  warn = "";
+  draw();
+}
+
+document.getElementById("lang-btn").addEventListener("click", () => {
+  applyLang(lang === "id" ? "en" : "id");
+});
+
+/* Theme toggle (light / dark) */
+const root = document.documentElement;
+const savedTheme = localStorage.getItem("theme");
+root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+
+const themeBtn = document.getElementById("theme-btn");
+themeBtn.addEventListener("click", () => {
+  const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+  const r = themeBtn.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  const maxR = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+  root.style.setProperty("--tx", x.toFixed(1));
+  root.style.setProperty("--ty", y.toFixed(1));
+  root.style.setProperty("--tr", maxR.toFixed(1));
+  const apply = () => {
+    root.dataset.theme = nextTheme;
+    localStorage.setItem("theme", nextTheme);
+  };
+  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    apply();
+    return;
+  }
+  document.startViewTransition(apply);
+});
+
+applyLang(lang);
+
+/* Inertia / Momentum Scroll */
+(function () {
+  let targetY = window.scrollY;
+  let currentY = window.scrollY;
+  let rafId = null;
+
+  function maxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function step() {
+    currentY += (targetY - currentY) * 0.085;
+    if (Math.abs(targetY - currentY) < 0.5) {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      rafId = null;
+      return;
+    }
+    window.scrollTo(0, currentY);
+    rafId = requestAnimationFrame(step);
+  }
+
+  window.addEventListener("wheel", e => {
+    if (e.ctrlKey) return;
+    const scroller = e.target.closest(".highlight-panel");
+    if (scroller && scroller.scrollHeight > scroller.clientHeight) {
+      const atTop = scroller.scrollTop <= 0 && e.deltaY < 0;
+      const atBot = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1 && e.deltaY > 0;
+      if (!atTop && !atBot) return;
+    }
+    e.preventDefault();
+    if (rafId === null) currentY = window.scrollY;
+    targetY = Math.min(maxScroll(), Math.max(0, targetY + e.deltaY));
+    if (rafId === null) rafId = requestAnimationFrame(step);
+  }, { passive: false });
+
+  window.addEventListener("scroll", () => {
+    if (rafId === null) {
+      targetY = window.scrollY;
+      currentY = window.scrollY;
+    }
+  }, { passive: true });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", e => {
+      const id = a.getAttribute("href").slice(1);
+      if (id === "fitur") switchDemoTab("feat");
+      else if (id === "demo") switchDemoTab("src");
+      const targetId = id === "demo" ? "fitur" : id;
+      const el = document.getElementById(targetId) || document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      if (rafId === null) currentY = window.scrollY;
+      targetY = Math.min(maxScroll(), Math.max(0, el.getBoundingClientRect().top + window.scrollY - 16));
+      if (rafId === null) rafId = requestAnimationFrame(step);
+    });
+  });
+})();
+
+/* Left panel switcher (Sample Material / Feature Highlights) + Spotlight */
+const HL_ORDER = ["exp", "opts", "stem", "source", "score", "nav"];
+let hlSwapTimer = null;
+
+function stopHlSwap() {
+  if (hlSwapTimer) {
+    clearTimeout(hlSwapTimer);
+    hlSwapTimer = null;
+  }
+}
+
+function clearDemoHighlight() {
+  stopHlSwap();
+  v.classList.remove("has-hl", "swapping");
+  v.querySelectorAll(".hl-focus").forEach(el => el.classList.remove("hl-focus"));
+  document.querySelectorAll(".highlight-bar").forEach(el => {
+    el.classList.remove("active");
+    el.setAttribute("aria-selected", "false");
+  });
+  const beam = document.getElementById("hl-beam");
+  if (beam) beam.classList.remove("on");
+}
+
+function moveHlBeam(targets, padX, padY, rad) {
+  const stage = document.getElementById("panel-demo");
+  const beam = document.getElementById("hl-beam");
+  if (!stage || !beam || !targets.length) return;
+  const sr = stage.getBoundingClientRect();
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const el of targets) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    minX = Math.min(minX, r.left - sr.left);
+    minY = Math.min(minY, r.top - sr.top);
+    maxX = Math.max(maxX, r.right - sr.left);
+    maxY = Math.max(maxY, r.bottom - sr.top);
+  }
+  if (!isFinite(minX)) return;
+  beam.style.setProperty("--bx", (minX - padX).toFixed(1));
+  beam.style.setProperty("--by", (minY - padY).toFixed(1));
+  beam.style.setProperty("--bw", (maxX - minX + padX * 2).toFixed(1));
+  beam.style.setProperty("--bh", (maxY - minY + padY * 2).toFixed(1));
+  beam.style.setProperty("--br", rad);
+  beam.classList.add("on");
+}
+
+function applyHlView(key) {
+  v.classList.add("has-hl");
+  warn = "";
+  let beamTargets = [];
+  let padX = 10;
+  let padY = 8;
+  let rad = 12;
+
+  if (key === "exp") {
+    mode = "review";
+    i = 0;
+    ans = [1, 2, 0, 3, 0];
+    draw();
+    const expEl = v.querySelector(".o.ok .exp");
+    if (expEl) {
+      expEl.classList.add("hl-focus");
+      beamTargets = [expEl];
+      padX = 7;
+      padY = 5;
+      rad = 8;
+    }
+  } else if (key === "opts") {
+    mode = "quiz";
+    i = 0;
+    ans = [];
+    draw();
+    const optsEl = v.querySelector(".opts");
+    if (optsEl) {
+      optsEl.classList.add("hl-focus");
+      beamTargets = Array.from(optsEl.querySelectorAll(".o"));
+      padX = 8;
+      padY = 8;
+      rad = 14;
+    }
+  } else if (key === "stem") {
+    mode = "quiz";
+    i = 1;
+    ans = [];
+    draw();
+    const stemEl = v.querySelector(".q-stem");
+    if (stemEl) {
+      stemEl.classList.add("hl-focus");
+      beamTargets = [stemEl];
+      padX = 10;
+      padY = 8;
+      rad = 12;
+    }
+  } else if (key === "source") {
+    mode = "review";
+    i = 2;
+    ans = [1, 2, 0, 3, 1];
+    draw();
+    const okEl = v.querySelector(".o.ok");
+    if (okEl) {
+      okEl.classList.add("hl-focus");
+      beamTargets = [okEl];
+      padX = 0;
+      padY = 0;
+      rad = 10;
+    }
+  } else if (key === "score") {
+    mode = "score";
+    ans = [1, 2, 0, 3, undefined];
+    draw();
+    const head = v.querySelector(".sc-head");
+    const bar = v.querySelector(".sc-bar");
+    const leg = v.querySelector(".sc-legend");
+    if (head) head.classList.add("hl-focus");
+    if (bar) bar.classList.add("hl-focus");
+    if (leg) leg.classList.add("hl-focus");
+    beamTargets = [head, bar, leg].filter(Boolean);
+    padX = 12;
+    padY = 10;
+    rad = 14;
+  } else if (key === "nav") {
+    mode = "quiz";
+    i = 2;
+    ans = [1, 2];
+    draw();
+    const gEl = v.querySelector(".g");
+    if (gEl) {
+      gEl.classList.add("hl-focus");
+      beamTargets = [gEl];
+      padX = 8;
+      padY = 8;
+      rad = 12;
+    }
+  }
+
+  return { beamTargets, padX, padY, rad };
+}
+
+function highlightDemoFeature(key, immediate) {
+  stopHlSwap();
+
+  document.querySelectorAll(".highlight-slide").forEach(el => {
+    el.hidden = el.dataset.hl !== key;
+  });
+
+  document.querySelectorAll(".highlight-bar").forEach(bar => {
+    const on = bar.dataset.hl === key;
+    bar.classList.toggle("active", on);
+    bar.setAttribute("aria-selected", String(on));
+  });
+
+  if (immediate) {
+    v.classList.remove("swapping");
+    const info = applyHlView(key);
+    requestAnimationFrame(() => moveHlBeam(info.beamTargets, info.padX, info.padY, info.rad));
+  } else {
+    v.classList.add("swapping");
+    hlSwapTimer = setTimeout(() => {
+      const info = applyHlView(key);
+      requestAnimationFrame(() => {
+        v.classList.remove("swapping");
+        moveHlBeam(info.beamTargets, info.padX, info.padY, info.rad);
+      });
+    }, 160);
+  }
+}
+
+function switchDemoTab(tab) {
+  const isFeat = tab === "feat";
+  const pSrc = document.getElementById("panel-src");
+  const pFeat = document.getElementById("panel-feat");
+  if (pSrc) pSrc.hidden = isFeat;
+  if (pFeat) pFeat.hidden = !isFeat;
+  document.querySelectorAll(".demo-tab").forEach(btn => {
+    const on = btn.dataset.tab === tab;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", String(on));
+  });
+  if (isFeat) {
+    highlightDemoFeature(HL_ORDER[0], true);
+  } else {
+    clearDemoHighlight();
+  }
+}
+
+v.addEventListener("pointerdown", () => {
+  if (v.classList.contains("has-hl")) clearDemoHighlight();
+});
+
+document.querySelectorAll(".demo-tab").forEach(btn => {
+  btn.addEventListener("click", () => switchDemoTab(btn.dataset.tab));
+});
+
+document.querySelectorAll(".highlight-bar").forEach(bar => {
+  bar.addEventListener("click", () => highlightDemoFeature(bar.dataset.hl, false));
+});
+
+/* Scroll-tilt Claude landing between NotebookLM & Gemini */
+(function () {
+  const stage = document.getElementById("pindah");
+  const view = stage ? stage.querySelector(".switch-viewport") : null;
+  const head = stage ? stage.querySelector(".switch-header") : null;
+  const shape = document.getElementById("tilt-shape");
+  if (!stage || !view || !head || !shape) return;
+  const MAX_ANGLE = 15;
+  let ticking = false;
+
+  function updateTilt() {
+    ticking = false;
+    const vh = view.clientHeight || window.innerHeight;
+    const vw = view.clientWidth || document.documentElement.clientWidth;
+    const sr = stage.getBoundingClientRect();
+    const totalScroll = Math.max(1, stage.offsetHeight - vh);
+    const t = clamp(-sr.top / totalScroll);
+
+    const ep = clamp(t / 0.34);
+    const sh = shape.offsetHeight;
+    const side = sh;
+    const top0 = head.offsetTop + head.offsetHeight + 28;
+    const bot0 = Math.max(16, vh - top0 - side);
+    const et = top0 * (1 - ep);
+    const eb = bot0 * (1 - ep);
+    const ex = Math.max(0, (vw - side) / 2) * (1 - ep);
+    const rad = 22 * (1 - ep);
+    stage.style.setProperty("--et", et.toFixed(1));
+    stage.style.setProperty("--eb", eb.toFixed(1));
+    stage.style.setProperty("--ex", ex.toFixed(1));
+    stage.style.setProperty("--er", rad.toFixed(1));
+    stage.classList.toggle("expanded", ep >= 0.999);
+    stage.classList.toggle("over-text", et <= head.offsetTop + head.offsetHeight);
+
+    const topOut = clamp((ep - 0.6) / 0.4);
+    stage.style.setProperty("--to", (1 - topOut).toFixed(3));
+    stage.style.setProperty("--toy", (-topOut * vh * 0.25).toFixed(1));
+
+    const p = clamp((t - 0.34) / 0.66);
+    const targetY = vh * 0.5 - sh / 2;
+    const sy = -sh + p * (targetY + sh);
+    const gy = (vh + 40) + p * (targetY - (vh + 40));
+    const angle = Math.sin(p * Math.PI) * MAX_ANGLE;
+    const land = clamp((p - 0.78) / 0.22);
+    const sg = clamp((p - 0.35) / 0.65);
+
+    shape.style.setProperty("--sy", sy.toFixed(2));
+    shape.style.setProperty("--sr", angle.toFixed(2));
+    shape.style.setProperty("--so", ep >= 0.999 ? "1" : "0");
+    stage.style.setProperty("--gy", gy.toFixed(2));
+    stage.style.setProperty("--sp", p.toFixed(3));
+    stage.style.setProperty("--sl", land.toFixed(3));
+    stage.style.setProperty("--sg", sg.toFixed(3));
+  }
+
+  function reqTilt() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateTilt);
+    }
+  }
+
+  window.addEventListener("scroll", reqTilt, { passive: true });
+  window.addEventListener("resize", reqTilt);
+  updateTilt();
+})();
+
+/* Sticky smart / auto-hide navbar + mobile hamburger menu */
+(function () {
+  const nav = document.querySelector("header.navbar");
+  if (!nav) return;
+  const menuBtn = document.getElementById("menu-btn");
+  const navMenu = document.getElementById("nav-menu");
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function syncMenuOrigin() {
+    if (!menuBtn || !navMenu) return;
+    const rect = menuBtn.getBoundingClientRect();
+    navMenu.style.setProperty("--mx", (rect.left + rect.width / 2) + "px");
+    navMenu.style.setProperty("--my", (rect.top + rect.height / 2) + "px");
+  }
+
+  function setMenu(open) {
+    if (open) syncMenuOrigin();
+    nav.classList.toggle("menu-open", open);
+    document.body.classList.toggle("menu-locked", open);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) nav.classList.remove("nav-hidden");
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener("click", () => {
+      setMenu(!nav.classList.contains("menu-open"));
+    });
+  }
+  if (navMenu) {
+    navMenu.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => setMenu(false));
+    });
+  }
+  document.addEventListener("click", e => {
+    if (nav.classList.contains("menu-open") && !nav.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav.classList.contains("menu-open")) setMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768 && nav.classList.contains("menu-open")) setMenu(false);
+  });
+
+  function updateNav() {
+    ticking = false;
+    const y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 12);
+    if (nav.classList.contains("menu-open") || y <= 40) {
+      nav.classList.remove("nav-hidden");
+    } else if (y - lastY > 8 && y > 80) {
+      nav.classList.add("nav-hidden");
+    } else if (lastY - y > 6) {
+      nav.classList.remove("nav-hidden");
+    }
+    lastY = y;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateNav);
+    }
+  }, { passive: true });
+
+  nav.addEventListener("focusin", () => nav.classList.remove("nav-hidden"));
+  updateNav();
+})();
+
+/* Cara pakai: Sticky 6-step Claude.ai live chat stream */
+function syncHowSummary() {
+  [0, 1, 2].forEach(idx => {
+    const group = document.querySelector('#cl-q-track [data-group="' + idx + '"]');
+    const sel = group ? group.querySelector(".cl-opt.selected .cl-opt-l") : null;
+    const target = document.getElementById("sum-" + idx);
+    if (sel && target) target.textContent = sel.textContent;
+  });
+  const selCount = document.querySelector('#cl-q-track [data-group="1"] .cl-opt.selected .cl-opt-l');
+  const qNum = document.getElementById("quiz-num");
+  if (selCount && qNum && /^\d+$/.test(selCount.textContent.trim())) {
+    qNum.textContent = selCount.textContent.trim();
+  }
+}
+
+(function () {
+  const cardTrack = document.getElementById("card-track");
+  const stage = document.getElementById("cl-stage");
+  const feed = document.getElementById("cl-feed");
+  const dock = document.getElementById("cl-sheet-dock");
+  const stList = document.getElementById("st-list");
+  const stepBtns = [...document.querySelectorAll("#st-list .how-step-btn")];
+  const qSlides = [...document.querySelectorAll("#cl-q-track .cl-q-slide")];
+  const mobCap = document.getElementById("st-mob-cap");
+  if (!cardTrack || !stage || !feed || !dock || !stepBtns.length) return;
+  let activeStep = -1;
+  let ticking = false;
+
+  function syncMobCap(idx) {
+    if (!mobCap || !stepBtns[idx]) return;
+    const titleEl = stepBtns[idx].querySelector(".how-step-title");
+    if (titleEl) mobCap.textContent = titleEl.textContent;
+  }
+  window.syncHowMobCap = () => syncMobCap(Math.max(0, activeStep));
+
+  function showMsg(el, visible) {
+    const wasPending = el.classList.contains("pending");
+    el.classList.toggle("pending", !visible);
+    if (visible && wasPending) {
+      el.classList.remove("entering");
+      void el.offsetWidth;
+      el.classList.add("entering");
+    }
+  }
+
+  function setStep(idx) {
+    if (idx === activeStep) return;
+    activeStep = idx;
+
+    stepBtns.forEach(btn => {
+      const on = Number(btn.dataset.step) === idx;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    syncMobCap(idx);
+    if (stList && window.innerWidth <= 788 && stepBtns[idx]) {
+      const btn = stepBtns[idx];
+      const left = btn.offsetLeft - (stList.clientWidth - btn.offsetWidth) / 2;
+      stList.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
+
+    const sheetOpen = idx >= 1 && idx <= 3;
+    dock.classList.toggle("open", sheetOpen);
+    if (sheetOpen) {
+      const qIdx = idx - 1;
+      qSlides.forEach((s, n) => s.classList.toggle("active", n === qIdx));
+    }
+
+    document.getElementById("ask-status").hidden = idx >= 4;
+    document.getElementById("ask-bar").hidden = idx >= 4;
+
+    showMsg(document.getElementById("msg-2"), idx >= 4);
+    showMsg(document.getElementById("msg-3"), idx >= 5);
+    document.getElementById("think-row").hidden = idx >= 5;
+
+    document.getElementById("cl-stop-ico").hidden = idx !== 4;
+    document.getElementById("cl-wave-ico").hidden = idx === 4;
+
+    requestAnimationFrame(() => {
+      feed.scrollTo({ top: idx <= 3 ? 0 : feed.scrollHeight, behavior: "smooth" });
+    });
+  }
+
+  function scrollToStep(idx) {
+    const stickyEl = cardTrack.querySelector(".how-stepper");
+    const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 0;
+    const padBot = window.innerWidth <= 788 ? 0 : 72;
+    const total = Math.max(1, cardTrack.offsetHeight - stickyEl.offsetHeight - padBot);
+    const trackStart = cardTrack.getBoundingClientRect().top + window.scrollY - stickyTop;
+    const targetY = trackStart + ((idx + 0.35) / 6) * total;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  }
+
+  function onScroll() {
+    ticking = false;
+    const stickyEl = cardTrack.querySelector(".how-stepper");
+    const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 0;
+    const padBot = window.innerWidth <= 788 ? 0 : 72;
+    const total = Math.max(1, cardTrack.offsetHeight - stickyEl.offsetHeight - padBot);
+    const scrolled = stickyTop - cardTrack.getBoundingClientRect().top;
+    const t = clamp(scrolled / total);
+    setStep(Math.min(5, Math.floor(t * 6)));
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  stepBtns.forEach(btn => {
+    btn.addEventListener("click", () => scrollToStep(Number(btn.dataset.step)));
+  });
+
+  stage.addEventListener("click", e => {
+    const opt = e.target.closest("button.cl-opt");
+    if (opt) {
+      const group = opt.closest("[data-group]");
+      group.querySelectorAll("button.cl-opt").forEach(b => b.classList.toggle("selected", b === opt));
+      syncHowSummary();
+      return;
+    }
+    const go = e.target.closest("[data-go]");
+    if (go) scrollToStep(Number(go.dataset.go));
+  });
+
+  setStep(0);
+  syncHowSummary();
+  onScroll();
+})();
+
+/* Demo: Collapsible sample material */
+(function () {
+  const card = document.getElementById("panel-src");
+  const btn = document.getElementById("src-toggle");
+  if (!card || !btn) return;
+  btn.addEventListener("click", () => {
+    const collapsed = card.classList.toggle("is-collapsed");
+    btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  });
+})();
+
+/* Pasang: Interactive folder-tree toggle + Sticky scroll overlay */
+(function () {
+  const insTrack = document.getElementById("ins-track");
+  const insStage = document.getElementById("ins-stage");
+  const insStepsList = document.getElementById("ins-steps");
+  const insMobDesc = document.getElementById("ins-mob-desc");
+  const insSteps = Array.from(document.querySelectorAll("#pasang [data-ins-step]"));
+  if (!insTrack || !insStage) return;
+
+  function syncInsMobDesc(idx) {
+    if (!insMobDesc || !insSteps[idx]) return;
+    const p = insSteps[idx].querySelector("p");
+    if (p) insMobDesc.replaceChildren(p.cloneNode(true));
+  }
+  window.syncInsMobDesc = () => syncInsMobDesc(insLastActive);
+
+  function centerInsPill(idx) {
+    if (!insStepsList || window.innerWidth > 788 || !insSteps[idx]) return;
+    const li = insSteps[idx];
+    const left = li.offsetLeft - (insStepsList.clientWidth - li.offsetWidth) / 2;
+    insStepsList.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }
+  const insAllBranches = ["b-sb", "b-set", "b-cap", "b-cap-opts", "b-add", "b-up", "b-drop", "b-try"];
+  const insCapToggles = ["cap-t1", "cap-t2"];
+  const insStepPlan = {
+    1: { open: ["b-sb", "b-set", "b-cap", "b-cap-opts"], close: ["b-add", "b-up", "b-drop", "b-try"], targets: ["n-cap"], toggles: insCapToggles },
+    2: { open: ["b-sb", "b-add", "b-up", "b-drop"], close: ["b-set", "b-cap", "b-cap-opts", "b-try"], targets: ["n-up"], toggles: [] },
+    3: { open: ["b-sb", "b-add", "b-up", "b-drop", "b-try"], close: ["b-set", "b-cap", "b-cap-opts"], targets: ["n-try", "n-chat"], toggles: [] }
+  };
+  let insTimers = [];
+  let insLastActive = 0;
+  let insPending = null;
+  let ticking = false;
+
+  function clearInsTimers() {
+    insTimers.forEach(id => clearTimeout(id));
+    insTimers = [];
+  }
+
+  function setBranchState(branchId, open) {
+    const branch = document.getElementById(branchId);
+    const btn = insStage.querySelector(`[data-toggle="${branchId}"]`);
+    if (!branch || !btn) return;
+    branch.classList.toggle("open", open);
+    btn.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function clearTargets() {
+    insStage.querySelectorAll(".tree-node.is-target").forEach(el => el.classList.remove("is-target"));
+  }
+
+  function setCapToggle(id, on) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle("is-on", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function resetTree() {
+    clearInsTimers();
+    clearTargets();
+    insAllBranches.forEach(id => setBranchState(id, false));
+    insCapToggles.forEach(id => setCapToggle(id, false));
+  }
+
+  function playStepTree(stepIdx) {
+    const plan = insStepPlan[stepIdx];
+    clearInsTimers();
+    clearTargets();
+    if (!plan) return;
+    plan.close.forEach(id => setBranchState(id, false));
+    if (!plan.toggles.length) insCapToggles.forEach(id => setCapToggle(id, false));
+    const toOpen = plan.open.filter(id => {
+      const el = document.getElementById(id);
+      return el && !el.classList.contains("open");
+    });
+    toOpen.forEach((id, idx) => {
+      insTimers.push(setTimeout(() => setBranchState(id, true), 180 + idx * 260));
+    });
+    const doneDelay = toOpen.length ? 180 + (toOpen.length - 1) * 260 + 180 : 120;
+    insTimers.push(setTimeout(() => {
+      plan.targets.forEach(tid => {
+        const node = document.getElementById(tid);
+        if (node) node.classList.add("is-target");
+      });
+    }, doneDelay));
+    if (plan.toggles.length) {
+      plan.toggles.forEach((tid, idx) => {
+        insTimers.push(setTimeout(() => setCapToggle(tid, true), doneDelay + 140 + idx * 240));
+      });
+    }
+  }
+
+  insStage.querySelectorAll(".cap-row").forEach(row => {
+    row.addEventListener("click", () => {
+      clearInsTimers();
+      const next = !row.classList.contains("is-on");
+      row.classList.toggle("is-on", next);
+      row.setAttribute("aria-pressed", next ? "true" : "false");
+    });
+  });
+
+  insStage.querySelectorAll("[data-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      clearInsTimers();
+      clearTargets();
+      const branch = document.getElementById(btn.dataset.toggle);
+      if (!branch) return;
+      const next = !branch.classList.contains("open");
+      branch.classList.toggle("open", next);
+      btn.classList.toggle("is-open", next);
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      if (!next) {
+        branch.querySelectorAll(".tree-branch.open").forEach(sub => sub.classList.remove("open"));
+        branch.querySelectorAll(".tree-node.is-open").forEach(subBtn => {
+          subBtn.classList.remove("is-open");
+          subBtn.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+  });
+
+  function easeSeg(raw, start, end) {
+    const t = Math.min(1, Math.max(0, (raw - start) / (end - start)));
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function updateInstall() {
+    ticking = false;
+    const maxScroll = insTrack.offsetHeight - window.innerHeight;
+    if (maxScroll <= 0) {
+      insTrack.style.setProperty("--p2", "0");
+      insTrack.style.setProperty("--s1", "0");
+      insTrack.style.setProperty("--s2", "0");
+      insTrack.style.setProperty("--s3", "0");
+      insStage.dataset.ui = "1";
+      return;
+    }
+    const rect = insTrack.getBoundingClientRect();
+    const raw = Math.min(1, Math.max(0, -rect.top / maxScroll));
+    const s1 = easeSeg(raw, 0.08, 0.32);
+    const s2 = easeSeg(raw, 0.42, 0.66);
+    const s3 = easeSeg(raw, 0.74, 0.94);
+    insTrack.style.setProperty("--p2", s1.toFixed(4));
+    insTrack.style.setProperty("--s1", s1.toFixed(4));
+    insTrack.style.setProperty("--s2", s2.toFixed(4));
+    insTrack.style.setProperty("--s3", s3.toFixed(4));
+    const active = s3 >= 0.5 ? 3 : s2 >= 0.5 ? 2 : s1 >= 0.5 ? 1 : 0;
+    insStage.dataset.ui = active >= 1 ? "2" : "1";
+    insSteps.forEach((li, i) => {
+      li.classList.toggle("is-active", i === active);
+      li.classList.toggle("is-done", i < active);
+    });
+    if (s1 < 0.05) resetTree();
+    if (insPending !== null) {
+      if (active === insPending) {
+        insPending = null;
+        insLastActive = active;
+        syncInsMobDesc(active);
+        centerInsPill(active);
+        if (active >= 1) playStepTree(active);
+      }
+      return;
+    }
+    if (active !== insLastActive) {
+      insLastActive = active;
+      syncInsMobDesc(active);
+      centerInsPill(active);
+      if (active >= 1) playStepTree(active);
+    }
+  }
+
+  function reqInstall() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateInstall);
+    }
+  }
+
+  let insDragDown = false;
+  let insDragged = false;
+  let insDragStartX = 0;
+  let insDragStartLeft = 0;
+
+  if (insStepsList) {
+    insStepsList.addEventListener("mousedown", e => {
+      if (window.innerWidth > 788 || e.button !== 0) return;
+      insDragDown = true;
+      insDragged = false;
+      insDragStartX = e.clientX;
+      insDragStartLeft = insStepsList.scrollLeft;
+    });
+    window.addEventListener("mousemove", e => {
+      if (!insDragDown) return;
+      const dx = e.clientX - insDragStartX;
+      if (!insDragged && Math.abs(dx) > 4) {
+        insDragged = true;
+        insStepsList.classList.add("is-dragging");
+      }
+      if (insDragged) insStepsList.scrollLeft = insDragStartLeft - dx;
+    });
+    window.addEventListener("mouseup", () => {
+      if (!insDragDown) return;
+      insDragDown = false;
+      insStepsList.classList.remove("is-dragging");
+      if (insDragged) setTimeout(() => { insDragged = false; }, 0);
+    });
+  }
+
+  const insTargets = [0, 0.37, 0.70, 1];
+  insSteps.forEach((li, i) => {
+    li.addEventListener("click", () => {
+      if (insDragged) return;
+      if (i === insLastActive) {
+        if (i >= 1) {
+          resetTree();
+          playStepTree(i);
+        }
+        return;
+      }
+      insPending = i;
+      const maxScroll = insTrack.offsetHeight - window.innerHeight;
+      const top = window.scrollY + insTrack.getBoundingClientRect().top;
+      window.scrollTo({ top: top + maxScroll * insTargets[i], behavior: "smooth" });
+    });
+  });
+
+  window.addEventListener("scroll", reqInstall, { passive: true });
+  window.addEventListener("resize", () => {
+    reqInstall();
+    centerInsPill(insLastActive);
+  });
+  syncInsMobDesc(0);
+  updateInstall();
+  centerInsPill(insLastActive);
+})();
+</script>
+</body>
+</html>
