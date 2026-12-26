@@ -113,6 +113,7 @@ header.navbar::before{content:"";position:absolute;inset:0;z-index:0;background:
 header.navbar.scrolled{border-bottom-color:var(--line)}
 header.navbar.scrolled::before{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 header.navbar.menu-open{border-bottom-color:transparent}
+header.navbar.menu-open::before{opacity:0}
 header.navbar .navbar-inner{position:relative;z-index:2}
 body.menu-locked{overflow:hidden}
 header.navbar.nav-hidden{transform:translateY(-100%)}
@@ -128,8 +129,7 @@ header.navbar:not(.scrolled) .lang-toggle .l-id,
 header.navbar:not(.scrolled) .lang-toggle .l-en{transition:background .15s,color .15s}
 .navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.0625rem var(--display);text-decoration:none}
-.brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
-.brand svg{width:16px;height:16px;stroke:var(--accent-ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.brand img{display:block;height:32px;width:auto;object-fit:contain}
 header nav{display:flex;align-items:center;gap:22px;font-size:.875rem;font-weight:500;color:var(--muted);flex-wrap:wrap}
 header nav ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 header nav li{display:flex;align-items:center}
@@ -140,11 +140,15 @@ header nav li a:hover,header nav li a:focus-visible{color:var(--ink)}
 .nav-control:hover{border-color:var(--accent);background:var(--soft)}
 .nav-control.icon-btn{padding:0;width:34px}
 .nav-control.menu-btn{display:none;position:relative}
-.menu-bars{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.5px;width:16px;height:16px}
-.menu-bars i{display:block;width:16px;height:1.8px;border-radius:99px;background:currentColor;transform-origin:center;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease}
-header.navbar.menu-open .menu-bars i:first-child{transform:translateY(5.3px) rotate(45deg)}
+.menu-bars{position:relative;display:block;width:16px;height:16px}
+.menu-bars i{position:absolute;left:0;display:block;width:16px;height:2px;border-radius:99px;background:currentColor;transform-origin:center;transition:transform .18s cubic-bezier(.22,1,.36,1) 0s,top .18s cubic-bezier(.22,1,.36,1) .16s,opacity .1s ease .15s}
+.menu-bars i:first-child{top:2px}
+.menu-bars i:nth-child(2){top:7px}
+.menu-bars i:last-child{top:12px}
+header.navbar.menu-open .menu-bars i{transition:top .16s cubic-bezier(.4,0,.2,1) 0s,transform .22s cubic-bezier(.22,1,.36,1) .16s,opacity .1s ease .13s}
+header.navbar.menu-open .menu-bars i:first-child{top:7px;transform:rotate(45deg)}
 header.navbar.menu-open .menu-bars i:nth-child(2){opacity:0;transform:scaleX(0)}
-header.navbar.menu-open .menu-bars i:last-child{transform:translateY(-5.3px) rotate(-45deg)}
+header.navbar.menu-open .menu-bars i:last-child{top:7px;transform:rotate(-45deg)}
 .nav-control.btn-github{padding:0 13px;font-size:.7812rem;letter-spacing:0}
 .nav-control svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
 .nav-control svg.ic-gh-fill{fill:currentColor;stroke:none;width:17px;height:17px;flex:0 0 17px}
@@ -266,6 +270,8 @@ section .sub{color:var(--muted);max-width:60ch}
 .how-step-btn.active .how-step-num{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .how-step-title{font:700 1rem/1.25 var(--display);color:var(--ink)}
 .how-mobile-caption{display:none}
+.mob-carousel{display:contents}
+.mob-nav{display:none}
 
 .claude-window{position:relative;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-border);border-radius:16px;box-shadow:0 14px 40px rgba(18,20,28,.07);overflow:hidden;display:flex;flex-direction:column;height:612px}
 :root[data-theme="dark"] .claude-window{box-shadow:0 18px 46px rgba(0,0,0,.35)}
@@ -558,11 +564,11 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .install-stage{border-radius:12px 0 0 12px}
   .btn,.install-download-btn{border-radius:9px}
 }
-@media (max-width:788px){
+@media (max-width:768px){
   :root{--px:24px}
   .demo-grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
   .highlight-panel{max-height:none}
-  .hero-content{min-height:100svh;padding-block:96px 48px;gap:24px}
+  .hero-content{min-height:100svh;padding-block:88px 48px;gap:24px}
   .hero-footer{flex-direction:column;align-items:flex-start;padding-top:0}
   .install-track{height:300vh}
   .install-sticky{position:sticky;top:0;height:100svh;min-height:0;padding-block:64px 16px;justify-content:flex-start}
@@ -583,16 +589,27 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .install-steps li.is-active .install-step-copy h3{color:var(--ink)}
   .install-steps li .install-step-copy p{display:none}
   .install-mobile-desc{display:block;width:100%;flex:0 0 auto;text-align:center;min-height:42px}
+  .mob-carousel{display:flex;align-items:center;gap:6px;width:100%;max-width:100%;min-width:0;flex:0 0 auto}
+  .mob-carousel > .how-step-list,.mob-carousel > .install-steps{flex:1 1 0;min-width:0}
+  .mob-nav{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;transform:translateX(0);transition:border-color .18s ease,color .18s ease,opacity .24s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
+  .mob-nav:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  .mob-nav:active:not(:disabled){transform:scale(.94)}
+  .mob-nav:disabled{opacity:0;visibility:hidden;pointer-events:none;transition:border-color .18s ease,color .18s ease,opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s}
+  .mob-nav:first-child:disabled{transform:translateX(-14px)}
+  .mob-nav:last-child:disabled{transform:translateX(14px)}
+  .mob-nav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .install-mobile-desc p{font-size:.8438rem;color:var(--muted);line-height:1.5;max-width:56ch;margin:0 auto}
   .install-stage{flex:1 1 0;min-height:0;height:auto;width:100%;max-width:100%;min-width:0;border-radius:12px;border-right:1px solid var(--line)}
   .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel{border-radius:12px}
   .btn,.install-download-btn{border-radius:8px}
   #cara-kerja .wrap{padding-top:0}
   .how-track{height:300vh;padding-bottom:0}
-  .how-stepper{position:sticky;top:0;height:100svh;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-block:68px 16px}
+  .how-stepper{position:sticky;top:0;height:100svh;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-block:64px 16px}
   .how-steps-col{width:100%;max-width:100%;min-width:0;height:auto;min-height:0;flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
   .how-steps-col h2{font-size:clamp(1.25rem,5.4vw,1.625rem);margin:0;text-align:center}
-  .how-step-list{width:100%;max-width:100%;min-width:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;margin:0;padding:2px 18px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  .how-step-list{width:100%;max-width:100%;min-width:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;margin:0;padding:2px 18px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  .how-step-list.is-dragging{cursor:grabbing;scroll-snap-type:none}
+  .how-step-list.is-dragging .how-step-btn{cursor:grabbing}
   .how-step-list::-webkit-scrollbar{display:none}
   .how-step-list li{flex:0 0 auto;scroll-snap-align:center}
   .how-step-btn{padding:6px 12px 6px 6px;width:auto;gap:8px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.68;transition:opacity .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
@@ -601,20 +618,19 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .how-step-num{width:24px;height:24px;font-size:.75rem}
   .how-mobile-caption{display:none}
   .claude-window{flex:1 1 0;width:100%;max-width:100%;min-width:0;min-height:0;height:auto}
-  header nav,header nav ul{gap:14px}
   section{padding-block:48px}
-  .faq-list{margin-top:20px}
-  details{padding-block:14px}
-  .footer-inner{padding-block:28px 40px;gap:14px}
-}
-@media (max-width:768px){
+  .faq-list{margin-top:24px}
+  details{padding-block:16px}
+  .footer-inner{padding-block:32px 40px;gap:16px}
   .navbar-inner{padding-block:12px;flex-wrap:nowrap;gap:12px}
   header nav{display:contents}
   .brand{order:1;position:relative;z-index:1001}
   .navbar-controls{order:2;position:relative;z-index:1001}
   .nav-control.menu-btn{display:inline-flex}
-  header nav ul{position:fixed;inset:0;width:100%;height:100dvh;z-index:1000;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:88px max(24px,env(safe-area-inset-left,0px)) 36px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);clip-path:circle(0px at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:none;visibility:hidden;transition:clip-path .56s cubic-bezier(.4,0,.2,1),visibility 0s linear .56s}
-  header.navbar.menu-open nav ul{clip-path:circle(150vmax at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:auto;visibility:visible;transition:clip-path .64s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
+  header.navbar::after{content:"";position:fixed;inset:0;width:100%;height:100%;z-index:1;background:color-mix(in srgb,var(--bg) 68%,transparent);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .32s ease,visibility 0s linear .32s}
+  header.navbar.menu-open::after{opacity:1;visibility:visible;transition:opacity .36s ease,visibility 0s linear 0s}
+  header nav ul{position:fixed;inset:0;width:100%;height:100%;z-index:1000;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:88px max(24px,env(safe-area-inset-left,0px)) 32px;background:color-mix(in srgb,var(--bg) 32%,transparent);clip-path:circle(0px at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:none;visibility:hidden;will-change:clip-path;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;contain:layout paint style;transition:clip-path .52s cubic-bezier(.4,0,.2,1),visibility 0s linear .52s}
+  header.navbar.menu-open nav ul{clip-path:circle(150vmax at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:auto;visibility:visible;transition:clip-path .58s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
   header nav li{width:100%}
   header nav li a{display:inline-block;padding:8px 0;font:700 clamp(1.75rem,7.5vw,2.375rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);clip-path:inset(0 0 100% 0);transform:translateY(22px);opacity:0;transition:clip-path .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1),opacity .24s ease,color .18s ease}
   header.navbar.menu-open nav li a{clip-path:inset(0 0 0% 0);transform:translateY(0);opacity:1;transition:clip-path .48s cubic-bezier(.22,1,.36,1),transform .48s cubic-bezier(.22,1,.36,1),opacity .36s ease,color .18s ease}
@@ -623,10 +639,9 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   header.navbar.menu-open nav li:nth-child(3) a{transition-delay:.28s,.28s,.28s,0s}
   header.navbar.menu-open nav li:nth-child(4) a{transition-delay:.35s,.35s,.35s,0s}
   header nav li a:hover,header nav li a:focus-visible{color:var(--accent)}
-  .hero-content{padding-block:88px 48px}
 }
 @media (max-width:768px) and (prefers-reduced-motion:reduce){
-  header nav ul,header nav li a,.menu-bars i{transition:none}
+  header.navbar::after,header nav ul,header nav li a,.menu-bars i{transition:none}
 }
 @media (max-width:425px){
   :root{--px:16px}
@@ -724,6 +739,8 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .tree-row::before{left:6px;width:9px;height:10px}
   .tree-group.has-next::after{left:6px}
   .cap-row,.up-drop{font-size:.6875rem}
+  .mob-nav{flex:0 0 28px;width:28px;height:28px}
+  .mob-nav svg{width:13px;height:13px}
   .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel,.install-stage{border-radius:8px}
   .cap-card,.up-drop,.sample-toggle{border-radius:6px}
   details{padding-block:10px}
@@ -742,16 +759,16 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
 <body>
 <header class="navbar">
   <div class="wrap navbar-inner">
-    <a class="brand" href="#atas" aria-label="Kuis NotebookLM"><i><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></i></a>
+    <a class="brand" href="#atas" aria-label="Kuis NotebookLM"><img src="img/gambar_e1e83b63.png" alt="Kuis NotebookLM"></a>
     <nav aria-label="Navigasi">
       <ul id="nav-menu">
         <li><a href="#cara-kerja" data-i18n="nav.how">Cara pakai</a></li>
-        <li><a href="#demo" data-i18n="nav.demo">Demo</a></li>
+        <li><a href="#demo" data-i18n="nav.demo">Coba langsung</a></li>
         <li><a href="#pasang" data-i18n="nav.ins">Pasang</a></li>
         <li><a href="#faq" data-i18n="nav.faq">Tanya jawab</a></li>
       </ul>
       <div class="navbar-controls">
-        <a class="nav-control btn-github" href="https://github.com" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>GitHub</span></a>
+        <a class="nav-control btn-github" href="https://github.com/MQSTH/google_gemini_notebook-llm_quiz" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>GitHub</span></a>
         <button type="button" id="lang-btn" class="nav-control lang-toggle" aria-label="Ganti bahasa"><span class="l-id">ID</span><span class="l-en">EN</span></button>
         <button type="button" id="theme-btn" class="nav-control icon-btn" aria-label="Ganti tema">
           <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
@@ -788,14 +805,18 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
         <div class="how-stepper">
           <div class="how-steps-col">
             <h2 data-i18n="how.title">Alur buat kuis di claude.ai</h2>
-            <ol class="how-step-list" id="st-list" role="tablist" aria-label="Langkah cara pakai">
-              <li><button type="button" class="how-step-btn active" role="tab" aria-selected="true" data-step="0"><span class="how-step-num">1</span><span class="how-step-title" data-i18n="how.s1t">Kirim materi &amp; panggil skill</span></button></li>
-              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="1"><span class="how-step-num">2</span><span class="how-step-title" data-i18n="how.s2t">Pilih judul mata kuliah</span></button></li>
-              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="2"><span class="how-step-num">3</span><span class="how-step-title" data-i18n="how.s3t">Tentukan jumlah soal</span></button></li>
-              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="3"><span class="how-step-num">4</span><span class="how-step-title" data-i18n="how.s4t">Atur panjang pembahasan</span></button></li>
-              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="4"><span class="how-step-num">5</span><span class="how-step-title" data-i18n="how.s5t">Claude menyusun kuis</span></button></li>
-              <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="5"><span class="how-step-num">6</span><span class="how-step-title" data-i18n="how.s6t">Kerjakan langsung di chat</span></button></li>
-            </ol>
+            <div class="mob-carousel">
+              <button type="button" class="mob-nav" id="how-prev" aria-label="Langkah sebelumnya"><svg class="ic-chev-l" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+              <ol class="how-step-list" id="st-list" role="tablist" aria-label="Langkah cara pakai">
+                <li><button type="button" class="how-step-btn active" role="tab" aria-selected="true" data-step="0"><span class="how-step-num">1</span><span class="how-step-title" data-i18n="how.s1t">Kirim materi &amp; panggil skill</span></button></li>
+                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="1"><span class="how-step-num">2</span><span class="how-step-title" data-i18n="how.s2t">Pilih judul mata kuliah</span></button></li>
+                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="2"><span class="how-step-num">3</span><span class="how-step-title" data-i18n="how.s3t">Tentukan jumlah soal</span></button></li>
+                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="3"><span class="how-step-num">4</span><span class="how-step-title" data-i18n="how.s4t">Atur panjang pembahasan</span></button></li>
+                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="4"><span class="how-step-num">5</span><span class="how-step-title" data-i18n="how.s5t">Claude menyusun kuis</span></button></li>
+                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="5"><span class="how-step-num">6</span><span class="how-step-title" data-i18n="how.s6t">Kerjakan langsung di chat</span></button></li>
+              </ol>
+              <button type="button" class="mob-nav" id="how-next" aria-label="Langkah berikutnya"><svg class="ic-chev-r" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+            </div>
             <p class="how-mobile-caption" id="st-mob-cap" aria-live="polite">Kirim materi &amp; panggil skill</p>
           </div>
           <div class="claude-window" id="cl-stage" aria-live="polite">
@@ -1129,7 +1150,9 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
       <div class="install-sticky">
         <h2 data-i18n="ins.title">Cara pasang di claude.ai</h2>
         <div class="install-grid">
-          <ol class="install-steps" id="ins-steps">
+          <div class="mob-carousel">
+            <button type="button" class="mob-nav" id="ins-prev" aria-label="Langkah sebelumnya"><svg class="ic-chev-l" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+            <ol class="install-steps" id="ins-steps">
             <li class="is-active" data-ins-step="0">
               <div class="install-step-copy">
                 <h3 data-i18n="ins.s1t">Unduh file skill</h3>
@@ -1154,11 +1177,13 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
                 <p><span data-i18n="ins.s4p1">Klik </span><span class="ui-chip"><svg class="ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4try">Coba di chat</span></span><span data-i18n="ins.s4p2"> atau buka </span><span class="ui-chip"><svg class="ic-plus" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4chat">chat baru</span></span><span data-i18n="ins.s4p3"> dan kirim catatanmu bersama </span><span class="cmd-link">/google_gemini_notebook-llm_quiz</span><span data-i18n="ins.s4p4">.</span></p>
               </div>
             </li>
-          </ol>
+            </ol>
+            <button type="button" class="mob-nav" id="ins-next" aria-label="Langkah berikutnya"><svg class="ic-chev-r" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+          </div>
           <div class="install-mobile-desc" id="ins-mob-desc" aria-live="polite"></div>
           <div class="install-stage" id="ins-stage" data-ui="1">
             <div class="install-layer install-layer-download">
-              <a class="btn pri install-download-btn" href="https://github.com" target="_blank" rel="noopener"><svg class="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.dl">Download</span></a>
+              <button type="button" id="ins-dl-btn" class="btn pri install-download-btn"><svg class="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.dl">Download</span></button>
             </div>
             <div class="install-layer install-layer-claude">
               <div class="install-tree">
@@ -1230,7 +1255,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
 <footer>
   <div class="wrap footer-inner">
     <div data-i18n="foot.credit">/google_gemini_notebook-llm_quiz oleh Muhammad Rayyis Muqsith (@muqsith.ai)</div>
-    <div class="footer-links"><a class="footer-github" href="https://github.com" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="foot.src">Kode sumber</span></a><span><span data-i18n="foot.lic">Lisensi</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span></div>
+    <div class="footer-links"><a class="footer-github" href="https://github.com/MQSTH/google_gemini_notebook-llm_quiz" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="foot.src">Kode sumber</span></a><span><span data-i18n="foot.lic">Lisensi</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span></div>
   </div>
 </footer>
 
@@ -1292,7 +1317,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
 const I18N = {
   id: {
     pageTitle: "Kuis NotebookLM",
-    nav: { how: "Cara pakai", demo: "Demo", ins: "Pasang", faq: "Tanya jawab" },
+    nav: { how: "Cara pakai", demo: "Coba langsung", ins: "Pasang", faq: "Tanya jawab" },
     hero: {
       title: "Tempel materi, dapat kuis pilihan ganda.",
       lead: "Ubah catatan kuliah, ringkasan bab, atau file teks jadi kuis interaktif bergaya NotebookLM langsung di claude.ai."
@@ -1476,7 +1501,7 @@ const I18N = {
   },
   en: {
     pageTitle: "NotebookLM Quiz",
-    nav: { how: "How to use", demo: "Demo", ins: "Install", faq: "FAQ" },
+    nav: { how: "How to use", demo: "Try it", ins: "Install", faq: "FAQ" },
     hero: {
       title: "Paste notes, get a practice quiz.",
       lead: "Turn lecture notes, chapter summaries, or text files into a NotebookLM-style interactive quiz right on claude.ai."
@@ -2360,6 +2385,8 @@ function syncHowSummary() {
   const feed = document.getElementById("cl-feed");
   const dock = document.getElementById("cl-sheet-dock");
   const stList = document.getElementById("st-list");
+  const howPrev = document.getElementById("how-prev");
+  const howNext = document.getElementById("how-next");
   const stepBtns = [...document.querySelectorAll("#st-list .how-step-btn")];
   const qSlides = [...document.querySelectorAll("#cl-q-track .cl-q-slide")];
   const mobCap = document.getElementById("st-mob-cap");
@@ -2394,7 +2421,9 @@ function syncHowSummary() {
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
     syncMobCap(idx);
-    if (stList && window.innerWidth <= 788 && stepBtns[idx]) {
+    if (howPrev) howPrev.disabled = idx <= 0;
+    if (howNext) howNext.disabled = idx >= stepBtns.length - 1;
+    if (stList && window.innerWidth <= 768 && stepBtns[idx]) {
       const btn = stepBtns[idx];
       const left = btn.offsetLeft - (stList.clientWidth - btn.offsetWidth) / 2;
       stList.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
@@ -2425,7 +2454,7 @@ function syncHowSummary() {
   function scrollToStep(idx) {
     const stickyEl = cardTrack.querySelector(".how-stepper");
     const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 0;
-    const padBot = window.innerWidth <= 788 ? 0 : 72;
+    const padBot = window.innerWidth <= 768 ? 0 : 72;
     const total = Math.max(1, cardTrack.offsetHeight - stickyEl.offsetHeight - padBot);
     const trackStart = cardTrack.getBoundingClientRect().top + window.scrollY - stickyTop;
     const targetY = trackStart + ((idx + 0.35) / 6) * total;
@@ -2436,7 +2465,7 @@ function syncHowSummary() {
     ticking = false;
     const stickyEl = cardTrack.querySelector(".how-stepper");
     const stickyTop = parseFloat(getComputedStyle(stickyEl).top) || 0;
-    const padBot = window.innerWidth <= 788 ? 0 : 72;
+    const padBot = window.innerWidth <= 768 ? 0 : 72;
     const total = Math.max(1, cardTrack.offsetHeight - stickyEl.offsetHeight - padBot);
     const scrolled = stickyTop - cardTrack.getBoundingClientRect().top;
     const t = clamp(scrolled / total);
@@ -2451,9 +2480,44 @@ function syncHowSummary() {
   }, { passive: true });
   window.addEventListener("resize", onScroll);
 
+  let howDragDown = false;
+  let howDragged = false;
+  let howDragStartX = 0;
+  let howDragStartLeft = 0;
+
+  if (stList) {
+    stList.addEventListener("mousedown", e => {
+      if (window.innerWidth > 768 || e.button !== 0) return;
+      howDragDown = true;
+      howDragged = false;
+      howDragStartX = e.clientX;
+      howDragStartLeft = stList.scrollLeft;
+    });
+    window.addEventListener("mousemove", e => {
+      if (!howDragDown) return;
+      const dx = e.clientX - howDragStartX;
+      if (!howDragged && Math.abs(dx) > 4) {
+        howDragged = true;
+        stList.classList.add("is-dragging");
+      }
+      if (howDragged) stList.scrollLeft = howDragStartLeft - dx;
+    });
+    window.addEventListener("mouseup", () => {
+      if (!howDragDown) return;
+      howDragDown = false;
+      stList.classList.remove("is-dragging");
+      if (howDragged) setTimeout(() => { howDragged = false; }, 0);
+    });
+  }
+
   stepBtns.forEach(btn => {
-    btn.addEventListener("click", () => scrollToStep(Number(btn.dataset.step)));
+    btn.addEventListener("click", () => {
+      if (howDragged) return;
+      scrollToStep(Number(btn.dataset.step));
+    });
   });
+  if (howPrev) howPrev.addEventListener("click", () => scrollToStep(Math.max(0, activeStep - 1)));
+  if (howNext) howNext.addEventListener("click", () => scrollToStep(Math.min(stepBtns.length - 1, activeStep + 1)));
 
   stage.addEventListener("click", e => {
     const opt = e.target.closest("button.cl-opt");
@@ -2488,6 +2552,8 @@ function syncHowSummary() {
   const insTrack = document.getElementById("ins-track");
   const insStage = document.getElementById("ins-stage");
   const insStepsList = document.getElementById("ins-steps");
+  const insPrev = document.getElementById("ins-prev");
+  const insNext = document.getElementById("ins-next");
   const insMobDesc = document.getElementById("ins-mob-desc");
   const insSteps = Array.from(document.querySelectorAll("#pasang [data-ins-step]"));
   if (!insTrack || !insStage) return;
@@ -2500,7 +2566,7 @@ function syncHowSummary() {
   window.syncInsMobDesc = () => syncInsMobDesc(insLastActive);
 
   function centerInsPill(idx) {
-    if (!insStepsList || window.innerWidth > 788 || !insSteps[idx]) return;
+    if (!insStepsList || window.innerWidth > 768 || !insSteps[idx]) return;
     const li = insSteps[idx];
     const left = li.offsetLeft - (insStepsList.clientWidth - li.offsetWidth) / 2;
     insStepsList.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
@@ -2637,6 +2703,8 @@ function syncHowSummary() {
       li.classList.toggle("is-active", i === active);
       li.classList.toggle("is-done", i < active);
     });
+    if (insPrev) insPrev.disabled = active <= 0;
+    if (insNext) insNext.disabled = active >= insSteps.length - 1;
     if (s1 < 0.05) resetTree();
     if (insPending !== null) {
       if (active === insPending) {
@@ -2670,7 +2738,7 @@ function syncHowSummary() {
 
   if (insStepsList) {
     insStepsList.addEventListener("mousedown", e => {
-      if (window.innerWidth > 788 || e.button !== 0) return;
+      if (window.innerWidth > 768 || e.button !== 0) return;
       insDragDown = true;
       insDragged = false;
       insDragStartX = e.clientX;
@@ -2694,22 +2762,28 @@ function syncHowSummary() {
   }
 
   const insTargets = [0, 0.37, 0.70, 1];
+  function goToInstallStep(i) {
+    if (i < 0 || i >= insSteps.length) return;
+    if (i === insLastActive) {
+      if (i >= 1) {
+        resetTree();
+        playStepTree(i);
+      }
+      return;
+    }
+    insPending = i;
+    const maxScroll = insTrack.offsetHeight - window.innerHeight;
+    const top = window.scrollY + insTrack.getBoundingClientRect().top;
+    window.scrollTo({ top: top + maxScroll * insTargets[i], behavior: "smooth" });
+  }
   insSteps.forEach((li, i) => {
     li.addEventListener("click", () => {
       if (insDragged) return;
-      if (i === insLastActive) {
-        if (i >= 1) {
-          resetTree();
-          playStepTree(i);
-        }
-        return;
-      }
-      insPending = i;
-      const maxScroll = insTrack.offsetHeight - window.innerHeight;
-      const top = window.scrollY + insTrack.getBoundingClientRect().top;
-      window.scrollTo({ top: top + maxScroll * insTargets[i], behavior: "smooth" });
+      goToInstallStep(i);
     });
   });
+  if (insPrev) insPrev.addEventListener("click", () => goToInstallStep(insLastActive - 1));
+  if (insNext) insNext.addEventListener("click", () => goToInstallStep(insLastActive + 1));
 
   window.addEventListener("scroll", reqInstall, { passive: true });
   window.addEventListener("resize", () => {
@@ -2719,7 +2793,43 @@ function syncHowSummary() {
   syncInsMobDesc(0);
   updateInstall();
   centerInsPill(insLastActive);
+
+  const dlBtn = document.getElementById("ins-dl-btn");
+  if (dlBtn) {
+    const NAMA = "google_gemini_notebook-llm_quiz";
+    const DASAR = `https://raw.githubusercontent.com/MQSTH/${NAMA}/main/${NAMA}/`;
+    const DAFTAR = ["SKILL.md", "assets/template.html"];
+    dlBtn.addEventListener("click", async () => {
+      if (dlBtn.disabled) return;
+      const label = dlBtn.querySelector("span");
+      const prevText = label ? label.textContent : "";
+      dlBtn.disabled = true;
+      if (label) label.textContent = document.documentElement.lang === "en" ? "Downloading..." : "Mengunduh...";
+      try {
+        if (typeof JSZip === "undefined") throw new Error("JSZip");
+        const zip = new JSZip();
+        await Promise.all(DAFTAR.map(async file => {
+          const res = await fetch(DASAR + file);
+          if (!res.ok) throw new Error(file);
+          zip.file(`${NAMA}/${file}`, await res.blob());
+        }));
+        const blob = await zip.generateAsync({ type: "blob" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${NAMA}.zip`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (e) {
+        alert((document.documentElement.lang === "en" ? "Download failed: " : "Gagal mengunduh: ") + e.message);
+      } finally {
+        dlBtn.disabled = false;
+        if (label) label.textContent = prevText;
+      }
+    });
+  }
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 </body>
 </html>
