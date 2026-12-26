@@ -1,1 +1,49 @@
-
+<style>
+#a{--ac:#c6613f;--tr:rgba(198,97,63,.28);box-sizing:border-box;width:100%;padding:0 8px;color:var(--text-primary)}
+#a *{box-sizing:border-box}
+#a button{background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer}
+#a button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+#a button.txt{background:none;border:0;border-radius:0;padding:0;margin-top:18px;font-size:20px}
+#a button.nav{display:inline-flex;align-items:center;gap:6px}
+#a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+#a .lg{display:inline-flex;align-items:center;gap:6px}
+#a .g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#a .g button{display:flex;align-items:center;justify-content:center;height:40px;min-width:0;padding:0!important;border-radius:8px;line-height:1;text-align:center}
+#a .o{display:flex;gap:10px;align-items:flex-start;width:100%;background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:10px;padding:11px 12px;margin:10px 0 0;font-size:13px;line-height:1.5;cursor:pointer}
+#a .o input{appearance:none;-webkit-appearance:none;width:16px;height:16px;min-height:0;padding:0;margin:2px 0 0;flex:0 0 16px;border-radius:50%;border:2px solid var(--text-secondary);background:var(--surface-2)}
+#a .o input:checked{border:5px solid var(--rc,var(--ac))}
+#a .k{width:10px;height:10px;border-radius:50%;display:inline-block;margin:0 3px}
+</style>
+<h2 class="sr-only">Kuis interaktif pilihan ganda dengan skor dan pembahasan</h2>
+<div id="a"></div>
+<script>
+const TITLE=__TITLE__;
+const D=__DATA__;
+const T=D.length,v=document.getElementById('a');
+const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let i=0,ans=[],mode='start',warn='',asked=false;
+const right=n=>ans[n]===D[n][1];
+const OK='background:var(--bg-success);border-color:var(--border-success)',NO='background:var(--bg-danger);border-color:var(--border-danger)';
+const icon=(p,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true" style="color:${c||'currentColor'}"><path d="${p}"/></svg>`;
+const L=icon('M19 12H5M11 18l-6-6 6-6'),N=icon('M5 12h14M13 6l6 6-6 6');
+const B=icon('M5 12l5 5L20 7','var(--text-success)'),S=icon('M18 6L6 18M6 6l12 12','var(--text-danger)');
+const lg=(m,t)=>`<span class="lg">${m}${t}</span>`;
+function draw(){
+if(mode==='start'){v.innerHTML=`<div style="font-size:22px;font-weight:500;margin-bottom:16px">${h(TITLE)}</div><div style="font-size:13px">Jumlah soal</div><div style="font-size:20px;font-weight:500">${T}</div><button class="pri" data-a="start" style="width:100%;margin-top:18px">Mulai kuis</button>`;return}
+if(mode==='score'){const s=D.filter((x,n)=>right(n)).length,sk=D.filter((x,n)=>ans[n]===undefined).length;v.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:20px">Skor Anda</div><div style="font-size:32px">${s}/${T} (${Math.round(s/T*100)}%)</div></div><button data-a="review">Tinjau</button></div><div style="height:22px;background:var(--tr);border-radius:99px;overflow:hidden;margin:10px 0 16px"><div style="height:100%;width:${s/T*100}%;background:var(--ac)"></div></div><div style="font-size:13px;display:flex;flex-wrap:wrap;gap:18px">${lg(B,'Benar ('+s+')')}${lg(S,'Salah ('+(T-s-sk)+')')}${lg('<span class="k" style="background:var(--text-muted)"></span>','Dilewati ('+sk+')')}</div><button class="txt" data-a="start">Coba lagi</button>`;return}
+const R=mode==='review',q=D[i],k=q[1];
+const grid=D.map((x,n)=>{let s='';if(R)s=right(n)?OK+';color:var(--text-success)':ans[n]===undefined?'':NO+';color:var(--text-danger)';else if(ans[n]!==undefined)s='background:var(--bg-neutral)';if(n===i)s+=';border-width:3px'+(R?'':';border-color:var(--ac)');return `<button data-n="${n}" style="${s}">${n+1}</button>`}).join('');
+const opts=q.slice(2).map(([x,e],j)=>{let s='',l='';if(R){if(j===k){s=OK+';--rc:var(--text-success)';l=`<div class="lg" style="display:flex;color:var(--text-success);font-weight:500;margin-top:4px">${B}Jawaban yang benar</div>`}else if(j===ans[i]){s=NO+';--rc:var(--text-danger)';l=`<div class="lg" style="display:flex;color:var(--text-danger);font-weight:500;margin-top:4px">${S}Kurang tepat</div>`}l+=`<div style="color:var(--text-secondary);font-size:12px;margin-top:6px">${h(e)}</div>`}return `<label class="o" style="${s}"><input type="radio" name="x" value="${j}" ${ans[i]===j?'checked':''} ${R?'disabled':''}><span>${h(x)}${l}</span></label>`}).join('');
+v.innerHTML=`<div class="g">${grid}</div><div style="font-size:14px;font-weight:500;line-height:1.6">${h(q[0])}</div>${opts}<div style="display:flex;justify-content:space-between;margin-top:14px"><button class="nav" data-a="prev">${L}Sebelumnya</button><button class="nav pri" data-a="next">${i<T-1?'Berikutnya'+N:R?'Lihat skor':'Selesai'}</button></div><div role="status" style="font-size:13px;margin-top:8px">${warn}</div>`}
+v.onchange=e=>{ans[i]=+e.target.value;warn='';draw()};
+v.onclick=e=>{const b=e.target.closest('button');if(!b)return;warn='';const x=b.dataset.a;
+if(b.dataset.n!==undefined)i=+b.dataset.n;
+else if(x==='start'){mode='quiz';i=0;ans=[];asked=false}
+else if(x==='review'){mode='review';i=0}
+else if(x==='prev'){if(i)i--;else warn='Ini sudah soal pertama.'}
+else if(i<T-1)i++;
+else if(mode==='review')mode='score';
+else{const e=D.filter((q,n)=>ans[n]===undefined).length;if(e&&!asked){asked=true;warn=e+' soal belum dijawab. Tekan Selesai lagi untuk melewatinya.'}else mode='score'}
+draw()};
+draw();
+</script>
