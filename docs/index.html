@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kuis NotebookLM</title>
   <meta name="claude:viewport-fit-sides" content="cover">
   <meta name="claude:search" content="Landing page berbahasa Indonesia untuk skill pembuat kuis pilihan ganda bergaya NotebookLM dari materi teks. Pengunjung membaca fitur dan cara kerja, lalu mencoba demo kuis interaktif dengan skor dan pembahasan. Tampilan bersih dan modern. Disebut juga generator kuis, latihan soal otomatis, Gemini quiz.">
@@ -17,11 +19,11 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#f9fafc; --surface:#ffffff; --ink:#12141c; --muted:#555b6c; --faint:#8a90a0;
-  --line:#e2e5ee; --soft:#eff1f6; --accent:#2446c8; --accent-ink:#ffffff; --accent-soft:#e6ebfb;
+  --bg:#f9f9f7; --surface:#ffffff; --ink:#1a1a19; --muted:#52514e; --faint:#7b7a74;
+  --line:#e4e3dd; --soft:#edece8; --accent:#2a78d6; --accent-ink:#ffffff; --accent-soft:#e6f0fc;
   --px:64px; --mark:#fff1b8;
   --ok-bg:#e8f4e0; --ok-line:#3b6d11; --ok-ink:#2f5a0d; --no-bg:#fcebeb; --no-line:#a32d2d; --no-ink:#a32d2d;
-  --track:rgba(36,70,200,.18);
+  --track:rgba(42,120,214,.18);
   --display:'Plus Jakarta Sans',system-ui,sans-serif; --text:'Inter',system-ui,sans-serif;
   --serif:'Newsreader',Georgia,'Times New Roman',serif; --ease:cubic-bezier(.22,1,.36,1);
   --c-bg:#ffffff; --c-ink:#141413; --c-muted:#73726c; --c-faint:#9c9b95;
@@ -35,21 +37,21 @@ img{max-width:100%}
 
 /* Layout: kolom tunggal selebar 1080px; hero dua kolom (teks | contoh materi -> soal), demo dua kolom (materi | kuis), semuanya menumpuk di layar sempit. */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1117; --surface:#171a23; --ink:#f1f2f7; --muted:#a8aec0; --faint:#7b8196;
-  --line:#2a2e3b; --soft:#1f2330; --accent:#8fa8ff; --accent-ink:#0f1117; --accent-soft:#1e2540; --mark:#4a4116;
+  --bg:#1a1a19; --surface:#20201f; --ink:#f0efec; --muted:#c3c2b7; --faint:#8b8a80;
+  --line:#2c2c2a; --soft:#2c2c2a; --accent:#3987e5; --accent-ink:#ffffff; --accent-soft:rgba(57,135,229,.18); --mark:#4a4116;
   --ok-bg:#1f3016; --ok-line:#97c459; --ok-ink:#97c459; --no-bg:#3a2020; --no-line:#f09595; --no-ink:#f09595;
-  --track:rgba(143,168,255,.22);
+  --track:rgba(57,135,229,.22);
   --c-bg:#262624; --c-ink:#ecebe6; --c-muted:#a3a29c; --c-faint:#7c7b75;
-  --c-bubble:#30302e; --c-card:#1f1f1d; --c-border:#3f3f3c; --c-blue:#6b9eff;
+  --c-bubble:#30302e; --c-card:#1f1f1d; --c-border:#3f3f3c; --c-blue:#3987e5;
   --c-amber-bg:#382e1e; --c-amber-ink:#e6b468; --c-amber-dot:#d99a4e; --c-terra:#e08667;
   --c-btn-bg:#ecebe6; --c-btn-ink:#141413; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1117; --surface:#171a23; --ink:#f1f2f7; --muted:#a8aec0; --faint:#7b8196;
-  --line:#2a2e3b; --soft:#1f2330; --accent:#8fa8ff; --accent-ink:#0f1117; --accent-soft:#1e2540; --mark:#4a4116;
+  --bg:#1a1a19; --surface:#20201f; --ink:#f0efec; --muted:#c3c2b7; --faint:#8b8a80;
+  --line:#2c2c2a; --soft:#2c2c2a; --accent:#3987e5; --accent-ink:#ffffff; --accent-soft:rgba(57,135,229,.18); --mark:#4a4116;
   --ok-bg:#1f3016; --ok-line:#97c459; --ok-ink:#97c459; --no-bg:#3a2020; --no-line:#f09595; --no-ink:#f09595;
-  --track:rgba(143,168,255,.22);
+  --track:rgba(57,135,229,.22);
   --c-bg:#262624; --c-ink:#ecebe6; --c-muted:#a3a29c; --c-faint:#7c7b75;
-  --c-bubble:#30302e; --c-card:#1f1f1d; --c-border:#3f3f3c; --c-blue:#6b9eff;
+  --c-bubble:#30302e; --c-card:#1f1f1d; --c-border:#3f3f3c; --c-blue:#3987e5;
   --c-amber-bg:#382e1e; --c-amber-ink:#e6b468; --c-amber-dot:#d99a4e; --c-terra:#e08667;
   --c-btn-bg:#ecebe6; --c-btn-ink:#141413; color-scheme:dark}
 
@@ -67,6 +69,8 @@ a{color:inherit}
 
 /* SVG paths */
 .ic-check path{d:path("M5 12l5 5L20 7")}
+.ic-ig path{d:path("M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm4.5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z")}
+.ic-copyright path{d:path("M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20ZM14.8 9.2a4 4 0 1 0 0 5.6")}
 .ic-gh-fill path{d:path("M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.53.1.72-.23.72-.51v-1.78c-2.92.63-3.54-1.41-3.54-1.41-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.41-2.33-.27-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10.05 10.05 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.51.1 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.97.71 1.95v2.89c0 .28.19.61.73.51C19.49 20.58 22.5 16.64 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z")}
 .ic-sun path{d:path("M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8ZM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41")}
 .ic-moon path{d:path("M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z")}
@@ -75,8 +79,8 @@ a{color:inherit}
 .ic-ar-d path{d:path("M12 5v14M6 13l6 6 6-6")}
 .ic-x path{d:path("M18 6L6 18M6 6l12 12")}
 .ic-menu path{d:path("M4 7h16M4 12h16M4 17h16")}
-.ic-expand path{d:path("M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7")}
-.ic-collapse path{d:path("M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7")}
+.ic-expand-morph path{d:path("M 20 10 L 14 10 L 14 4 M 4 14 L 10 14 L 10 20 M 21 3 L 14 10 M 3 21 L 10 14");transition:d .34s cubic-bezier(.22,1,.36,1)}
+.sample-card.is-collapsed .ic-expand-morph path{d:path("M 15 3 L 21 3 L 21 9 M 9 21 L 3 21 L 3 15 M 21 3 L 14 10 M 3 21 L 10 14")}
 .ic-claude path{d:path("m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z")}
 .ic-skill path{d:path("M12 21H6A2 2 0 0 1 4 19V5A2 2 0 0 1 6 3H16A2 2 0 0 1 18 5V15M12 15H19A2 2 0 0 1 21 17V19A2 2 0 0 1 19 21H12A2 2 0 0 1 10 19V17A2 2 0 0 1 12 15ZM8 8.5H13.5M8 12.5H11")}
 .ic-vis path{d:path("M9 3H23A6 6 0 0 1 29 9V23A6 6 0 0 1 23 29H9A6 6 0 0 1 3 23V9A6 6 0 0 1 9 3ZM10.5 10.5L16 22L21.5 10.5");stroke-width:2.2}
@@ -149,9 +153,7 @@ header.navbar.menu-open .menu-bars i{transition:top .16s cubic-bezier(.4,0,.2,1)
 header.navbar.menu-open .menu-bars i:first-child{top:7px;transform:rotate(45deg)}
 header.navbar.menu-open .menu-bars i:nth-child(2){opacity:0;transform:scaleX(0)}
 header.navbar.menu-open .menu-bars i:last-child{top:7px;transform:rotate(-45deg)}
-.nav-control.btn-github{padding:0 13px;font-size:.7812rem;letter-spacing:0}
 .nav-control svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
-.nav-control svg.ic-gh-fill{fill:currentColor;stroke:none;width:17px;height:17px;flex:0 0 17px}
 .lang-toggle{padding:3px;gap:2px}
 .lang-toggle span{padding:5px 8px;border-radius:999px;line-height:1;color:var(--muted);transition:background .15s,color .15s}
 :root:not([data-lang="en"]) .lang-toggle .l-id,
@@ -164,9 +166,23 @@ header.navbar.menu-open .menu-bars i:last-child{top:7px;transform:rotate(-45deg)
 }
 :root[data-theme="dark"] #theme-btn .ic-sun{display:block}
 :root[data-theme="dark"] #theme-btn .ic-moon{display:none}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-footer .footer-github{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-footer .footer-github svg{width:16px;height:16px;fill:currentColor;stroke:none;flex:0 0 16px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr);gap:24px 32px;padding-bottom:28px}
+.footer-id{display:flex;flex-direction:column;gap:8px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-logo{display:block;height:24px;width:auto;object-fit:contain;flex:0 0 auto}
+.footer-cmd{font:500 .8438rem/1.4 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.footer-by{color:var(--muted)}
+.footer-by strong{color:var(--ink);font-weight:500}
+.footer-col{display:flex;flex-direction:column;gap:8px}
+.footer-title{font:600 .75rem/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+footer .footer-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);transition:color .18s ease}
+footer .footer-link:hover{color:var(--ink)}
+footer .footer-link svg{width:15px;height:15px;fill:currentColor;fill-rule:evenodd;stroke:none;flex:0 0 15px}
+.footer-bot{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.footer-lic a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.footer-lic a:hover{text-decoration-color:var(--ink)}
+.footer-copy{display:inline-flex;align-items:center;gap:5px}
+.footer-copy svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 14px}
 
 .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
 .section-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
@@ -201,19 +217,19 @@ section h2.reveal-heading{min-height:100vh;align-content:center;text-align:cente
   details summary svg,details::details-content{transition:none}
   .sample-card .sample-content{animation:none}
   .switch-footer-text{opacity:1;transform:none}
-  .switch-viewport{clip-path:none}
+  .ic-expand-morph path{transition:none}
   .hero-scroll svg{animation:none}
 }
 section .sub{color:var(--muted);max-width:60ch}
 
 .switch-section{--shape-size:clamp(68px,13vw,116px);--shape-radius:clamp(16px,2.4vw,24px);--shape-gap:14px;position:relative;width:100%;height:310vh;padding:0;background:var(--bg);z-index:2}
 .switch-sticky{position:sticky;top:0;width:100%;height:100vh;overflow:hidden}
-.switch-header{position:absolute;top:26vh;left:0;right:0;z-index:5;padding-left:max(var(--px),env(safe-area-inset-left,0px));padding-right:max(var(--px),env(safe-area-inset-right,0px));text-align:center;pointer-events:none}
-.switch-heading{max-width:22ch;margin:0 auto;color:var(--ink);opacity:var(--to,1);transform:translateY(calc(var(--toy,0) * 1px));transition:color .28s ease,text-shadow .28s ease;will-change:transform,opacity}
-.switch-section.over-text .switch-heading{color:#12141c;text-shadow:0 2px 18px rgba(255,255,255,.28)}
-:root[data-theme="dark"] .switch-section.over-text .switch-heading{color:#ffffff;text-shadow:0 2px 22px rgba(12,14,22,.18)}
-.switch-viewport{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;clip-path:inset(calc(var(--et,0) * 1px) calc(var(--ex,0) * 1px) calc(var(--eb,0) * 1px) calc(var(--ex,0) * 1px) round calc(var(--er,0) * 1px));will-change:clip-path}
-.switch-section.expanded .switch-viewport{clip-path:none;will-change:auto}
+.switch-header{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-left:max(var(--px),env(safe-area-inset-left,0px));padding-right:max(var(--px),env(safe-area-inset-right,0px));text-align:center;pointer-events:none}
+.switch-heading{max-width:22ch;margin:0 auto;color:#1a1a19;text-shadow:0 2px 18px rgba(255,255,255,.28);opacity:var(--to,1);transform:translateY(calc(var(--toy,0) * 1px));will-change:transform,opacity}
+:root[data-theme="dark"] .switch-heading{color:#ffffff;text-shadow:0 2px 22px rgba(12,14,22,.22)}
+.switch-intro-tiles{display:flex;align-items:center;justify-content:center;gap:var(--shape-gap);opacity:var(--io,1);transform:translateY(calc(var(--ioy,0) * 1px));will-change:transform,opacity}
+.switch-intro-tiles .switch-tile svg{filter:none}
+.switch-viewport{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .switch-sky{position:absolute;inset:0;overflow:hidden}
 .switch-sky-img{object-position:center calc(var(--sp,0) * 100%)}
 .switch-deck{position:absolute;top:0;left:0;right:0;z-index:3;transform:translateY(calc(var(--gy,1200) * 1px));will-change:transform}
@@ -228,17 +244,20 @@ section .sub{color:var(--muted);max-width:60ch}
 .switch-ground{position:relative;z-index:1;width:100%;min-height:56vh;padding:52px max(var(--px),env(safe-area-inset-right,0px)) 120px max(var(--px),env(safe-area-inset-left,0px));overflow:hidden;box-shadow:0 -18px 52px rgba(18,20,28,.06);text-align:center}
 :root[data-theme="dark"] .switch-ground{box-shadow:0 -20px 56px rgba(0,0,0,.2)}
 .switch-ground .wrap{position:relative;z-index:1}
-.switch-footer-text{margin:0 auto;font-size:clamp(1.375rem,3vw,2rem);font-weight:700;font-family:var(--display);letter-spacing:-.015em;color:#12141c;opacity:calc(.2 + .8 * var(--sl,0));transform:translateY(calc((1 - var(--sl,0)) * 12px));transition:opacity .2s ease,transform .2s ease}
-:root[data-theme="dark"] .switch-footer-text{color:#ffffff;text-shadow:0 2px 22px rgba(12,14,22,.18)}
+.switch-footer-text{margin:0 auto;font-size:clamp(1.375rem,3vw,2rem);font-weight:700;font-family:var(--display);letter-spacing:-.015em;color:#1a1a19;opacity:calc(.2 + .8 * var(--sl,0));transform:translateY(calc((1 - var(--sl,0)) * 12px));transition:opacity .2s ease,transform .2s ease}
+:root[data-theme="dark"] .switch-footer-text{color:#f0efec;text-shadow:0 2px 22px rgba(12,14,22,.18)}
 
-#pasang{position:relative;width:100%;padding:0;clip-path:inset(0)}
+#teknologi{--bg:#1a1a19;--ink:#f0efec;--accent:#3987e5;background:var(--bg);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #teknologi{--bg:#f9f9f7;--ink:#1a1a19;--accent:#2a78d6}}
+:root[data-theme="dark"] #teknologi{--bg:#f9f9f7;--ink:#1a1a19;--accent:#2a78d6}
+#pasang{position:relative;width:100%;padding:0;--accent:hsl(14.8,63.1%,54%);--accent-ink:#ffffff;--accent-soft:rgba(217,119,87,.14);--cmd-color:#2a78d6;--rail-idle:rgba(26,26,25,.16);--step-bg:rgba(255,255,255,.78);--step-bd:rgba(26,26,25,.16);--step-fg:var(--muted);background:var(--bg);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #pasang{--accent:hsl(14.8,63.1%,59.6%);--accent-ink:#141413;--accent-soft:rgba(217,119,87,.18);--cmd-color:#3987e5;--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(240,239,236,.55)}}
+:root[data-theme="dark"] #pasang{--accent:hsl(14.8,63.1%,59.6%);--accent-ink:#141413;--accent-soft:rgba(217,119,87,.18);--cmd-color:#3987e5;--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(240,239,236,.55)}
 #pasang h2{text-align:center;padding-inline:var(--px);margin:0 0 40px}
 .install-track{position:relative;z-index:1;height:320vh;--p2:0;--s1:0;--s2:0;--s3:0}
 .install-sticky{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:72px 48px}
 .install-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center;padding-left:max(var(--px),env(safe-area-inset-left,0px),calc((100% - 1112px) / 2));padding-right:0}
-.install-steps{display:flex;flex-direction:column;gap:28px;margin:0;list-style:none;padding:0;counter-reset:s;--rail-idle:rgba(18,20,28,.16);--step-bg:rgba(255,255,255,.55);--step-bd:rgba(18,20,28,.16);--step-fg:var(--muted)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install-steps{--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(241,242,247,.55)}}
-:root[data-theme="dark"] .install-steps{--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(241,242,247,.55)}
+.install-steps{display:flex;flex-direction:column;gap:28px;margin:0;list-style:none;padding:0;counter-reset:s}
 .install-steps li{position:relative;counter-increment:s;padding:0 0 0 48px;cursor:pointer}
 .install-steps li::before{content:counter(s);box-sizing:border-box;position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--step-bg);border:1.5px solid var(--step-bd);color:var(--step-fg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:700 .875rem var(--display);display:grid;place-items:center;z-index:1;transition:background .24s ease,border-color .24s ease,color .24s ease,box-shadow .24s ease}
 .install-steps li.is-done::before{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent);color:var(--accent)}
@@ -258,7 +277,7 @@ section .sub{color:var(--muted);max-width:60ch}
 #cara-kerja{position:relative;width:100%;padding-block:0;clip-path:inset(0)}
 #cara-kerja .wrap{position:relative;z-index:1;padding-top:64px}
 .how-track{position:relative;height:340vh;padding-bottom:72px}
-.how-stepper{position:sticky;top:max(64px,calc(50vh - 306px));display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:44px;align-items:start}
+.how-stepper{position:sticky;top:max(64px,calc(50vh - 306px));display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:44px;align-items:center}
 .how-steps-col{display:flex;flex-direction:column;gap:18px;height:min(500px,calc(100vh - 136px));min-height:360px}
 .how-steps-col h2{font-size:clamp(1.625rem,3.2vw,2.125rem);font-weight:700;letter-spacing:-.015em;margin:0}
 .how-step-list{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -303,7 +322,7 @@ section .sub{color:var(--muted);max-width:60ch}
 .cl-loaded{font-size:.8125rem;color:var(--c-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cl-serif{font-family:var(--serif);font-size:.9688rem;line-height:1.48;color:var(--c-ink)}
 .cl-ask-status{display:inline-flex;align-items:center;gap:8px}
-.cl-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--c-amber-dot);display:grid;place-items:center;flex-shrink:0}
+.cl-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--c-amber-dot);display:grid;place-items:center;flex-shrink:0}
 .cl-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c-amber-dot)}
 .cl-ask-pill{background:var(--c-amber-bg);color:var(--c-amber-ink);font-size:.7812rem;font-weight:500;padding:3.5px 10px;border-radius:999px;line-height:1.2}
 .cl-ask-status svg{width:13px;height:13px;color:var(--c-muted)}
@@ -367,20 +386,20 @@ section .sub{color:var(--muted);max-width:60ch}
 .cl-composer-r{display:flex;align-items:center;gap:12px}
 .cl-composer svg{width:16px;height:16px;color:var(--c-ink)}
 .cl-stop{width:12px;height:12px;border-radius:3px;background:var(--c-ink)}
-.install-stage{position:relative;width:100%;height:400px;border-radius:14px 0 0 14px;border:1px solid var(--line);border-right:0;background:var(--surface);overflow:hidden}
+.install-stage{position:relative;width:100%;height:400px;border-radius:0;border:0;background:transparent;overflow:visible;clip-path:inset(0 0 0 -48px)}
 .install-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.install-layer-download{z-index:1;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden;transform:scale(calc(1 - var(--p2,0) * .04));opacity:calc(1 - var(--p2,0) * .25);transform-origin:center center;will-change:transform,opacity}
-.install-layer-download::before{content:"";position:absolute;width:260px;height:140px;border-radius:999px;background:var(--accent);filter:blur(72px);opacity:.32;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
-.install-layer-download:has(.install-download-btn:hover)::before{transform:scale(1.18);opacity:.44}
-.install-layer-claude{z-index:2;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);display:flex;flex-direction:column;transform:translate3d(0,calc((1 - var(--p2,0)) * 100%),0);will-change:transform;box-shadow:0 -16px 40px rgba(18,20,28,calc(var(--p2,0) * .12));border-top:1px solid color-mix(in srgb,var(--line) calc(var(--p2,0) * 100%),transparent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install-layer-claude{background:rgba(23,26,35,.72);box-shadow:0 -16px 44px rgba(0,0,0,calc(var(--p2,0) * .42))}}
-:root[data-theme="dark"] .install-layer-claude{background:rgba(23,26,35,.72);box-shadow:0 -16px 44px rgba(0,0,0,calc(var(--p2,0) * .42))}
+.install-layer-download{z-index:1;background:transparent;display:flex;align-items:center;justify-content:center;padding:0;overflow:visible;opacity:calc(1 - var(--p2,0) * .25);will-change:opacity}
+.install-layer-claude{z-index:2;border-radius:14px 0 0 14px;border:1px solid var(--line);border-right:0;overflow:hidden;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);display:flex;flex-direction:column;transform:translate3d(0,calc((1 - var(--p2,0)) * 100%),0);will-change:transform;box-shadow:0 -16px 40px rgba(26,26,25,calc(var(--p2,0) * .12))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install-layer-claude{background:rgba(32,32,31,.8);box-shadow:0 -16px 44px rgba(0,0,0,calc(var(--p2,0) * .42))}}
+:root[data-theme="dark"] .install-layer-claude{background:rgba(32,32,31,.8);box-shadow:0 -16px 44px rgba(0,0,0,calc(var(--p2,0) * .42))}
 .install-stage[data-ui="1"] .install-layer-download,
 .install-stage[data-ui="2"] .install-layer-claude{pointer-events:auto}
-.install-download-btn{position:relative;z-index:1;width:auto;justify-content:center;padding:12px 24px;font-size:.9375rem;border-radius:10px;transition:transform .22s var(--ease),border-color .2s ease,background .2s ease,box-shadow .22s ease}
-.install-download-btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 20px rgba(18,20,28,.07)}
-:root[data-theme="dark"] .install-download-btn:hover{box-shadow:0 10px 24px rgba(0,0,0,.3)}
-.install-download-btn.pri:hover{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 32%,transparent)}
+.install-download-btn{position:relative;z-index:1;width:100%;justify-content:center;padding:14px 24px;font-size:.9375rem;border-radius:10px 0 0 10px;background:#ffffff;border:1px solid var(--line);border-right:0;color:#1a1a19;transition:transform .22s var(--ease),border-color .2s ease,background .2s ease,box-shadow .22s ease}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install-download-btn{background:#0b0b0b;color:#f0efec}}
+:root[data-theme="dark"] .install-download-btn{background:#0b0b0b;color:#f0efec}
+.install-download-btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--cmd-color,#2a78d6) 45%,var(--line));box-shadow:0 12px 36px -4px color-mix(in srgb,var(--cmd-color,#2a78d6) 18%,transparent),0 4px 14px color-mix(in srgb,var(--cmd-color,#2a78d6) 10%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install-download-btn:hover{box-shadow:0 14px 40px -4px color-mix(in srgb,var(--cmd-color,#3987e5) 24%,transparent),0 4px 16px color-mix(in srgb,var(--cmd-color,#3987e5) 14%,transparent)}}
+:root[data-theme="dark"] .install-download-btn:hover{box-shadow:0 14px 40px -4px color-mix(in srgb,var(--cmd-color,#3987e5) 24%,transparent),0 4px 16px color-mix(in srgb,var(--cmd-color,#3987e5) 14%,transparent)}
 .install-download-btn svg{transition:transform .32s var(--ease),color .2s ease}
 .install-download-btn:hover svg.ic-dl{animation:dl-bob .55s var(--ease)}
 @keyframes dl-bob{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}}
@@ -388,10 +407,10 @@ section .sub{color:var(--muted);max-width:60ch}
 .install-download-btn:hover svg.ic-plus{transform:rotate(90deg)}
 .install-download-btn svg.ic-claude{fill:hsl(14.8,63.1%,59.6%);stroke:none}
 .install-tree{display:flex;width:100%;height:100%;flex-direction:column;align-items:stretch;background:transparent;overflow-y:auto}
-.tree-url{display:flex;align-items:center;gap:6px;padding:6px 12px;background:color-mix(in srgb,var(--soft) 72%,transparent);border-bottom:1px solid var(--line);font:500 .75rem var(--text);color:var(--muted);text-decoration:none;transition:color .16s ease}
+.tree-url{display:flex;align-items:center;gap:6px;padding:6px 0 6px 12px;background:color-mix(in srgb,var(--soft) 72%,transparent);border-bottom:1px solid var(--line);font:500 .75rem var(--text);color:var(--muted);text-decoration:none;transition:color .16s ease}
 .tree-url:hover{color:var(--ink)}
 .tree-url i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;flex:0 0 7px}
-.tree-url-pill{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.7188rem;color:var(--muted)}
+.tree-url-pill{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:5px;margin-left:8px;padding:3px 12px;border-radius:999px 0 0 999px;background:var(--surface);border:1px solid var(--line);border-right:0;font-size:.7188rem;color:var(--muted)}
 .tree-url-pill svg.ic-claude{width:11px;height:11px;fill:hsl(14.8,63.1%,59.6%);stroke:none}
 .tree-body{display:flex;flex-direction:column;align-items:flex-start;padding:6px 14px 16px}
 .tree-node{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:2px 7px;border-radius:7px;font:600 .7812rem/1.3 var(--text);color:var(--ink);text-decoration:none;cursor:pointer;transition:background .16s ease,color .16s ease}
@@ -412,7 +431,7 @@ svg.ic-prof{background:var(--accent);border-radius:50%;fill:var(--accent-ink);st
 .cap-row:hover{background:var(--soft)}
 .cap-sw{position:relative;width:30px;height:16px;border-radius:999px;background:var(--line);flex:0 0 30px;transition:background .24s var(--ease)}
 .cap-sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .24s var(--ease)}
-.cap-row.is-on .cap-sw{background:#2b7fff}
+.cap-row.is-on .cap-sw{background:var(--accent)}
 .cap-row.is-on .cap-sw::after{transform:translateX(14px)}
 .up-drop{display:inline-flex;align-items:center;gap:8px;min-width:236px;max-width:300px;padding:6px 10px;border:1.5px dashed var(--faint);border-radius:9px;background:var(--surface);color:var(--muted);font:500 .7188rem/1.3 var(--text);cursor:pointer;margin:1px 0 2px;transition:border-color .2s ease,color .2s ease}
 .up-drop:hover{border-color:var(--accent);color:var(--ink)}
@@ -433,7 +452,7 @@ svg.ic-prof{background:var(--accent);border-radius:50%;fill:var(--accent-ink);st
 .ui-chip svg.ic-chev{margin:0 0 0 3px}
 .ui-sep{display:inline;margin:0 3px;color:var(--faint)}
 .ui-sep svg{display:inline-block;width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
-.cmd-link{color:var(--accent);font-weight:500;overflow-wrap:anywhere}
+.cmd-link{color:var(--cmd-color,var(--accent));font-weight:500;overflow-wrap:anywhere}
 .install-highlight{font-weight:500;color:var(--ink)}
 
 #demo{position:relative;width:100%;clip-path:inset(0)}
@@ -476,9 +495,6 @@ svg.ic-prof{background:var(--accent);border-radius:50%;fill:var(--accent-ink);st
 .sample-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .16s ease,color .16s ease,background .16s ease}
 .sample-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .sample-toggle svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sample-toggle .ic-expand{display:none}
-.sample-card.is-collapsed .sample-toggle .ic-collapse{display:none}
-.sample-card.is-collapsed .sample-toggle .ic-expand{display:block}
 @keyframes src-in{
   from{opacity:0;transform:translateY(6px)}
   to{opacity:1;transform:translateY(0)}
@@ -549,7 +565,7 @@ details p{margin-top:10px;color:var(--muted);font-size:.9375rem;max-width:68ch}
 .faq-list{margin-top:26px;border-top:1px solid var(--line)}
 
 footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),env(safe-area-inset-left,0px))}
-.footer-inner{border-top:1px solid var(--line);padding-block:32px 48px;font-size:.8125rem;color:var(--muted);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.footer-inner{border-top:1px solid var(--line);padding-block:36px 40px;font-size:.8125rem;color:var(--muted)}
 
 @media (max-width:1024px){
   :root{--px:48px}
@@ -561,8 +577,9 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   #pasang h2{margin:0 0 32px}
   .claude-window,.cl-sheet,.cl-composer{border-radius:14px}
   .quiz-window,.sample-card,.highlight-panel{border-radius:12px}
-  .install-stage{border-radius:12px 0 0 12px}
-  .btn,.install-download-btn{border-radius:9px}
+  .install-layer-claude{border-radius:12px 0 0 12px}
+  .btn{border-radius:9px}
+  .install-download-btn{border-radius:9px 0 0 9px}
 }
 @media (max-width:768px){
   :root{--px:24px}
@@ -599,9 +616,14 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .mob-nav:last-child:disabled{transform:translateX(14px)}
   .mob-nav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .install-mobile-desc p{font-size:.8438rem;color:var(--muted);line-height:1.5;max-width:56ch;margin:0 auto}
-  .install-stage{flex:1 1 0;min-height:0;height:auto;width:100%;max-width:100%;min-width:0;border-radius:12px;border-right:1px solid var(--line)}
+  .install-stage{flex:1 1 0;min-height:0;height:auto;width:100%;max-width:100%;min-width:0;clip-path:inset(-24px -16px 0 -16px)}
+  .install-layer-download{padding:0}
+  .install-layer-claude{border-radius:12px;border-right:1px solid var(--line)}
+  .tree-url{padding:6px 12px}
+  .tree-url-pill{justify-content:center;border-radius:999px;border-right:1px solid var(--line)}
   .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel{border-radius:12px}
   .btn,.install-download-btn{border-radius:8px}
+  .install-download-btn{border-right:1px solid var(--line)}
   #cara-kerja .wrap{padding-top:0}
   .how-track{height:300vh;padding-bottom:0}
   .how-stepper{position:sticky;top:0;height:100svh;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-block:64px 16px}
@@ -621,7 +643,9 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   section{padding-block:48px}
   .faq-list{margin-top:24px}
   details{padding-block:16px}
-  .footer-inner{padding-block:32px 40px;gap:16px}
+  .footer-inner{padding-block:28px 36px}
+  .footer-top{grid-template-columns:1fr;gap:20px;padding-bottom:20px}
+  .footer-bot{flex-direction:column;align-items:flex-start;padding-top:16px}
   .navbar-inner{padding-block:12px;flex-wrap:nowrap;gap:12px}
   header nav{display:contents}
   .brand{order:1;position:relative;z-index:1001}
@@ -629,8 +653,8 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .nav-control.menu-btn{display:inline-flex}
   header.navbar::after{content:"";position:fixed;inset:0;width:100%;height:100%;z-index:1;background:color-mix(in srgb,var(--bg) 68%,transparent);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .32s ease,visibility 0s linear .32s}
   header.navbar.menu-open::after{opacity:1;visibility:visible;transition:opacity .36s ease,visibility 0s linear 0s}
-  header nav ul{position:fixed;inset:0;width:100%;height:100%;z-index:1000;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:88px max(24px,env(safe-area-inset-left,0px)) 32px;background:color-mix(in srgb,var(--bg) 32%,transparent);clip-path:circle(0px at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:none;visibility:hidden;will-change:clip-path;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;contain:layout paint style;transition:clip-path .52s cubic-bezier(.4,0,.2,1),visibility 0s linear .52s}
-  header.navbar.menu-open nav ul{clip-path:circle(150vmax at var(--mx,calc(100% - 34px)) var(--my,29px));pointer-events:auto;visibility:visible;transition:clip-path .58s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
+  header nav ul{position:fixed;inset:0;width:100%;height:100%;z-index:1000;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:88px max(24px,env(safe-area-inset-left,0px)) 32px;background:color-mix(in srgb,var(--bg) 32%,transparent);clip-path:circle(0px at calc(var(--mx,340) * 1px) calc(var(--my,29) * 1px));pointer-events:none;visibility:hidden;will-change:clip-path;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;contain:layout paint style;transition:clip-path .52s cubic-bezier(.4,0,.2,1),visibility 0s linear .52s}
+  header.navbar.menu-open nav ul{clip-path:circle(150vmax at calc(var(--mx,340) * 1px) calc(var(--my,29) * 1px));pointer-events:auto;visibility:visible;transition:clip-path .58s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
   header nav li{width:100%}
   header nav li a{display:inline-block;padding:8px 0;font:700 clamp(1.75rem,7.5vw,2.375rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);clip-path:inset(0 0 100% 0);transform:translateY(22px);opacity:0;transition:clip-path .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1),opacity .24s ease,color .18s ease}
   header.navbar.menu-open nav li a{clip-path:inset(0 0 0% 0);transform:translateY(0);opacity:1;transition:clip-path .48s cubic-bezier(.22,1,.36,1),transform .48s cubic-bezier(.22,1,.36,1),opacity .36s ease,color .18s ease}
@@ -683,14 +707,15 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .tree-row::before{left:8px;width:10px;height:10px}
   .tree-group.has-next::after{left:8px}
   .cap-card,.up-drop{min-width:0;width:100%;max-width:100%;border-radius:8px}
-  .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel,.install-stage{border-radius:10px}
+  .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel,.install-layer-claude{border-radius:10px}
   .sample-toggle,.install-steps li::before{border-radius:7px}
   .cap-row{gap:10px;padding:6px 9px}
   .faq-list{margin-top:18px}
   details{padding-block:12px}
   details summary{font-size:.9375rem}
   details p{font-size:.875rem}
-  .footer-inner{padding-block:24px 32px;gap:12px}
+  .footer-inner{padding-block:24px 32px}
+  .footer-cmd{font-size:.7812rem}
 }
 @media (max-width:375px){
   :root{--px:12px}
@@ -698,8 +723,6 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .install-grid{gap:8px}
   .navbar-inner{padding-block:10px;gap:8px}
   .navbar-controls{gap:6px}
-  .nav-control.btn-github{padding:0;width:34px}
-  .nav-control.btn-github span{display:none}
   .hero-content h1{font-size:1.6875rem}
   section h2{font-size:1.4375rem}
   #pasang h2{margin:0 0 8px}
@@ -712,7 +735,8 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .sample-card,.highlight-panel{padding:14px 12px}
   #a{padding:12px}
   .install-mobile-desc p{font-size:.7812rem}
-  .footer-inner{padding-block:20px 28px;font-size:.75rem;gap:10px}
+  .footer-inner{padding-block:20px 28px;font-size:.75rem}
+  .footer-cmd{font-size:.7188rem}
 }
 @media (max-width:320px){
   section{padding-block:32px}
@@ -741,7 +765,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .cap-row,.up-drop{font-size:.6875rem}
   .mob-nav{flex:0 0 28px;width:28px;height:28px}
   .mob-nav svg{width:13px;height:13px}
-  .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel,.install-stage{border-radius:8px}
+  .claude-window,.cl-sheet,.cl-composer,.quiz-window,.sample-card,.highlight-panel,.install-layer-claude{border-radius:8px}
   .cap-card,.up-drop,.sample-toggle{border-radius:6px}
   details{padding-block:10px}
 }
@@ -768,7 +792,6 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
         <li><a href="#faq" data-i18n="nav.faq">Tanya jawab</a></li>
       </ul>
       <div class="navbar-controls">
-        <a class="nav-control btn-github" href="https://github.com/MQSTH/google_gemini_notebook-llm_quiz" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>GitHub</span></a>
         <button type="button" id="lang-btn" class="nav-control lang-toggle" aria-label="Ganti bahasa"><span class="l-id">ID</span><span class="l-en">EN</span></button>
         <button type="button" id="theme-btn" class="nav-control icon-btn" aria-label="Ganti tema">
           <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
@@ -999,11 +1022,30 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
     <div class="switch-sticky">
       <div class="wrap switch-header">
         <h2 class="switch-heading" data-i18n="tilt.top">Dulu harus buka NotebookLM atau Gemini buat latihan soal.</h2>
+        <div class="switch-intro-tiles" aria-hidden="true">
+          <div class="switch-tile">
+            <svg class="ic-nlm" viewBox="0 0 100 100" aria-hidden="true">
+              <path class="nlm-a1"/>
+              <path class="nlm-a2"/>
+              <path class="nlm-a3"/>
+            </svg>
+          </div>
+          <div class="switch-tile">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g clip-path="url(#gemini-spark-clip)">
+                <rect width="100" height="100" fill="#398afe"/>
+                <rect width="100" height="100" fill="url(#spark-red)"/>
+                <rect width="100" height="100" fill="url(#spark-green)"/>
+                <rect width="100" height="100" fill="url(#spark-yellow)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
       </div>
       <div class="switch-viewport">
         <div class="switch-sky" aria-hidden="true">
-          <img class="bg-img switch-sky-img bg-light" src="img/Clear_morning_sky_background_dc1522a1.jpg" alt="">
-          <img class="bg-img switch-sky-img bg-dark" src="img/Clear_morning_sky_background_a5def5d0.jpg" alt="">
+          <img class="bg-img switch-sky-img bg-light" src="img/Daylight_on_plaster_wall_e0316f62.jpg" alt="">
+          <img class="bg-img switch-sky-img bg-dark" src="img/Daylight_on_plaster_wall_e8dff18b.jpg" alt="">
         </div>
         <div class="switch-claude-tile" id="tilt-shape" aria-label="Claude">
         <svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
@@ -1063,8 +1105,8 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
           </div>
         </div>
         <div class="switch-ground">
-          <img class="bg-img bg-light" src="img/Gray_concrete_wall_surface_texture_58d65c75.jpg" alt="" aria-hidden="true">
-          <img class="bg-img bg-dark" src="img/Gray_concrete_wall_surface_texture_76cbe83f.jpg" alt="" aria-hidden="true">
+          <img class="bg-img bg-light" src="img/Natural_oak_wood_desk_surface_2c4547d7.jpg" alt="" aria-hidden="true">
+          <img class="bg-img bg-dark" src="img/Natural_oak_wood_desk_surface_205335b5.jpg" alt="" aria-hidden="true">
           <div class="wrap">
             <p class="switch-footer-text" data-i18n="tilt.foot">Sekarang, cukup di Claude.</p>
           </div>
@@ -1082,7 +1124,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
       <div class="demo-header">
         <div>
           <h2 data-i18n="demo.title">Dari catatan jadi latihan soal</h2>
-          <p class="sub" data-i18n="demo.sub">Lihat contoh catatan atau sorotan fitur di kiri, lalu coba kerjakan kuisnya langsung di kanan.</p>
+          <p class="sub" data-i18n="demo.sub">Cek contoh catatan dan sorotan fiturnya, lalu langsung kerjakan kuis interaktifnya.</p>
         </div>
         <div class="demo-tabs" role="tablist" aria-label="Tampilan materi dan sorotan fitur">
           <button type="button" class="demo-tab active" role="tab" aria-selected="true" data-tab="src" data-i18n="demo.tabSrc">Materi contoh</button>
@@ -1095,8 +1137,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
             <div class="sample-header">
               <h3 class="sample-title" data-i18n="demo.srct">Materi contoh: Inflasi dan daya beli</h3>
               <button type="button" class="sample-toggle" id="src-toggle" aria-expanded="false" aria-controls="src-body" aria-label="Expand">
-                <svg class="ic-expand" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
-                <svg class="ic-collapse" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+                <svg class="ic-expand-morph" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
               </button>
             </div>
             <div class="sample-body" id="src-body">
@@ -1144,8 +1185,6 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   </section>
 
   <section id="pasang">
-    <img class="section-bg bg-light" src="img/Stone_wall_in_morning_light_2be0995d.jpg" alt="" aria-hidden="true">
-    <img class="section-bg bg-dark" src="img/Stone_wall_in_morning_light_8c06f6d7.jpg" alt="" aria-hidden="true">
     <div class="install-track" id="ins-track">
       <div class="install-sticky">
         <h2 data-i18n="ins.title">Cara pasang di claude.ai</h2>
@@ -1183,16 +1222,16 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
           <div class="install-mobile-desc" id="ins-mob-desc" aria-live="polite"></div>
           <div class="install-stage" id="ins-stage" data-ui="1">
             <div class="install-layer install-layer-download">
-              <button type="button" id="ins-dl-btn" class="btn pri install-download-btn"><svg class="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.dl">Download</span></button>
+              <button type="button" id="ins-dl-btn" class="btn install-download-btn"><svg class="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.dl">Download</span></button>
             </div>
             <div class="install-layer install-layer-claude">
               <div class="install-tree">
-                <a class="tree-url" href="https://claude.ai" target="_blank" rel="noopener"><i></i><i></i><i></i><span class="tree-url-pill"><svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><span>claude.ai</span></span></a>
+                <a class="tree-url" href="https://claude.ai" target="_blank" rel="noopener noreferrer"><i></i><i></i><i></i><span class="tree-url-pill"><svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><span>claude.ai</span></span></a>
                 <div class="tree-body">
                   <button type="button" class="tree-node" data-toggle="b-sb" aria-expanded="false"><svg class="ic-sidebar" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s2sb">Panel samping</span></button>
                   <div class="tree-branch" id="b-sb"><div>
                     <div class="tree-group has-next">
-                      <div class="tree-row"><a class="tree-node" id="n-chat" href="https://claude.ai/new" target="_blank" rel="noopener"><svg class="ic-plus" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4chat">chat baru</span></a></div>
+                      <div class="tree-row"><a class="tree-node" id="n-chat" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><svg class="ic-plus" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4chat">chat baru</span></a></div>
                     </div>
                     <div class="tree-group has-next">
                       <div class="tree-row"><button type="button" class="tree-node" data-toggle="b-add" aria-expanded="false"><svg class="ic-plug" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s3plug">Plugin</span></button></div>
@@ -1205,7 +1244,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
                               <button type="button" class="up-drop" data-toggle="b-try" aria-expanded="false"><svg class="ic-ul" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.drop">Tarik atau pilih file skill</span></button>
                             </div>
                             <div class="tree-branch tree-nested" id="b-try"><div>
-                              <div class="tree-row"><a class="tree-node" id="n-try" href="https://claude.ai/customize" target="_blank" rel="noopener"><svg class="ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4try">Coba di chat</span></a></div>
+                              <div class="tree-row"><a class="tree-node" id="n-try" href="https://claude.ai/customize" target="_blank" rel="noopener noreferrer"><svg class="ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="ins.s4try">Coba di chat</span></a></div>
                             </div></div>
                           </div></div>
                         </div></div>
@@ -1254,8 +1293,31 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
 
 <footer>
   <div class="wrap footer-inner">
-    <div data-i18n="foot.credit">/google_gemini_notebook-llm_quiz oleh Muhammad Rayyis Muqsith (@muqsith.ai)</div>
-    <div class="footer-links"><a class="footer-github" href="https://github.com/MQSTH/google_gemini_notebook-llm_quiz" target="_blank" rel="noopener"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="foot.src">Kode sumber</span></a><span><span data-i18n="foot.lic">Lisensi</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span></div>
+    <div class="footer-top">
+      <div class="footer-id">
+        <div class="footer-brand">
+          <img class="footer-logo" src="img/gambar_e1e83b63.png" alt="Kuis NotebookLM">
+          <span class="footer-cmd">/google_gemini_notebook-llm_quiz</span>
+        </div>
+        <div class="footer-by"><span data-i18n="foot.by">Oleh</span> <strong>MQSTH</strong></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title" data-i18n="foot.nav">Navigasi</div>
+        <a class="footer-link" href="#cara-kerja" data-i18n="nav.how">Cara pakai</a>
+        <a class="footer-link" href="#demo" data-i18n="nav.demo">Coba langsung</a>
+        <a class="footer-link" href="#pasang" data-i18n="nav.ins">Pasang</a>
+        <a class="footer-link" href="#faq" data-i18n="nav.faq">Tanya jawab</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title" data-i18n="foot.links">Tautan</div>
+        <a class="footer-link" href="https://instagram.com/muqsith.ai" target="_blank" rel="noopener noreferrer"><svg class="ic-ig" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>@muqsith.ai</span></a>
+        <a class="footer-link" href="https://github.com/MQSTH/google_gemini_notebook-llm_quiz" target="_blank" rel="noopener noreferrer"><svg class="ic-gh-fill" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-i18n="foot.src">GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div class="footer-lic"><span data-i18n="foot.lic">Lisensi</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></div>
+      <div class="footer-copy"><svg class="ic-copyright" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span><span class="js-year"></span> MQSTH. All rights reserved.</span></div>
+    </div>
   </div>
 </footer>
 
@@ -1370,7 +1432,7 @@ const I18N = {
     },
     demo: {
       title: "Dari catatan jadi latihan soal",
-      sub: "Lihat contoh catatan atau sorotan fitur di kiri, lalu coba kerjakan kuisnya langsung di kanan.",
+      sub: "Cek contoh catatan dan sorotan fiturnya, lalu langsung kerjakan kuis interaktifnya.",
       tabSrc: "Materi contoh",
       tabFeat: "Sorotan fitur",
       srct: "Materi contoh: Inflasi dan daya beli",
@@ -1432,8 +1494,10 @@ const I18N = {
       a5: "Tidak. Tidak ada akun tambahan atau penyimpanan di tempat lain. Pembuatan kuis berjalan di percakapan Claude milikmu, dan demo di halaman ini hanya berjalan di perangkatmu sendiri tanpa dikirim ke mana-mana."
     },
     foot: {
-      credit: "/google_gemini_notebook-llm_quiz oleh Muhammad Rayyis Muqsith (@muqsith.ai)",
-      src: "Kode sumber",
+      by: "Oleh",
+      nav: "Navigasi",
+      links: "Tautan",
+      src: "GitHub",
       lic: "Lisensi"
     },
     quiz: {
@@ -1554,7 +1618,7 @@ const I18N = {
     },
     demo: {
       title: "From notes to a practice quiz",
-      sub: "Check the sample notes or feature highlights on the left, then try the live quiz on the right.",
+      sub: "Check the sample notes and feature highlights, then jump straight into the quiz.",
       tabSrc: "Sample material",
       tabFeat: "Feature highlights",
       srct: "Sample: Inflation and purchasing power",
@@ -1616,8 +1680,10 @@ const I18N = {
       a5: "No. There is no separate account or external storage. Quiz creation runs inside your own Claude chat, and the demo on this page runs entirely on your own device."
     },
     foot: {
-      credit: "/google_gemini_notebook-llm_quiz by Muhammad Rayyis Muqsith (@muqsith.ai)",
-      src: "Source code",
+      by: "By",
+      nav: "Navigation",
+      links: "Links",
+      src: "GitHub",
       lic: "License"
     },
     quiz: {
@@ -1686,7 +1752,9 @@ const I18N = {
 };
 
 const tpl = id => document.getElementById(id).content.cloneNode(true);
-let lang = localStorage.getItem("lang") === "en" ? "en" : "id";
+const storeGet = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+const storeSet = (key, val) => { try { localStorage.setItem(key, val); } catch (e) {} };
+let lang = storeGet("lang") === "en" ? "en" : "id";
 const v = document.getElementById("a");
 
 let i = 0;
@@ -1915,7 +1983,7 @@ function lookup(obj, path) {
 
 function applyLang(nextLang) {
   lang = nextLang === "en" ? "en" : "id";
-  localStorage.setItem("lang", lang);
+  storeSet("lang", lang);
   document.documentElement.lang = lang;
   document.documentElement.dataset.lang = lang;
   const dict = I18N[lang];
@@ -1943,7 +2011,7 @@ document.getElementById("lang-btn").addEventListener("click", () => {
 
 /* Theme toggle (light / dark) */
 const root = document.documentElement;
-const savedTheme = localStorage.getItem("theme");
+const savedTheme = storeGet("theme");
 root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
 
 const themeBtn = document.getElementById("theme-btn");
@@ -1961,7 +2029,7 @@ themeBtn.addEventListener("click", () => {
   root.style.setProperty("--tr", maxR.toFixed(1));
   const apply = () => {
     root.dataset.theme = nextTheme;
-    localStorage.setItem("theme", nextTheme);
+    storeSet("theme", nextTheme);
   };
   if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     apply();
@@ -2241,32 +2309,19 @@ document.querySelectorAll(".highlight-bar").forEach(bar => {
   function updateTilt() {
     ticking = false;
     const vh = view.clientHeight || window.innerHeight;
-    const vw = view.clientWidth || document.documentElement.clientWidth;
     const sr = stage.getBoundingClientRect();
     const totalScroll = Math.max(1, stage.offsetHeight - vh);
     const t = clamp(-sr.top / totalScroll);
 
-    const ep = clamp(t / 0.34);
+    const out = clamp((t - 0.04) / 0.28);
+    const eOut = out * out * (3 - 2 * out);
+    stage.style.setProperty("--to", (1 - eOut).toFixed(3));
+    stage.style.setProperty("--toy", (-eOut * vh * 0.28).toFixed(1));
+    stage.style.setProperty("--io", (1 - eOut).toFixed(3));
+    stage.style.setProperty("--ioy", (eOut * vh * 0.32).toFixed(1));
+
+    const p = clamp((t - 0.32) / 0.68);
     const sh = shape.offsetHeight;
-    const side = sh;
-    const top0 = head.offsetTop + head.offsetHeight + 28;
-    const bot0 = Math.max(16, vh - top0 - side);
-    const et = top0 * (1 - ep);
-    const eb = bot0 * (1 - ep);
-    const ex = Math.max(0, (vw - side) / 2) * (1 - ep);
-    const rad = 22 * (1 - ep);
-    stage.style.setProperty("--et", et.toFixed(1));
-    stage.style.setProperty("--eb", eb.toFixed(1));
-    stage.style.setProperty("--ex", ex.toFixed(1));
-    stage.style.setProperty("--er", rad.toFixed(1));
-    stage.classList.toggle("expanded", ep >= 0.999);
-    stage.classList.toggle("over-text", et <= head.offsetTop + head.offsetHeight);
-
-    const topOut = clamp((ep - 0.6) / 0.4);
-    stage.style.setProperty("--to", (1 - topOut).toFixed(3));
-    stage.style.setProperty("--toy", (-topOut * vh * 0.25).toFixed(1));
-
-    const p = clamp((t - 0.34) / 0.66);
     const targetY = vh * 0.5 - sh / 2;
     const sy = -sh + p * (targetY + sh);
     const gy = (vh + 40) + p * (targetY - (vh + 40));
@@ -2276,7 +2331,7 @@ document.querySelectorAll(".highlight-bar").forEach(bar => {
 
     shape.style.setProperty("--sy", sy.toFixed(2));
     shape.style.setProperty("--sr", angle.toFixed(2));
-    shape.style.setProperty("--so", ep >= 0.999 ? "1" : "0");
+    shape.style.setProperty("--so", p > 0.001 ? "1" : "0");
     stage.style.setProperty("--gy", gy.toFixed(2));
     stage.style.setProperty("--sp", p.toFixed(3));
     stage.style.setProperty("--sl", land.toFixed(3));
@@ -2307,8 +2362,8 @@ document.querySelectorAll(".highlight-bar").forEach(bar => {
   function syncMenuOrigin() {
     if (!menuBtn || !navMenu) return;
     const rect = menuBtn.getBoundingClientRect();
-    navMenu.style.setProperty("--mx", (rect.left + rect.width / 2) + "px");
-    navMenu.style.setProperty("--my", (rect.top + rect.height / 2) + "px");
+    navMenu.style.setProperty("--mx", (rect.left + rect.width / 2).toFixed(1));
+    navMenu.style.setProperty("--my", (rect.top + rect.height / 2).toFixed(1));
   }
 
   function setMenu(open) {
@@ -2797,7 +2852,7 @@ function syncHowSummary() {
   const dlBtn = document.getElementById("ins-dl-btn");
   if (dlBtn) {
     const NAMA = "google_gemini_notebook-llm_quiz";
-    const DASAR = `https://raw.githubusercontent.com/MQSTH/${NAMA}/main/${NAMA}/`;
+    const DASAR = `./${NAMA}/`;
     const DAFTAR = ["SKILL.md", "assets/template.html"];
     dlBtn.addEventListener("click", async () => {
       if (dlBtn.disabled) return;
@@ -2828,8 +2883,10 @@ function syncHowSummary() {
       }
     });
   }
+  const curYear = String(new Date().getFullYear());
+  document.querySelectorAll(".js-year").forEach(el => { el.textContent = curYear; });
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </body>
 </html>
