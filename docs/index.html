@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kuis NotebookLM</title>
   <meta name="claude:viewport-fit-sides" content="cover">
@@ -2852,7 +2852,7 @@ function syncHowSummary() {
   const dlBtn = document.getElementById("ins-dl-btn");
   if (dlBtn) {
     const NAMA = "google_gemini_notebook-llm_quiz";
-    const DASAR = `./${NAMA}/`;
+    const DASAR = `https://raw.githubusercontent.com/MQSTH/${NAMA}/main/${NAMA}/`;
     const DAFTAR = ["SKILL.md", "assets/template.html"];
     dlBtn.addEventListener("click", async () => {
       if (dlBtn.disabled) return;
