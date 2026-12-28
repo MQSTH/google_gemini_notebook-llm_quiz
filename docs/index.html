@@ -6,13 +6,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kuis NotebookLM</title>
+  <meta name="description" content="Ubah catatan kuliah, ringkasan bab, atau file teks jadi kuis pilihan ganda interaktif bergaya NotebookLM langsung di claude.ai.">
   <link rel="icon" type="image/png" href="img/gambar_e1e83b63.png">
   <link rel="apple-touch-icon" href="img/gambar_e1e83b63.png">
   <meta name="claude:viewport-fit-sides" content="cover">
   <meta name="claude:search" content="Landing page berbahasa Indonesia untuk skill pembuat kuis pilihan ganda bergaya NotebookLM dari materi teks. Pengunjung membaca fitur dan cara kerja, lalu mencoba demo kuis interaktif dengan skor dan pembahasan. Tampilan bersih dan modern. Disebut juga generator kuis, latihan soal otomatis, Gemini quiz.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
   <style>
 /* Reset & dasar */
 :root{
@@ -21,8 +24,8 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#f9f9f7; --surface:#ffffff; --ink:#1a1a19; --muted:#52514e; --faint:#7b7a74;
-  --line:#e4e3dd; --soft:#edece8; --accent:#2a78d6; --accent-ink:#ffffff; --accent-soft:#e6f0fc;
+  --bg:#f9f9f7; --surface:#ffffff; --ink:#1a1a19; --muted:#52514e; --faint:#6b6a64;
+  --line:#e4e3dd; --soft:#edece8; --accent:#2369c2; --accent-ink:#ffffff; --accent-soft:#e6f0fc;
   --px:64px; --mark:#fff1b8;
   --ok-bg:#e8f4e0; --ok-line:#3b6d11; --ok-ink:#2f5a0d; --no-bg:#fcebeb; --no-line:#a32d2d; --no-ink:#a32d2d;
   --track:rgba(42,120,214,.18);
@@ -30,7 +33,7 @@
   --serif:'Newsreader',Georgia,'Times New Roman',serif; --ease:cubic-bezier(.22,1,.36,1);
   --c-bg:#ffffff; --c-ink:#141413; --c-muted:#73726c; --c-faint:#9c9b95;
   --c-bubble:#f4f3ee; --c-card:#ffffff; --c-border:#e5e4df; --c-blue:#2a66c9;
-  --c-amber-bg:#fbf5e6; --c-amber-ink:#9e6b24; --c-amber-dot:#d99a4e; --c-terra:#d97757;
+  --c-amber-bg:#fbf5e6; --c-amber-ink:#855718; --c-amber-dot:#d99a4e; --c-terra:#d97757;
   --c-btn-bg:#141413; --c-btn-ink:#ffffff;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:auto;background:var(--bg)}
@@ -252,7 +255,7 @@ section .sub{color:var(--muted);max-width:60ch}
 #teknologi{--bg:#1a1a19;--ink:#f0efec;--accent:#3987e5;background:var(--bg);color:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #teknologi{--bg:#f9f9f7;--ink:#1a1a19;--accent:#2a78d6}}
 :root[data-theme="dark"] #teknologi{--bg:#f9f9f7;--ink:#1a1a19;--accent:#2a78d6}
-#pasang{position:relative;width:100%;padding:0;--accent:hsl(14.8,63.1%,54%);--accent-ink:#ffffff;--accent-soft:rgba(217,119,87,.14);--cmd-color:#2a78d6;--rail-idle:rgba(26,26,25,.16);--step-bg:rgba(255,255,255,.78);--step-bd:rgba(26,26,25,.16);--step-fg:var(--muted);background:var(--bg);color:var(--ink)}
+#pasang{position:relative;width:100%;padding:0;--accent:hsl(14.8,63.1%,54%);--accent-ink:#ffffff;--accent-soft:rgba(217,119,87,.14);--cmd-color:#2369c2;--rail-idle:rgba(26,26,25,.16);--step-bg:rgba(255,255,255,.78);--step-bd:rgba(26,26,25,.16);--step-fg:var(--muted);background:var(--bg);color:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #pasang{--accent:hsl(14.8,63.1%,59.6%);--accent-ink:#141413;--accent-soft:rgba(217,119,87,.18);--cmd-color:#3987e5;--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(240,239,236,.55)}}
 :root[data-theme="dark"] #pasang{--accent:hsl(14.8,63.1%,59.6%);--accent-ink:#141413;--accent-soft:rgba(217,119,87,.18);--cmd-color:#3987e5;--rail-idle:rgba(255,255,255,.18);--step-bg:rgba(255,255,255,.06);--step-bd:rgba(255,255,255,.18);--step-fg:rgba(240,239,236,.55)}
 #pasang h2{text-align:center;padding-inline:var(--px);margin:0 0 40px}
@@ -595,7 +598,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .hero-content{min-height:100svh;padding-block:88px 48px;gap:24px}
   .hero-footer{flex-direction:column;align-items:flex-start;padding-top:0}
   .install-track{height:300vh}
-  .install-sticky{position:sticky;top:0;height:100svh;min-height:0;padding-block:64px 0;justify-content:flex-start}
+  .install-sticky{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;padding-block:64px 0;justify-content:flex-start}
   #pasang h2{font-size:clamp(1.25rem,5.4vw,1.625rem);margin:0 0 12px}
   .install-grid{flex:1 1 0;min-height:0;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-left:max(var(--px),env(safe-area-inset-left,0px));padding-right:max(var(--px),env(safe-area-inset-right,0px))}
   .install-steps{width:100%;max-width:100%;min-width:0;flex:0 0 auto;flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:0;margin:0;padding:4px calc(50% - 105px);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x mandatory;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
@@ -615,10 +618,10 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   .install-mobile-desc{display:block;width:100%;flex:0 0 auto;text-align:center;min-height:42px}
   .mob-carousel{display:flex;align-items:center;gap:6px;width:100%;max-width:100%;min-width:0;flex:0 0 auto}
   .mob-carousel > .how-step-list,.mob-carousel > .install-steps{flex:1 1 0;min-width:0}
-  .mob-nav{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;transform:translateX(0);transition:border-color .18s ease,color .18s ease,opacity .24s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
+  .mob-nav{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;transform:translateX(0);transition:border-color .18s ease,color .18s ease,opacity .24s ease,transform .26s cubic-bezier(.22,1,.36,1)}
   .mob-nav:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
   .mob-nav:active:not(:disabled){transform:scale(.94)}
-  .mob-nav:disabled{opacity:0;visibility:hidden;pointer-events:none;transition:border-color .18s ease,color .18s ease,opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s}
+  .mob-nav:disabled{opacity:0;pointer-events:none;transition:border-color .18s ease,color .18s ease,opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1)}
   .mob-nav:first-child:disabled{transform:translateX(-14px)}
   .mob-nav:last-child:disabled{transform:translateX(14px)}
   .mob-nav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -636,7 +639,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
   #cara-kerja{min-height:0;padding-block:0}
   #cara-kerja .wrap{padding-top:0}
   .how-track{height:300vh;padding-bottom:0}
-  .how-stepper{position:sticky;top:0;height:100svh;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-block:64px 0}
+  .how-stepper{position:sticky;top:0;height:100vh;height:100dvh;width:100%;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding-block:64px 0}
   .how-steps-col{width:100%;max-width:100%;min-width:0;height:auto;min-height:0;flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
   .how-steps-col h2{font-size:clamp(1.25rem,5.4vw,1.625rem);margin:0;text-align:center}
   .how-step-list{width:100%;max-width:100%;min-width:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;margin:0;padding:2px 18px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
@@ -795,7 +798,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
 <body>
 <header class="navbar">
   <div class="wrap navbar-inner">
-    <a class="brand" href="#atas" aria-label="Kuis NotebookLM"><img src="img/gambar_e1e83b63.png" alt="Kuis NotebookLM"></a>
+    <a class="brand" href="#atas" aria-label="Kuis NotebookLM"><img src="img/gambar_e1e83b63.png" alt="Kuis NotebookLM" width="28" height="32"></a>
     <nav aria-label="Navigasi">
       <ul id="nav-menu">
         <li><a href="#cara-kerja" data-i18n="nav.how">Cara pakai</a></li>
@@ -843,12 +846,12 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
             <div class="mob-carousel">
               <button type="button" class="mob-nav" id="how-prev" aria-label="Langkah sebelumnya"><svg class="ic-chev-l" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
               <ol class="how-step-list" id="st-list" role="tablist" aria-label="Langkah cara pakai">
-                <li><button type="button" class="how-step-btn active" role="tab" aria-selected="true" data-step="0"><span class="how-step-num">1</span><span class="how-step-title" data-i18n="how.s1t">Kirim materi &amp; panggil skill</span></button></li>
-                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="1"><span class="how-step-num">2</span><span class="how-step-title" data-i18n="how.s2t">Pilih judul mata kuliah</span></button></li>
-                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="2"><span class="how-step-num">3</span><span class="how-step-title" data-i18n="how.s3t">Tentukan jumlah soal</span></button></li>
-                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="3"><span class="how-step-num">4</span><span class="how-step-title" data-i18n="how.s4t">Atur panjang pembahasan</span></button></li>
-                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="4"><span class="how-step-num">5</span><span class="how-step-title" data-i18n="how.s5t">Claude menyusun kuis</span></button></li>
-                <li><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="5"><span class="how-step-num">6</span><span class="how-step-title" data-i18n="how.s6t">Kerjakan langsung di chat</span></button></li>
+                <li role="presentation"><button type="button" class="how-step-btn active" role="tab" aria-selected="true" data-step="0"><span class="how-step-num">1</span><span class="how-step-title" data-i18n="how.s1t">Kirim materi &amp; panggil skill</span></button></li>
+                <li role="presentation"><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="1"><span class="how-step-num">2</span><span class="how-step-title" data-i18n="how.s2t">Pilih judul mata kuliah</span></button></li>
+                <li role="presentation"><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="2"><span class="how-step-num">3</span><span class="how-step-title" data-i18n="how.s3t">Tentukan jumlah soal</span></button></li>
+                <li role="presentation"><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="3"><span class="how-step-num">4</span><span class="how-step-title" data-i18n="how.s4t">Atur panjang pembahasan</span></button></li>
+                <li role="presentation"><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="4"><span class="how-step-num">5</span><span class="how-step-title" data-i18n="how.s5t">Claude menyusun kuis</span></button></li>
+                <li role="presentation"><button type="button" class="how-step-btn" role="tab" aria-selected="false" data-step="5"><span class="how-step-num">6</span><span class="how-step-title" data-i18n="how.s6t">Kerjakan langsung di chat</span></button></li>
               </ol>
               <button type="button" class="mob-nav" id="how-next" aria-label="Langkah berikutnya"><svg class="ic-chev-r" viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
             </div>
@@ -1059,12 +1062,12 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
           <img class="bg-img switch-sky-img bg-light" src="img/Daylight_on_plaster_wall_e0316f62.jpg" alt="">
           <img class="bg-img switch-sky-img bg-dark" src="img/Daylight_on_plaster_wall_e8dff18b.jpg" alt="">
         </div>
-        <div class="switch-claude-tile" id="tilt-shape" aria-label="Claude">
+        <div class="switch-claude-tile" id="tilt-shape" role="img" aria-label="Claude">
         <svg class="ic-claude" viewBox="0 0 100 100" aria-hidden="true"><path/></svg>
       </div>
       <div class="switch-deck" id="tilt-deck">
         <div class="switch-row">
-          <div class="switch-tile" aria-label="NotebookLM">
+          <div class="switch-tile" role="img" aria-label="NotebookLM">
             <svg class="ic-nlm" viewBox="0 0 100 100" aria-hidden="true">
               <defs>
                 <linearGradient id="nlm-g1" x1="0%" y1="50%" x2="100%" y2="50%">
@@ -1087,7 +1090,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
             </svg>
           </div>
           <div class="switch-slot" aria-hidden="true"></div>
-          <div class="switch-tile" aria-label="Gemini">
+          <div class="switch-tile" role="img" aria-label="Gemini">
             <svg viewBox="0 0 100 100" aria-hidden="true">
               <defs>
                 <clipPath id="gemini-spark-clip"><path/></clipPath>
@@ -1145,7 +1148,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
       </div>
       <div class="demo-grid">
         <div class="demo-left">
-          <article class="sample-card is-collapsed" id="panel-src" role="tabpanel">
+          <div class="sample-card is-collapsed" id="panel-src" role="tabpanel">
             <div class="sample-header">
               <h3 class="sample-title" data-i18n="demo.srct">Materi contoh: Inflasi dan daya beli</h3>
               <button type="button" class="sample-toggle" id="src-toggle" aria-expanded="false" aria-controls="src-body" aria-label="Expand">
@@ -1160,7 +1163,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
                 <p data-i18n="demo.p4">Untuk menjaga inflasi tetap stabil, bank sentral bisa menaikkan suku bunga acuan agar masyarakat lebih memilih menabung dan belanja yang berlebihan mereda. Jika gaji seseorang naik lebih kecil daripada laju inflasi, daya beli sebenarnya tetap berkurang.</p>
               </div>
             </div>
-          </article>
+          </div>
           <div class="highlight-panel" id="panel-feat" role="tabpanel" hidden>
             <div class="highlight-slides">
               <div class="highlight-slide" data-hl="exp"><h3 data-i18n="feat.f1t">Pembahasan di tiap pilihan</h3><p data-i18n="feat.f1p">Bukan hanya kunci. Setiap pilihan punya penjelasan singkat mengapa benar atau salah.</p></div>
@@ -1308,7 +1311,7 @@ footer{padding:0 max(var(--px),env(safe-area-inset-right,0px)) 0 max(var(--px),e
     <div class="footer-top">
       <div class="footer-id">
         <div class="footer-brand">
-          <img class="footer-logo" src="img/gambar_e1e83b63.png" alt="Kuis NotebookLM">
+          <img class="footer-logo" src="img/gambar_e1e83b63.png" alt="Kuis NotebookLM" width="21" height="24">
           <span class="footer-cmd">/google_gemini_notebook-llm_quiz</span>
         </div>
         <div class="footer-by"><span data-i18n="foot.by">Oleh</span> <strong>MQSTH</strong></div>
@@ -1984,7 +1987,7 @@ function setupReveals(texts) {
     el.replaceChildren(frag);
     revealItems.push({ el, ws: el.querySelectorAll(".w") });
   }
-  updateReveals();
+  requestRevealUpdate();
 }
 
 addEventListener("scroll", requestRevealUpdate, { passive: true });
@@ -2361,7 +2364,7 @@ document.querySelectorAll(".highlight-bar").forEach(bar => {
 
   window.addEventListener("scroll", reqTilt, { passive: true });
   window.addEventListener("resize", reqTilt);
-  updateTilt();
+  reqTilt();
 })();
 
 /* Sticky smart / auto-hide navbar + mobile hamburger menu */
@@ -2614,7 +2617,7 @@ function syncHowSummary() {
 
   setStep(0);
   syncHowSummary();
-  onScroll();
+  requestAnimationFrame(onScroll);
 })();
 
 /* Demo: Collapsible sample material */
@@ -2872,8 +2875,10 @@ function syncHowSummary() {
     centerInsPill(insLastActive);
   });
   syncInsMobDesc(0);
-  updateInstall();
-  centerInsPill(insLastActive);
+  requestAnimationFrame(() => {
+    updateInstall();
+    centerInsPill(insLastActive);
+  });
 
   const dlBtn = document.getElementById("ins-dl-btn");
   if (dlBtn) {
