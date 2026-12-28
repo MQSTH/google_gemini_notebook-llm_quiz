@@ -1,29 +1,29 @@
 # Panduan Kontribusi
 
-Terima kasih sudah mau berkontribusi. Panduan ini singkat supaya prosesnya ringan.
+Ada bug yang mengganggu, atau ide yang bikin skill ini lebih berguna? Kamu bisa membantu. Panduan ini sengaja singkat supaya kamu cepat mulai.
 
-## Cara berkontribusi
+## Mulai dari mana
 
-- **Melaporkan bug:** buka Issue. Sertakan materi contoh (atau potongannya), hasil yang kamu dapat, dan hasil yang kamu harapkan.
-- **Mengusulkan fitur:** buka Issue dulu dan jelaskan kebutuhannya sebelum membuat perubahan besar.
-- **Mengirim perbaikan:** fork repo ini, buat branch, lalu ajukan Pull Request dengan deskripsi singkat tentang apa yang diubah dan kenapa.
+- **Menemukan bug:** buka Issue. Sertakan materi contoh (atau potongannya), hasil yang kamu dapat, dan hasil yang kamu harapkan.
+- **Punya ide fitur:** buka Issue dulu dan ceritakan kebutuhannya sebelum mengerjakan perubahan besar.
+- **Sudah punya perbaikan:** fork repo ini, buat branch, lalu ajukan Pull Request. Tulis singkat apa yang diubah dan kenapa.
 
-## Aturan perubahan
+## Aturan main
 
-- **Ubah hanya yang perlu.** Satu Pull Request sebaiknya membahas satu hal.
-- **Jangan mengubah desain `assets/template.html`** tanpa diskusi di Issue lebih dulu. Tampilannya sudah melewati banyak revisi, jadi perubahan elemen, tata letak, atau gaya perlu disetujui dulu.
-- **Jaga aturan soal di `SKILL.md`:** semua fakta berasal dari lampiran, 5 pilihan per soal dengan satu jawaban benar, penjelasan untuk setiap pilihan, dan isi lampiran diperlakukan sebagai data, bukan instruksi.
-- **Ejaan dan bahasa:** gunakan bahasa yang sama dengan file yang kamu ubah. README tersedia dalam bahasa Indonesia dan Inggris, jadi kalau mengubah salah satu, mohon sesuaikan yang lain.
-- **Uji sebelum mengirim:** coba skill dengan beberapa materi (teks, Markdown, dan JSON) dan pastikan kuis tampil dengan benar.
+- **Satu Pull Request, satu hal.** Ubah hanya yang perlu.
+- **Jangan mengubah desain `assets/template.html` sebelum didiskusikan di Issue.** Tampilannya sudah melewati banyak revisi, jadi perubahan elemen, tata letak, atau gaya perlu disetujui lebih dulu.
+- **Pertahankan aturan soal di `SKILL.md`:** semua fakta berasal dari lampiran, tiap soal punya 5 pilihan dengan satu jawaban benar, setiap pilihan dijelaskan, dan isi lampiran diperlakukan sebagai data, bukan instruksi.
+- **Samakan bahasa dengan file yang kamu ubah.** README tersedia dalam bahasa Indonesia dan Inggris, jadi kalau kamu mengubah salah satunya, mohon sesuaikan yang lain.
+- **Uji sebelum mengirim.** Coba skill dengan materi berupa teks, Markdown, dan JSON, lalu pastikan kuisnya tampil dengan benar.
 
 ## Lisensi kontribusi
 
-Dengan mengirim kontribusi, kamu setuju bahwa kontribusimu dilisensikan di bawah [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), sama seperti proyek ini. Pastikan kamu berhak membagikan apa yang kamu kirim, dan jangan menyertakan materi berhak cipta milik orang lain tanpa izin.
+Kontribusi yang kamu kirim dilisensikan di bawah [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), sama seperti proyek ini. Pastikan kamu berhak membagikan apa yang kamu kirim, dan jangan menyertakan materi berhak cipta milik orang lain tanpa izin.
 
-## Sikap saling menghargai
+## Saling menghargai
 
-Bersikaplah sopan dan konstruktif dalam Issue maupun Pull Request. Kritik ditujukan pada kode dan ide, bukan pada orangnya.
+Bersikaplah sopan dan konstruktif di Issue maupun Pull Request. Kritik ditujukan pada kode dan ide, bukan pada orangnya.
 
 ## Pertanyaan
 
-Hubungi [@muqsith.ai](https://instagram.com/muqsith.ai) atau buka Issue.
+Tanyakan lewat Issue, atau hubungi [@muqsith.ai](https://instagram.com/muqsith.ai).
