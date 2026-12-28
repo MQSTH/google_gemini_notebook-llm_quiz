@@ -11,14 +11,14 @@ Teks hukum lengkap: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 ## Ringkasan (bukan pengganti teks hukum)
 
 **Kamu boleh:**
-- Membagikan: menyalin dan menyebarkan ulang dalam format apa pun.
-- Mengadaptasi: mengubah dan mengembangkan dari materi ini.
+- **Membagikan:** menyalin dan menyebarkan ulang dalam format apa pun.
+- **Mengadaptasi:** mengubah dan mengembangkan dari materi ini.
 
 **Dengan syarat:**
-- **Atribusi:** cantumkan nama pembuat (Muhammad Rayyis Muqsith / @muqsith.ai), sertakan tautan lisensi, dan beri tahu jika ada perubahan.
-- **NonKomersial:** tidak boleh dipakai untuk tujuan komersial.
+- **Atribusi:** cantumkan nama pembuat (Muhammad Rayyis Muqsith / @muqsith.ai), tautan ke lisensi, dan keterangan jika kamu mengubah sesuatu.
+- **Nonkomersial:** jangan memakainya terutama untuk keuntungan komersial atau imbalan uang.
 
-Lihat juga [NOTICE.md](NOTICE.md) untuk contoh atribusi dan catatan pihak ketiga.
+Contoh atribusi dan catatan pihak ketiga ada di [NOTICE.md](NOTICE.md).
 
 ---
 
